@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交互式阅读</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0f1f;--bg2:#24162b;--bg3:#2f1f37;--ink:#f6eef8;--mute:#bfaecb;--rose:#ff8fa3;--line:#3d2b46}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans SC",system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.brand{font-family:"Inter Tight","Noto Sans SC",sans-serif;font-weight:600;white-space:nowrap}
+.brand a{color:var(--ink);text-decoration:none}
+nav{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;flex:1;scrollbar-width:thin}
+nav a{flex:none;scroll-snap-align:start;color:var(--mute);text-decoration:none;padding:9px 14px;border-radius:9px;min-height:40px;white-space:nowrap}
+nav a:hover{background:var(--bg3);color:var(--ink)}
+nav a[aria-current=page]{background:var(--rose);color:#1a0f1f;font-weight:700}
+nav a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+main{flex:1;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#home{max-width:900px;margin:0 auto;padding:40px 18px;overflow:auto;position:absolute;inset:0}
+#home h1{font-family:"Inter Tight","Noto Sans SC",sans-serif;font-weight:300;font-size:clamp(30px,5vw,44px);margin:0 0 6px}
+.list{display:grid;gap:12px;margin-top:24px}
+.list a{display:block;background:var(--bg2);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.list a:hover{border-color:var(--rose)}
+.list b{font-size:18px}.list small{display:block;color:var(--mute);margin-top:4px}
+.ext{color:var(--mute);font-size:13px;white-space:nowrap;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><a href="#">交互式阅读</a></div>
+  <nav id="tabs" aria-label="文章"></nav>
+  <a class="ext" id="open" href="#" target="_blank" rel="noopener">新窗口打开 ↗</a>
+</header>
+<main>
+  <section id="home">
+    <h1>交互式阅读</h1>
+    <p style="color:var(--mute)">把值得细读的文章拆开、补上背景知识，做成可以动手玩的页面。点上方标签切换文章。</p>
+    <div class="list" id="list"></div>
+  </section>
+  <iframe id="view" title="文章内容" hidden></iframe>
+</main>
+<script src="articles.js"></script>
+<script>
+{
+const A = window.ARTICLES || [];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabs = document.getElementById('tabs'), view = document.getElementById('view'),
+      home = document.getElementById('home'), open = document.getElementById('open');
+tabs.innerHTML = '<a href="#home">目录</a>' + A.map(a => `<a href="#${esc(a.id)}">${esc(a.title)}</a>`).join('');
+document.getElementById('list').innerHTML = A.map(a =>
+  `<a href="#${esc(a.id)}"><b>${esc(a.title)}</b><small>${esc(a.date)} · ${esc(a.note || '')}</small></a>`).join('');
+function show(){
+  const id = location.hash.slice(1);
+  const a = A.find(x => x.id === id) || (id === 'home' || !A.length ? null : (id ? null : A[0]));
+  for (const t of tabs.children) {
+    if (t.getAttribute('href') === '#' + (a ? a.id : 'home')) t.setAttribute('aria-current', 'page');
+    else t.removeAttribute('aria-current');
+  }
+  if (a) {
+    if (view.getAttribute('src') !== a.path) view.src = a.path;
+    view.hidden = false; home.hidden = true; open.href = a.path; open.hidden = false;
+    document.title = a.title + ' · 交互式阅读';
+    const cur = tabs.querySelector('[aria-current]'); if (cur) cur.scrollIntoView({block:'nearest', inline:'nearest'});
+  } else {
+    view.hidden = true; home.hidden = false; open.hidden = true; document.title = '交互式阅读';
+  }
+}
+addEventListener('hashchange', show); show();
+}
+</script>
+</body>
+</html>
