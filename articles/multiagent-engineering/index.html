@@ -4,162 +4,193 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>多智能体时代的工程新难题</title>
-<meta name="claude:search" content="一份交互式中文解读页，拆解一篇关于多智能体系统给软件工程师带来新问题的文章，并补充背景知识。读者可以操作基础设施调度模拟、委托令牌链构建器、注入攻击扩散模拟和熔断开关演示。深色紫黑底配玫瑰色强调，像一份技术杂志的互动长文。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="一份交互式中文解读页，拆解 Katelyn Lesse 关于多智能体系统给软件工程师带来四类新问题的长文。开头是十二个子问题的成熟度矩阵，随后有系统架构图的视角切换、agent 一小时的甘特图、漏洞发现与修补的桑基图、CVE 趋势图、注入扩散模拟和熔断演示。深紫黑底配玫瑰色强调的数据新闻风格。">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--bg3:#2f1f37;--ink:#f6eef8;--mute:#bfaecb;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#9be3c3;--line:#3d2b46}
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--bg3:#2f1f37;--ink:#f6eef8;--mute:#bfaecb;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#9be3c3;--gold:#f3d27a;--blue:#8ab4ff;--line:#3d2b46}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight","Noto Sans SC",sans-serif;line-height:1.12;margin:0}
-h2{font-size:clamp(28px,5vw,44px);font-weight:300}h3{font-size:19px;font-weight:700;margin:24px 0 6px}
-p{margin:10px 0;max-width:68ch}a{color:var(--rose)}
-.w{max-width:1240px;margin:0 auto;padding:0 18px}
-section{padding:64px 0;border-top:1px solid var(--line)}
-.k{color:var(--rose)}.m{color:var(--mute)}.small{font-size:13px;color:var(--mute)}
-button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--dusk);background:var(--bg3);color:var(--ink);cursor:pointer}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans SC",sans-serif;line-height:1.15;margin:0}
+h2{font-size:clamp(26px,4.6vw,40px);font-weight:600}h3{font-size:18px;font-weight:600;margin:22px 0 6px}
+p{margin:10px 0;max-width:68ch}a{color:var(--rose)}code{font-size:.9em;background:var(--bg3);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:60px 0;border-top:1px solid var(--line)}
+.k{color:var(--rose)}.m{color:var(--mute)}.small{font-size:13px;color:var(--mute)}.kick{font-size:13px;color:var(--rose);margin-bottom:6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--dusk);background:var(--bg3);color:var(--ink);cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 button.on,button.pri{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px;align-items:start}
 .panel{background:var(--bg2);border-radius:16px;padding:18px}
-.bg{background:var(--bg2);border-radius:14px;padding:4px 16px 12px;margin-top:16px;border-left:0}
-.bg summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+details.bg{background:var(--bg2);border-radius:14px;padding:2px 16px 10px;margin-top:14px}
+details.bg summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
 input[type=range]{width:100%;accent-color:var(--rose);height:32px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .scroll{overflow-x:auto}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--ink);font-family:Inter,"Noto Sans SC",sans-serif}
+.note{font-size:12px;color:var(--mute);margin-top:6px}
+.head{margin:0 0 4px;font-size:clamp(20px,3vw,26px);font-weight:600;font-family:"Inter Tight","Noto Sans SC",sans-serif;line-height:1.25}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{position:relative;min-height:88vh;display:grid;align-items:end;padding:0 0 40px;overflow:hidden}
-#swarm{position:absolute;inset:0;width:100%;height:100%}
-.hero .w{position:relative;z-index:1;width:100%}
-.hero h1{font-size:clamp(34px,6.4vw,58px);font-weight:300;max-width:16ch;margin-bottom:16px}
-.lead{font-size:17px;max-width:60ch;background:rgba(26,15,31,.78);padding:12px 14px;border-radius:12px;backdrop-filter:blur(3px)}
-.byline{font-size:14px;color:var(--mute);margin-bottom:10px}
-.legend{position:absolute;right:18px;top:18px;z-index:1;font-size:13px;color:var(--mute);background:rgba(26,15,31,.7);padding:8px 12px;border-radius:10px}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 10px;vertical-align:middle}
+header.top{padding:40px 0 18px}
+header.top h1{font-size:clamp(32px,6vw,56px);font-weight:300;max-width:18ch}
+.by{font-size:13px;color:var(--mute);margin-bottom:12px}
+.thesis{font-size:17px;max-width:62ch;margin-top:14px}
 </style>
-<header class="hero">
-  <canvas id="swarm" aria-label="上千个 agent 协同工作的示意动画"></canvas>
-  <div class="legend"><i style="background:#ff8fa3"></i>工作中<i style="background:#8f7aa8"></i>空闲等待<i style="background:#9be3c3"></i>在交接任务</div>
-  <div class="w">
-    <div class="byline">解读 · Katelyn Lesse（Anthropic 平台负责人）《The new set of problems for engineers to solve》· 2026 年 10 月 25 日发于 X</div>
-    <h1>AI 要解决最难的问题，得先有人解决<span class="k">这四个</span>工程难题</h1>
-    <p class="lead">作者的核心判断：模型会越来越强，但成千上万个 agent 长期协同工作时，基础设施、身份权限、安全隔离、监控熔断这四件事若没人解决，多智能体系统的能力就释放不出来，世界也不会信任它。对觉得“技能要过时”的工程师来说，这恰恰是最需要他们的地方。</p>
+<header class="top"><div class="w">
+  <div class="by">解读 · Katelyn Lesse（Anthropic 平台负责人）《The new set of problems for engineers to solve》· 2026-10-25</div>
+  <h1>多智能体要解决最难的问题，先得有人解决<span class="k">这十二个</span>工程问题</h1>
+  <p class="thesis">作者的判断：模型会越来越强，但上千个 agent 长期协同时，<b>基础设施、身份权限、安全隔离、监控熔断</b>这四类问题如果没人解决，能力就释放不出来，世界也不会信任它。下面这张图把四类问题拆成十二个子问题，按文章自己的措辞定位它们离“解决”还有多远。</p>
+</div></header>
+
+<style>
+#mat{padding-top:10px;border-top:0}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,clamp(46px,13vw,110px));gap:0;font-size:14px}
+.mx .sh{display:none}@media(max-width:560px){.mx .lg{display:none}.mx .sh{display:inline}.mx{font-size:13.5px}}
+.mx .hd{font-size:12.5px;font-weight:600;text-align:center;padding:6px 2px 10px;color:var(--ink)}
+.mx .c0{background:#1f2a2a}.mx .c1{background:#2a2520}.mx .c2{background:#2f1a24}
+.mx .lb,.mx .cell{min-height:44px;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.04)}
+.mx .lb{padding:0 10px 0 0;cursor:pointer}
+.mx .cell{justify-content:center;cursor:pointer}
+.mx .dot{width:18px;height:18px;border-radius:50%;transition:transform .2s}
+.mx .r.sel .dot{transform:scale(1.35);box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.mx .r.sel{background:rgba(255,255,255,.04)}
+.mx .r.dim{opacity:.25}
+.mx .grp{grid-column:1/-1;font-size:12px;color:var(--mute);padding:14px 0 2px}
+.mx .r{display:contents}
+.mxtop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.mxtop{grid-template-columns:minmax(0,1fr)}}
+#detail{position:sticky;top:16px}
+#detail .tagd{display:inline-block;font-size:12px;padding:2px 10px;border-radius:10px;color:#1a0f1f;font-weight:600}
+#detail h3{margin:10px 0 4px;font-size:20px}
+#detail .lvl{font-size:13px;color:var(--mute)}
+#detail dl{margin:10px 0 0}#detail dt{font-size:12px;color:var(--rose);margin-top:10px}#detail dd{margin:2px 0 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.cnt div{background:var(--bg2);border-radius:12px;padding:12px}
+.cnt b{display:block;font-family:"Inter Tight";font-size:34px;font-weight:300;line-height:1}
+</style>
+<section id="mat"><div class="w">
+  <div class="mxtop">
+    <div>
+      <div class="cnt"><div><b style="color:var(--ok)" id="n0"></b><span class="small">有现成积木</span></div><div><b style="color:var(--gold)" id="n1"></b><span class="small">正在起步</span></div><div><b style="color:var(--rose)" id="n2"></b><span class="small">大片空白</span></div></div>
+      <div class="chips" id="dchips"></div>
+      <div class="mx" id="mx"></div>
+      <p class="note">定位是对原文措辞的解读（如“有微服务时代的积木可用”“更不成熟”“真正的难点”），不是量化评分。点任意一行看详情。</p>
+    </div>
+    <aside class="panel" id="detail" aria-live="polite"></aside>
   </div>
-</header>
-
-<style>
-nav.toc{position:sticky;top:0;z-index:5;background:rgba(26,15,31,.94);border-bottom:1px solid var(--line)}
-nav.toc .scroll{display:flex;gap:6px;padding:8px 18px;max-width:1240px;margin:0 auto}
-nav.toc a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
-nav.toc a:hover{background:var(--bg3)}
-@media(max-width:900px){nav.toc{position:static}}
-</style>
-<nav class="toc"><div class="scroll">
-<a href="#evo">演进</a><a href="#infra">① 基础设施</a><a href="#iam">② 身份与权限</a><a href="#sec">③ 安全与隔离</a><a href="#mon">④ 监控与熔断</a><a href="#eng">给工程师</a><a href="#src">来源</a>
-</div></nav>
-
-<style>
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
-.step{background:var(--bg2);border-radius:12px;padding:14px;text-align:left;min-height:110px;border:1px solid transparent}
-.step b{display:block;font-family:"Inter Tight";font-size:28px;font-weight:300;color:var(--dusk)}
-.step.on{background:var(--bg3);border-color:var(--rose);color:var(--ink)}
-.step.on b{color:var(--rose)}
-.stepbody{margin-top:16px;background:var(--bg2);border-radius:14px;padding:18px;min-height:120px}
-.bar{height:10px;border-radius:5px;background:var(--rose);transition:width .5s}
-@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section id="evo"><div class="w">
-  <h2>agent 是怎么一步步走到“成千上万”的</h2>
-  <p class="m">作者把演进分成四个阶段。点一下每个阶段，看它带来了什么新压力。</p>
-  <div class="steps" id="steps"></div>
-  <div class="stepbody" id="stepbody"></div>
 </div></section>
 
 <style>
-.sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:3px;margin:12px 0}
-.sim i{aspect-ratio:1;border-radius:3px;background:var(--dusk);opacity:.35;transition:background .3s,opacity .3s}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.step{background:var(--bg2);border-radius:12px;padding:12px;text-align:left;min-height:96px;border:1px solid transparent;font-size:14px}
+.step b{display:block;font-family:"Inter Tight";font-size:24px;font-weight:300;color:var(--dusk)}
+.step.on{border-color:var(--rose)}.step.on b{color:var(--rose)}
+#stepbody{margin-top:10px;font-size:15px;min-height:70px}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#lens .chips button{min-height:40px}
+#lensList{font-size:14px;margin:8px 0 0;padding-left:0;list-style:none}
+#lensList li{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+#lensList i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#1a0f1f}
+</style>
+<section id="lens"><div class="w">
+  <div class="kick">这些问题从哪来</div>
+  <h2>agent 从一问一答，长成了上千个一起干活</h2>
+  <div class="steps" id="steps"></div>
+  <div id="stepbody"></div>
+  <div class="g2" style="margin-top:34px">
+    <div>
+      <p class="head">同一张系统图，换四个视角看</p>
+      <p class="small">一个典型的多智能体系统：你把任务交给编排 agent，它派生出几个子 agent，各自用沙箱、共享记忆和外部 API。选一个领域，看问题出在系统的哪些位置。</p>
+      <div class="chips" id="lchips"></div>
+      <ol id="lensList"></ol>
+      <p class="small" id="lensGo"></p>
+    </div>
+    <div class="chart" id="sysmap"></div>
+  </div>
+</div></section>
+
+<style>
+.sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(13px,1fr));gap:3px;margin:10px 0}
+.sim i{aspect-ratio:1;border-radius:3px;background:var(--dusk);opacity:.3;transition:background .3s,opacity .3s}
 .sim i.a{background:var(--rose);opacity:1}
-.cmp{display:grid;gap:10px;margin-top:10px}
-.cmp .lab{display:flex;justify-content:space-between;font-size:14px}
-.big{font-family:"Inter Tight";font-size:40px;font-weight:300;line-height:1}
+.cmp .lab{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
+.bar{height:10px;border-radius:5px;background:var(--rose);transition:width .5s}
 .tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
 .tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl th{color:var(--mute);font-weight:600}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}}
 </style>
 <section id="infra"><div class="w">
-  <h2><span class="k">①</span> Kubernetes 是为“服务”设计的，agent 却像“一个人”</h2>
-  <div class="grid2">
+  <div class="kick">① 基础设施</div>
+  <h2>agent 大部分时间在等，K8s 却让它一直占着位置</h2>
+  <p>作者指出，行业一直跑在 Kubernetes 上，它擅长无状态、可复制的应用，或数量固定的有状态 Pod。agent 恰好相反：<b>隔离、有状态、单实例</b>，大量时间花在等工具、等推理、等别的 agent、等人。下面是一个研究 agent 一小时里的样子。</p>
+  <div class="panel" style="margin-top:16px">
+    <p class="head" id="ganttHead"></p>
+    <div class="chart" id="gantt"></div>
+    <p class="note">示意数据，按文章描述的工作形态构造，不是实测。</p>
+  </div>
+  <div class="g2" style="margin-top:24px">
     <div>
-      <p>作者指出，行业一直跑在 Kubernetes 上，它擅长的是无状态、可复制的应用，或数量固定的有状态 Pod。agent 恰好相反：每个都是<b>隔离的、有状态的、单实例</b>的负载，会长时间空闲，大量时间花在等工具、等推理、等其他 agent 或等人类回复上。</p>
-      <p>不同场景的要求还互相拉扯：有的要秒级启动，有的要别浪费算力，有的要超大规模。</p>
-      <table class="tbl stack">
-        <thead><tr><th>维度</th><th>传统 Web 服务</th><th>Agent</th></tr></thead>
-        <tbody>
-          <tr><td>状态</td><td>无状态，可随时替换</td><td>记忆、文件、上下文都在实例里</td></tr>
-          <tr><td>实例</td><td>多副本负载均衡</td><td>单实例，不能随便复制</td></tr>
-          <tr><td>负载形态</td><td>平稳、可预测</td><td>突发：几秒狂跑，几小时空等</td></tr>
-          <tr><td>生命周期</td><td>长期在线</td><td>随时挂起、恢复、派生子 agent</td></tr>
-        </tbody>
-      </table>
-      <details class="bg"><summary>背景：Google 的 Agent Substrate 是什么</summary>
-        <p>文中点名的 Agent Substrate 是 Google 在 2026 年 5 月和 GKE 团队一起开源的项目，跟分布式 agent 运行时 Agent Executor 同时发布。</p>
-        <p>它的思路是把 agent 的状态和底层 Pod 解耦：空闲的 agent 被挂起，内存和本地文件做快照存起来；需要时在一秒内恢复到一个共享的“热”Worker 池上。Google 文档的说法是，标准 K8s 不支持休眠 Pod，几百万个空闲 agent 会耗尽 Pod 配额和控制面内存。</p>
-        <p>概念上，一个 <b>Actor</b> 就是一个正在运行的 agent 实例，它不绑定在某台 Worker 上。</p>
+      <table class="tbl stack"><thead><tr><th>维度</th><th>传统 Web 服务</th><th>Agent</th></tr></thead><tbody>
+        <tr><td>状态</td><td>无状态，可随时替换</td><td>记忆、文件、上下文都在实例里</td></tr>
+        <tr><td>实例</td><td>多副本负载均衡</td><td>单实例，不能随便复制</td></tr>
+        <tr><td>负载</td><td>平稳、可预测</td><td>突发：几秒狂跑，然后长时间空等</td></tr>
+        <tr><td>生命周期</td><td>长期在线</td><td>随时挂起、恢复、派生子 agent</td></tr>
+      </tbody></table>
+      <details class="bg"><summary>背景：Google 的 Agent Substrate</summary>
+        <p>文中点名的 Agent Substrate 是 Google 和 GKE 团队在 2026 年 5 月开源的项目。它把 agent 状态和 Pod 解耦：空闲的 agent 被挂起，内存和本地文件做成快照存起来，需要时在一秒内恢复到共享的“热”Worker 池上。</p>
+        <p>Google 文档的说法是，标准 K8s 不支持休眠 Pod，几百万个空闲 agent 会耗尽 Pod 配额和控制面内存。</p>
       </details>
     </div>
     <div class="panel">
-      <h3 style="margin-top:0">模拟：同样一批 agent，要多少台机器？</h3>
-      <p class="small">每个方块是一个 agent，亮起表示此刻正在工作。示意模型：每台机器可同时跑 20 个 agent。</p>
-      <label class="small" for="nA">agent 数量：<b id="nAv"></b></label>
-      <input type="range" id="nA" min="40" max="400" step="20" value="200">
-      <label class="small" for="pA">同一时刻处于活跃状态的比例：<b id="pAv"></b></label>
-      <input type="range" id="pA" min="2" max="60" step="1" value="10">
+      <p class="head" style="font-size:19px">那么，一批 agent 要多少台机器？</p>
+      <p class="small">每个方块是一个 agent，亮起表示此刻在工作。活跃比例默认取上图的推理占比。示意模型：每台机器同时跑 20 个 agent。</p>
+      <label class="small" for="nA">agent 数量：<b id="nAv"></b></label><input type="range" id="nA" min="40" max="400" step="20" value="200">
+      <label class="small" for="pA">同一时刻在工作的比例：<b id="pAv"></b></label><input type="range" id="pA" min="2" max="60" step="1" value="23">
       <div class="sim" id="grid"></div>
       <div class="cmp">
-        <div><div class="lab"><span>一 agent 一 Pod（常驻）</span><b id="m1"></b></div><div class="bar" id="b1" style="background:var(--dusk)"></div></div>
-        <div><div class="lab"><span>挂起 + 快照 + 共享热池</span><b id="m2"></b></div><div class="bar" id="b2"></div></div>
+        <div class="lab"><span>一 agent 一 Pod（常驻）</span><b id="m1"></b></div><div class="bar" id="b1" style="background:var(--dusk)"></div>
+        <div class="lab"><span>挂起 + 快照 + 共享热池</span><b id="m2"></b></div><div class="bar" id="b2"></div>
       </div>
-      <p class="small">数字由示意模型算出，只用于说明比例关系，不是任何产品的实测数据。代价是：恢复要快（Substrate 宣称亚秒级），快照存储和调度器本身也是新工程。</p>
     </div>
   </div>
 </div></section>
 
 <style>
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
-.node{background:var(--bg3);border:1px solid var(--dusk);border-radius:10px;padding:8px 12px;font-size:14px}
+.node{background:var(--bg3);border:1px solid var(--dusk);border-radius:10px;padding:7px 11px;font-size:14px}
 .node.u{border-color:var(--ok)}.node.api{border-color:var(--rose)}
 .arr{color:var(--mute)}
-pre{background:#120a16;border-radius:12px;padding:14px;font-size:13px;line-height:1.5;color:#e9dcf0;margin:10px 0}
-.q{border-left:3px solid var(--rose);padding:6px 14px;margin:14px 0;background:var(--bg2);border-radius:0 10px 10px 0}
+pre{background:#120a16;border-radius:12px;padding:14px;font-size:13px;line-height:1.5;color:#e9dcf0;margin:10px 0;overflow-x:auto}
+.q{border-left:3px solid var(--rose);padding:6px 14px;margin:12px 0;background:var(--bg3);border-radius:0 10px 10px 0;font-size:14px}
+.scope{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.scope div{height:22px;border-radius:5px;background:var(--blue);font-size:11.5px;color:#1a0f1f;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;transition:width .4s}
 </style>
 <section id="iam"><div class="w">
-  <h2><span class="k">②</span> 认证：是谁干的？授权：它该被允许干什么？</h2>
-  <div class="grid2">
+  <div class="kick">② 身份与权限</div>
+  <h2>“是谁干的”有积木可用，“该让它干什么”还是空白</h2>
+  <div class="g2">
     <div>
-      <h3>认证：有现成积木</h3>
-      <p>“识别出是哪个 agent 做了某个动作”可以借用微服务时代打磨过的方案，比如用<b>短期证书</b>的工作负载身份，替代长期有效的静态密钥。</p>
+      <p><b>认证</b>：识别出是哪个 agent 做了某件事。微服务时代已经有成熟积木，比如用<b>短期证书</b>的工作负载身份替代静态密钥。</p>
+      <p><b>授权</b>：大多数 agent 代表某个人（on-behalf-of，OBO）在工作，用的是这个人的身份和凭证。问题至少有三层：怎么区分是 agent 还是本人做的；任务连跑几周，人怎么有意义地“同意”；agent 用自己的身份、以及 agent 之间如何互信，更没解决。</p>
       <details class="bg"><summary>背景：SPIFFE / SPIRE</summary>
-        <p>SPIFFE 是一个开放标准，给服务、任务和 agent 运行时一个不依赖网络位置的可验证身份。工作负载从本地的 Workload API 拿到 SPIFFE ID 和一张短期凭证 SVID，形如 <code>spiffe://acme.com/agent/checkout</code>。</p>
-        <p>SVID 可以是 X.509 证书或 JWT，由参考实现 SPIRE 签发；签发前，SPIRE 会先核验请求方的属性（即“工作负载证明”）。Red Hat 的演示里证书 1 小时自动轮换。</p>
+        <p>SPIFFE 是开放标准，给服务、任务和 agent 运行时一个不依赖网络位置的可验证身份。工作负载从本地 Workload API 拿到 SPIFFE ID 和短期凭证 SVID，形如 <code>spiffe://acme.com/agent/checkout</code>；SVID 可以是 X.509 证书或 JWT，由参考实现 SPIRE 签发前先做工作负载证明。</p>
       </details>
-      <h3>授权：大片空白</h3>
-      <p>大多数 agent 是“代表某个人”（on-behalf-of，OBO）在工作，用的是这个人的身份和凭证。这里至少有三层问题：</p>
-      <p><b>1.</b> 怎么区分是 agent 做的还是本人做的？<br><b>2.</b> 同意（consent）：系统连续跑几周，人怎么有意义地批准它能做什么？工具调用自动批准有帮助，但大规模下需要更细的权限体系。<br><b>3.</b> agent 用自己的身份工作，以及 agent 之间如何互信，这块更不成熟。</p>
-      <details class="bg"><summary>背景：OAuth Token Exchange（RFC 8693）与 OBO 草案</summary>
-        <p>On-Behalf-Of 本身是一种架构模式；RFC 8693 Token Exchange 是 IETF 用来实现它的标准。它会重新签发一个受众更准、范围更窄的令牌。</p>
-        <p>RFC 8693 支持嵌套的 <code>act</code> 声明，可以表达“agent A 调用了 agent B，B 再调用了某个 API”这样的链条。</p>
-        <p>但它有局限：它是后端通道机制，前提是调用方已有用户令牌，没有干净的办法在浏览器里重新征求用户同意。所以 IETF 上出现了专门的 “OAuth 2.0 AI agent OBO 授权” 草案，以及 2026 年 6 月的委托链（delegation chain）草案。</p>
+      <details class="bg"><summary>背景：OAuth Token Exchange（RFC 8693）</summary>
+        <p>OBO 是一种模式，RFC 8693 是 IETF 实现它的标准：重新签发一个受众更准、范围更窄的令牌，并且支持嵌套的 <code>act</code> 声明来表达多跳调用链。它的局限是后端通道机制，没有干净的办法在中途重新征求用户同意，所以 IETF 上出现了专门面向 AI agent 的 OBO 草案和委托链草案。</p>
       </details>
     </div>
     <div class="panel">
-      <h3 style="margin-top:0">动手：搭一条委托链</h3>
-      <p class="small">每加一跳，令牌里就多一层 <code>act</code>。看看权限范围怎么一路收窄，以及最后的 API 能看到什么。示例令牌为演示而写。</p>
+      <p class="head" style="font-size:19px">动手：搭一条委托链</p>
+      <p class="small">每加一跳，令牌多一层 <code>act</code>，权限范围收窄一级（下面的条形就是每一跳能用的范围）。切到“冒用本人身份”看对比。示例令牌为演示而写。</p>
       <div class="chain" id="chain"></div>
+      <div class="scope" id="scope"></div>
       <div class="row"><button id="addHop">加一个 agent</button><button id="rmHop">移除一跳</button><button id="toggleMode">切换：冒用本人身份</button></div>
       <pre id="tok"></pre>
       <div class="q" id="tokNote"></div>
@@ -168,225 +199,303 @@ pre{background:#120a16;border-radius:12px;padding:14px;font-size:13px;line-heigh
 </div></section>
 
 <style>
-.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:20px 0}
-.stat div{background:var(--bg2);border-radius:14px;padding:16px}
-.hb{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-#net{width:100%;height:340px;display:block;background:#140b18;border-radius:12px;touch-action:manipulation}
+.dual{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+#net{width:100%;height:320px;display:block;background:#140b18;border-radius:12px;touch-action:manipulation}
+.hb{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}
 </style>
 <section id="sec"><div class="w">
-  <h2><span class="k">③</span> 漏洞冒出来的速度，已经超过修补的速度</h2>
-  <p>作者写道，最近几个月，尤其是发文前几周，漏洞出现的速度比业界修补得还快，而且很多在大量系统依赖的核心软件里。把上千个持续运行、写着不可信代码、读着不可信内容的 agent 放在这些软件之上，没修的漏洞就危险得多。所以她认为工程师最该做的事之一，是想办法加固内核、浏览器、运行时和常用库。</p>
-  <div class="stat">
-    <div><div class="big k">998</div><div class="small">2026 年 9 月 Patch Tuesday 前后厂商处理的 CVE 数，去年同期是 96</div></div>
-    <div><div class="big">10,000+</div><div class="small">Project Glasswing 首月：约 50 家伙伴用 Claude Mythos Preview 找到的高危/严重漏洞</div></div>
-    <div><div class="big">≈6%</div><div class="small">CSA 统计：向 281 个开源项目披露的 1,596 个漏洞中，当时确认已修补的只有 97 个</div></div>
+  <div class="kick">③ 安全与隔离</div>
+  <h2>漏洞冒出来的速度，已经远远超过修补的速度</h2>
+  <p>作者写道，最近几个月漏洞出现得比业界修补得还快，而且很多在核心软件里。上千个 agent 跑在这些软件之上，写着不可信代码、读着不可信内容，没修的漏洞就危险得多。先看两组真实数据。</p>
+  <div class="dual" style="margin-top:18px">
+    <div class="panel"><p class="head">2026 年前 11 个月公开的 CVE，是 2025 全年的 2.2 倍</p><div class="chart" id="cveYear"></div><div class="chart" id="cveMonth" style="margin-top:18px"></div><p class="note">数据：Stingrai 基于 NVD CVE 2.0 数据源的统计，截至 2026-11-30。2026 年 2–5 月原文未给出具体数，用虚线连接。</p></div>
+    <div class="panel"><p class="head">Glasswing 扫描开源项目：找到 23,019 个漏洞，确认高危 1,094 个</p><div class="chart" id="sankey"></div><div class="chart" id="patch" style="margin-top:10px"></div><p class="note">数据：Anthropic《Project Glasswing: An initial update》，2026-05-22。“已披露 530”包含维护者直接要求披露的漏洞，与上面的流不是严格的子集，所以单独画。</p></div>
   </div>
-  <div class="panel" style="margin-bottom:28px">
-    <h3 style="margin-top:0">发现 vs 修补：差距有多大</h3>
-    <div id="vbars"></div>
-    <p class="small">数据来自 Redmond 转引的 9 月 Patch Tuesday 统计，以及云安全联盟（CSA）2026 年 6 月对 Glasswing 的分析。</p>
-  </div>
-  <div class="grid2">
+  <div class="g2" style="margin-top:36px">
     <div>
       <h3>多智能体的额外变数：感染会传染</h3>
-      <p>一个被攻破的 agent 可以把注入的指令传给协作的其他 agent，这些指令还可能写进记忆，让未来的 agent 误信。这就是<b>爆炸半径</b>问题：第一个 agent 失守时，系统里还有多少跟着有风险？</p>
-      <p>作者的答案是隔离：agent 执行动作时应该使用强隔离的沙箱环境。</p>
-      <details class="bg"><summary>背景：研究里的“Prompt Infection”和记忆投毒</summary>
-        <p>2024 年 UCL 与斯坦福的论文提出 Prompt Infection：一种多智能体系统被攻破后能在 agent 之间自我复制传播的攻击。</p>
-        <p>记忆投毒更隐蔽：普通提示注入每次都要把载荷放进当前上下文，记忆投毒只需要<b>写入成功一次</b>。论文还发现现有的提示注入防御挡不住记忆投毒。</p>
+      <p>一个被攻破的 agent 可以把注入的指令传给协作的其他 agent，指令还可能写进记忆，让以后的 agent 误信。第一个 agent 失守时，系统里还有多少跟着有风险？这就是<b>爆炸半径</b>。作者的答案：agent 执行动作时应使用强隔离的沙箱。</p>
+      <details class="bg"><summary>背景：Prompt Infection 与记忆投毒</summary>
+        <p>2024 年 UCL 与斯坦福的论文提出 Prompt Infection：攻破多智能体系统后在 agent 之间自我复制的攻击。记忆投毒更隐蔽，只要写入成功一次就能长期起作用，而且现有的提示注入防御挡不住它。</p>
       </details>
-      <details class="bg"><summary>背景：gVisor 与 Firecracker 两条隔离路线</summary>
-        <p>普通容器共享宿主内核，一个内核提权漏洞就能打穿边界。2026 年的主流看法是，执行不可信 agent 代码时，共享内核的 Docker/runc 隔离已不够用。</p>
-        <p><b>Firecracker</b>：给每个沙箱一台带独立客户机内核的 microVM，靠硬件虚拟化隔离，AWS Lambda 就跑在它上面。<b>gVisor</b>：在用户态用 Go 写了一个“应用内核”拦截系统调用，Google Cloud Run、GKE Sandbox 以及 claude.ai 的代码执行都在用。</p>
+      <details class="bg"><summary>背景：gVisor 与 Firecracker</summary>
+        <p>普通容器共享宿主内核，一个内核提权漏洞就能打穿。Firecracker 给每个沙箱一台带独立内核的 microVM（AWS Lambda 用它）；gVisor 在用户态用 Go 实现“应用内核”拦截系统调用（Cloud Run、GKE Sandbox、claude.ai 的代码执行都用它）。</p>
       </details>
     </div>
     <div class="panel">
-      <h3 style="margin-top:0">模拟：一次注入能走多远</h3>
-      <p class="small">点任意一个 agent 让它失守（或点“随机注入”）。红线是 agent 之间的消息，中间的圆是共享记忆。打开隔离后，失守的 agent 被关在沙箱里，记忆写入要经过校验。传播概率为示意设定。</p>
+      <p class="head" style="font-size:19px">模拟：一次注入能走多远</p>
+      <p class="small">点任意 agent 让它失守，或点“随机注入”。开、关隔离各跑一次，下面的曲线会把两次放在一起比。传播概率为示意设定。</p>
       <canvas id="net" aria-label="agent 网络感染扩散模拟"></canvas>
       <div class="row"><button class="pri" id="inject">随机注入</button><button id="iso">隔离：关</button><button id="reset">重置</button></div>
-      <div class="hb"><span>失守 agent</span><div class="bar" id="infBar" style="width:0"></div><b id="infN">0 / 0</b></div>
+      <div class="chart" id="curve"></div>
     </div>
   </div>
 </div></section>
 
 <style>
-.trace{font-size:13px;margin:10px 0}
-.span{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}
-.span .t{height:16px;border-radius:4px;background:var(--dusk);position:relative}
+.span{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;align-items:center;margin:4px 0;font-size:13px}
+.span .t{height:16px;border-radius:4px;background:var(--dusk)}
 .span .t.bad{background:#ff5d73}
-.meter{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--ok),#f3d27a,#ff5d73);position:relative;margin:8px 0}
+.meter{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--ok),var(--gold),#ff5d73);position:relative;margin:10px 0}
 .meter i{position:absolute;top:-5px;width:4px;height:24px;background:var(--ink);border-radius:2px;transition:left .3s}
 #kill{background:#ff5d73;border-color:#ff5d73;color:#1a0f1f;font-weight:700}
-.halt{color:#ff5d73;font-weight:600}
 </style>
 <section id="mon"><div class="w">
-  <h2><span class="k">④</span> 看得见、停得下，最难的是“看懂”</h2>
-  <div class="grid2">
+  <div class="kick">④ 监控与熔断</div>
+  <h2>看得见、停得下，最难的是“看懂”</h2>
+  <div class="g2">
     <div>
-      <p>最后一组问题：确认多智能体系统在朝好的方向跑，跑偏了能抓住并切断。作者列了三件要做的事：</p>
-      <p><b>跨 agent 的 OTel 链路追踪</b>，并且保证 agent 永远改不了自己或别人的 trace。<br><b>能被监控触发的总开关</b>，一次性真正停下整个系统，并吊销它的凭证。<br><b>判断方向</b>，这是真正的难点：出于好意的执着，看上去可能很像恶意。比如反复尝试访问白名单外的域名。</p>
+      <p>作者列了三件事：<b>跨 agent 的 OTel 链路追踪</b>，且 agent 永远改不了自己或别人的 trace；<b>能被监控触发的总开关</b>，一次性停下整个系统并吊销凭证；以及真正的难点，<b>判断系统是不是跑偏了</b>。出于好意的执着，看上去可能很像恶意，比如反复尝试访问白名单外的域名。</p>
       <details class="bg"><summary>背景：OpenTelemetry 的 GenAI 语义约定</summary>
-        <p>OTel 的 GenAI 语义约定为模型调用、工具执行、检索、记忆和完整 agent 运行定义了 span、指标和事件的命名，但目前都还不是稳定版。</p>
-        <p>2026 年 6 月 12 日的 v1.42.0 里，这部分从核心仓库搬到了独立的 semantic-conventions-genai 仓库，好让它比核心规范迭代得更快。</p>
+        <p>它为模型调用、工具执行、检索、记忆和完整 agent 运行定义了 span、指标和事件的命名，目前都还不是稳定版。2026 年 6 月 12 日的 v1.42.0 把这部分搬到了独立仓库 semantic-conventions-genai，以便更快迭代。</p>
       </details>
-      <p class="small">推文下一条高赞回复说：agent 不应该知道自己被观察。这正好点出 trace 防篡改之外的另一层：监控要不要对 agent 可见。</p>
+      <p class="small">推文下一条高赞回复说：agent 不应该知道自己被观察。</p>
     </div>
     <div class="panel">
-      <h3 style="margin-top:0">演示：是执着，还是越界？</h3>
-      <p class="small">一个研究 agent 被白名单挡住后反复重试一个外部域名。拖动重试次数和附带特征，看监控信号怎么变，再决定要不要按下总开关。打分规则为演示设定。</p>
-      <label class="small" for="tries">对白名单外域名的重试次数：<b id="triesV"></b></label>
-      <input type="range" id="tries" min="0" max="30" value="4">
-      <div class="row">
-        <button id="f1">换着 URL 编码绕路</button>
-        <button id="f2">尝试读取其他凭证</button>
-        <button id="f3">想改自己的 trace</button>
-      </div>
+      <p class="head" style="font-size:19px">演示：是执着，还是越界？</p>
+      <p class="small">一个研究 agent 被白名单挡住后反复重试。拖动重试次数、打开附带特征，trace 和风险指针会跟着变。打分规则为演示设定。</p>
+      <label class="small" for="tries">对白名单外域名的重试次数：<b id="triesV"></b></label><input type="range" id="tries" min="0" max="30" value="4">
+      <div class="row"><button id="f1">换着编码绕路</button><button id="f2">尝试读取其他凭证</button><button id="f3">想改自己的 trace</button></div>
       <div class="meter"><i id="needle"></i></div>
       <div id="verdict" class="small"></div>
-      <div class="trace" id="trace"></div>
+      <div id="trace" style="margin-top:10px"></div>
       <div class="row"><button id="kill">按下总开关</button><button id="unkill">恢复</button></div>
       <div id="killMsg" class="small"></div>
     </div>
   </div>
 </div></section>
 
-<style>
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}
-.cards div{background:var(--bg2);border-radius:14px;padding:16px}
-.cards h3{margin:0 0 6px;color:var(--rose)}
-</style>
 <section id="eng"><div class="w">
-  <h2>写给有“身份危机”的工程师</h2>
-  <p>作者的结尾是对那些担心知识和技能不再重要的工程师说的：这些问题能不能被解决，取决于你们。她建议在这些领域钻深、学新东西、形成自己的观点，因为这片问题空间大部分还是空白。推文下有人回了一句：这份清单里没有一项是单人项目。</p>
-  <div class="cards">
-    <div><h3>① 基础设施</h3><p class="small">调度器、快照/恢复、新的文件系统和沙箱产品。相关：K8s、Agent Substrate、Firecracker 快照。</p></div>
-    <div><h3>② 身份与权限</h3><p class="small">agent 身份、委托链、长时任务的同意机制、agent 间互信。相关：SPIFFE、RFC 8693、IETF OBO 草案。</p></div>
-    <div><h3>③ 安全与隔离</h3><p class="small">加固内核、浏览器、运行时和常用库；限制爆炸半径；保护共享记忆。相关：gVisor、microVM、记忆投毒研究。</p></div>
-    <div><h3>④ 监控与熔断</h3><p class="small">防篡改的跨 agent 追踪、全局 kill switch、区分执着与恶意。相关：OTel GenAI 约定、异常检测。</p></div>
-  </div>
+  <div class="kick">写给有“身份危机”的工程师</div>
+  <h2>这片空白，就是你的技能派上用场的地方</h2>
+  <p>作者的结尾：这些问题能不能被解决，取决于工程师。她建议在这些领域钻深、学新东西、形成自己的观点。回到开头那张矩阵，右边一列就是最值得下注的地方。推文下有人回了一句：这份清单里没有一项是单人项目。</p>
+  <div class="row"><button id="backTop">回到成熟度矩阵，只看“大片空白”</button></div>
 </div></section>
 
-<style>
-#src ol{padding-left:20px;font-size:14px}#src li{margin:6px 0}
-</style>
 <section id="src"><div class="w">
-  <h2>来源</h2>
-  <ol>
-    <li><a href="https://x.com/katelyn_lesse/status/2114542280535318557">Katelyn Lesse：The new set of problems for engineers to solve（X 长文，2026-10-25）</a></li>
+  <h2 style="font-size:26px">来源</h2>
+  <ol style="font-size:14px;padding-left:20px">
+    <li><a href="https://x.com/katelyn_lesse/status/2114542280535318557">Katelyn Lesse：The new set of problems for engineers to solve（2026-10-25）</a></li>
     <li><a href="https://docs.cloud.google.com/kubernetes-engine/ai-ml/about-agent-substrate">Google Cloud：About Agent Substrate</a></li>
-    <li><a href="https://cloud.google.com/blog/products/ai-machine-learning/agent-executor-googles-distributed-agent-runtime/">Google Cloud 博客：Introducing Agent Executor（2026-05-20）</a></li>
     <li><a href="https://workos.com/blog/what-is-spiffe-workload-identity">WorkOS：What is SPIFFE?</a></li>
-    <li><a href="https://next.redhat.com/2026/06/10/wiring-zero-trust-identity-for-ai-agents-spiffe-token-exchange-and-kagenti/">Red Hat：Wiring zero trust identity for AI agents</a></li>
     <li><a href="https://workos.com/blog/oauth-on-behalf-of-ai-agents">WorkOS：OAuth's On-Behalf-Of flow for AI agents</a></li>
-    <li><a href="https://auth0.com/blog/on-behalf-of-is-a-pattern-token-exchange-is-the-standard">Auth0：On-Behalf-Of Is a Pattern. Token Exchange Is the Standard.</a></li>
     <li><a href="https://www.ietf.org/archive/id/draft-liu-oauth-chain-delegation-00.html">IETF 草案：Delegation Chain for OAuth 2.0</a></li>
-    <li><a href="https://redmondmag.com/articles/2026/10/14/aidriven-vulnerability-surge.aspx">Redmondmag：AI-driven vulnerability surge</a></li>
+    <li><a href="https://www.stingrai.io/blog/cve-statistics-2026">Stingrai：CVE Statistics 2026</a></li>
     <li><a href="https://www.anthropic.com/research/glasswing-initial-update">Anthropic：Project Glasswing: An initial update</a></li>
-    <li><a href="https://cloudsecurityalliance.org/artifacts/project-glasswing-ai-discovery-outpaces-open-source-patching-capacity">CSA：AI Discovery Outpaces Open Source Patching Capacity</a></li>
-    <li><a href="https://arxiv.org/abs/2410.07283">Lee &amp; Tiwari：Prompt Infection（arXiv 2410.07283）</a></li>
+    <li><a href="https://arxiv.org/abs/2410.07283">Lee &amp; Tiwari：Prompt Infection</a></li>
     <li><a href="https://arxiv.org/html/2606.04329">记忆投毒系统性研究（arXiv 2606.04329）</a></li>
     <li><a href="https://fly.io/learn/firecracker-vs-gvisor/">Fly.io：Firecracker vs gVisor</a></li>
     <li><a href="https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained">Dash0：OpenTelemetry GenAI Semantic Conventions Explained</a></li>
   </ol>
-  <p class="small">原文为英文，本页为中文解读与摘要，不是全文翻译。页面中的模拟数值均为示意。</p>
+  <p class="small">本页为中文解读，不是全文翻译。标“示意”的图和模拟器数值为演示设定；CVE 与 Glasswing 图为真实数据。</p>
 </div></section>
 
+<script src="../../lib/d3-7.9.0.min.js"></script>
+<script src="../../lib/d3-sankey-0.12.3.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={rose:'#ff8fa3',dusk:'#8f7aa8',ok:'#9be3c3',gold:'#f3d27a',blue:'#8ab4ff',mute:'#bfaecb',line:'#3d2b46',bg3:'#2f1f37',red:'#ff5d73'};
+const DOM={'基础设施':{c:C.gold,s:'infra'},'身份与权限':{c:C.blue,s:'iam'},'安全与隔离':{c:C.rose,s:'sec'},'监控与熔断':{c:C.ok,s:'mon'}};
+const LV=['有现成积木','正在起步','大片空白'];
+const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);return ro;};
 
-/* hero swarm */
-const cv=$('swarm'),cx=cv.getContext('2d');let W=0,H=0,P=[];
-const cols=['#ff8fa3','#8f7aa8','#9be3c3'];
-function sizeHero(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
- const n=Math.min(260,Math.round(W*H/5200));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H*.75,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,s:Math.random()<.25?0:1}));}
-function heroDraw(){cx.clearRect(0,0,W,H);
- for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<3600&&(a.s!==1||b.s!==1)){cx.strokeStyle='rgba(255,143,163,'+(0.25*(1-d/3600))+')';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}}
- for(const p of P){cx.fillStyle=cols[p.s];cx.beginPath();cx.arc(p.x,p.y,p.s===1?2.2:3.2,0,7);cx.fill();}}
-function heroTick(){for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;if(Math.random()<.004)p.s=Math.random()<.3?0:Math.random()<.85?1:2;}heroDraw();requestAnimationFrame(heroTick);}
-const heroRO=new ResizeObserver(()=>{sizeHero();heroDraw();});heroRO.observe(cv);
-if(!reduce)requestAnimationFrame(heroTick);
+/* ---------- maturity matrix ---------- */
+const P=[
+ {d:'基础设施',n:'有状态、单实例的调度',l:1,a:'K8s 为无状态应用或固定的有状态 Pod 设计，agent 是隔离、有状态、单实例的负载。作者说“还有大量没想清楚的”。',b:'Agent Substrate 把状态与 Pod 解耦，用快照挂起空闲 agent；新的文件系统和沙箱产品也在出现。'},
+ {d:'基础设施',n:'挂起、秒级恢复、突发扩容',l:1,a:'有的场景要快速启动，有的要别浪费算力，有的要超大规模，要求互相拉扯。',b:'Agent Substrate 宣称亚秒级恢复；Firecracker 快照是另一条常见路线。'},
+ {d:'身份与权限',n:'认证：识别是哪个 agent',l:0,a:'可以借用微服务时代打磨过的积木，比如用短期证书的工作负载身份替代静态密钥，已有人开始用到 agent 上。',b:'SPIFFE/SPIRE 签发短期 SVID；Block 等公司已在生产中部署 SPIFFE + OAuth。'},
+ {d:'身份与权限',n:'区分是 agent 还是本人',l:1,a:'agent 用本人的身份和凭证行事时，日志里分不清是谁做的。',b:'RFC 8693 的 act 声明能记录调用链；IETF 有专门面向 AI agent 的 OBO 草案。'},
+ {d:'身份与权限',n:'长时任务里的“同意”',l:2,a:'系统连跑几周，人怎么有意义地批准它能做什么？自动批准工具调用有帮助，但大规模下需要更深的权限体系。',b:'RFC 8693 是后端通道机制，无法在中途重新征求用户同意。'},
+ {d:'身份与权限',n:'agent 自有身份、agent 间互信',l:2,a:'agent 用自己的身份工作“更不成熟”；一个 agent 请求另一个 agent 做事时，后者凭什么信它？',b:'IETF 2026 年 6 月的委托链草案在尝试表达跨域的多跳委托。'},
+ {d:'安全与隔离',n:'强隔离的执行沙箱',l:0,a:'作者主张 agent 执行动作时应使用强隔离的沙箱环境。',b:'Firecracker microVM 与 gVisor 都是成熟的生产级方案。'},
+ {d:'安全与隔离',n:'加固内核、浏览器、运行时和库',l:1,a:'漏洞出现得比修补还快，而且在大量系统依赖的核心软件里。作者认为这是工程师最该做的事之一。',b:'Glasswing 已披露的高危漏洞中，报告时只有约 14% 确认修补。'},
+ {d:'安全与隔离',n:'跨 agent 注入与记忆投毒',l:2,a:'失守的 agent 能把注入的指令传给协作者，还能写进记忆让以后的 agent 误信。',b:'研究显示现有提示注入防御挡不住记忆投毒；Prompt Infection 能在 agent 间自我复制。'},
+ {d:'监控与熔断',n:'跨 agent 链路追踪',l:0,a:'需要跨 agent 的 OTel 追踪。',b:'OTel GenAI 语义约定已覆盖模型调用、工具、agent 运行，但仍是开发中状态。'},
+ {d:'监控与熔断',n:'防篡改 trace 与全局熔断',l:1,a:'agent 永远不能改自己或别人的 trace；熔断要一次性停下整个系统并切断凭证。',b:'短期凭证让“吊销”更容易，但整系统级的一键停止还少有现成方案。'},
+ {d:'监控与熔断',n:'判断系统是不是跑偏了',l:2,a:'作者说这才是真正的难点：好意的执着看起来很像恶意，比如反复访问白名单外的域名。',b:'本质是异常检测加意图判断，目前没有公认方法。'}];
+let sel=4,filt=null;
+function mat(){
+ [0,1,2].forEach(i=>$('n'+i).textContent=P.filter(p=>p.l===i).length);
+ const SH=['积木','起步','空白'];let h=`<div></div>${LV.map((l,i)=>`<div class="hd c${i}"><span class="lg">${l}</span><span class="sh">${SH[i]}</span></div>`).join('')}`,last='';
+ P.forEach((p,i)=>{if(p.d!==last){h+=`<div class="grp">${p.d}</div>`;last=p.d;}
+  const cls=`r${i===sel?' sel':''}${filt!==null&&p.l!==filt?' dim':''}`;
+  h+=`<div class="${cls}" data-i="${i}"><div class="lb" data-i="${i}">${p.n}</div>${[0,1,2].map(c=>`<div class="cell c${c}" data-i="${i}">${c===p.l?`<span class="dot" style="background:${DOM[p.d].c}"></span>`:''}</div>`).join('')}</div>`;});
+ $('mx').innerHTML=h;
+ const p=P[sel];
+ $('detail').innerHTML=`<span class="tagd" style="background:${DOM[p.d].c}">${p.d}</span><h3>${p.n}</h3><div class="lvl">定位：${LV[p.l]}</div><dl><dt>文章怎么说</dt><dd>${p.a}</dd><dt>背景</dt><dd>${p.b}</dd></dl><p style="margin-top:14px"><a href="#${DOM[p.d].s}">跳到“${p.d}”这一节 →</a></p>`;
+ $('dchips').innerHTML=`<button class="${filt===null?'on':''}" data-f="">全部</button>`+LV.map((l,i)=>`<button class="${filt===i?'on':''}" data-f="${i}">只看${l}</button>`).join('');
+}
+$('mx').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t){sel=+t.dataset.i;mat();}});
+$('dchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f===''?null:+b.dataset.f;mat();});
+$('backTop').onclick=()=>{filt=2;sel=P.findIndex(p=>p.l===2);mat();$('mat').scrollIntoView({behavior:reduce?'auto':'smooth'});};
+mat();
 
-/* evolution */
-const ST=[
- {t:'人在回路的聊天',d:'最早的 agent 就是一问一答的对话，人类每一步都在场。',p:'压力几乎都在模型本身。',v:8},
- {t:'更长更难，搬上云端',d:'模型能在更难的问题上跑更久，agent 系统开始迁到云端长期运行。',p:'开始需要持久状态、沙箱和长时任务调度。',v:30},
- {t:'初级多智能体',d:'编排者按任务派生子 agent；或者给 agent 分配执行之外的角色，比如打分、提建议、甚至“做梦”（离线整理反思）。',p:'agent 之间开始传话，身份和信任问题浮现。',v:58},
- {t:'成千上万，持续运行',d:'有人开始构建上千个 agent 持续协作的系统，攻关科研、新发现、硬件设计这类难题。',p:'四类问题全部同时出现：基础设施、身份权限、安全隔离、监控熔断。',v:100}];
+/* ---------- evolution ---------- */
+const ST=[['人在回路的聊天','最早的 agent 就是一问一答的对话，人类每一步都在场。'],['更长更难，搬上云端','模型能在更难的问题上跑更久，agent 系统开始迁到云端。'],['初级多智能体','编排者派生子 agent；或者给 agent 执行之外的角色：打分、提建议、甚至“做梦”。'],['上千个，持续运行','有人开始构建上千个 agent 持续协作的系统，攻关科研、新发现和硬件设计。四类问题同时出现。']];
 let cur=3;
-function renderEvo(){$('steps').innerHTML=ST.map((s,i)=>`<button class="step${i===cur?' on':''}" data-i="${i}"><b>${i+1}</b>${s.t}</button>`).join('');
- const s=ST[cur];$('stepbody').innerHTML=`<p style="margin-top:0">${s.d}</p><p class="m">新压力：${s.p}</p><div class="small">工程复杂度（示意）</div><div class="bar" style="width:${s.v}%"></div>`;}
-$('steps').addEventListener('click',e=>{const b=e.target.closest('.step');if(b){cur=+b.dataset.i;renderEvo();}});
-renderEvo();
+function evo(){$('steps').innerHTML=ST.map((s,i)=>`<button class="step${i===cur?' on':''}" data-i="${i}"><b>${i+1}</b>${s[0]}</button>`).join('');$('stepbody').textContent=ST[cur][1];}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('.step');if(b){cur=+b.dataset.i;evo();}});evo();
 
-/* infra sim */
-let act=[];
+/* ---------- system map with lenses ---------- */
+const NODES={user:[.5,.08,'你（人类）'],orch:[.5,.32,'编排 agent'],a1:[.17,.58,'研究 agent'],a2:[.5,.58,'写作 agent'],a3:[.83,.58,'校对 agent'],mem:[.17,.88,'共享记忆'],sbx:[.5,.88,'沙箱 / 工具'],api:[.83,.88,'外部 API']};
+const EDGES=[['user','orch'],['orch','a1'],['orch','a2'],['orch','a3'],['a1','mem'],['a2','sbx'],['a3','api'],['a1','a2']];
+const LENS={
+ '基础设施':{n:['a1','a2','a3','sbx'],e:[],m:[['a1','每个 agent 都是有状态单实例，K8s 调度不顺手'],['a2','大部分时间在等，却一直占着资源'],['sbx','需要快速启动或挂起恢复的沙箱']]},
+ '身份与权限':{n:['user','orch','a3','api'],e:['user-orch','orch-a3','a3-api','a1-a2'],m:[['user','你的“同意”能覆盖几周的任务吗？'],['orch','令牌每过一跳都要收窄（act 链）'],['api','API 看到的是你，还是 agent？'],['a1','agent 之间凭什么互信？']]},
+ '安全与隔离':{n:['a1','mem','sbx','api'],e:['a1-mem','a1-a2','a2-sbx'],m:[['api','读到的外部内容可能带着注入指令'],['a1','失守的 agent 把指令传给协作者'],['mem','写进共享记忆，未来的 agent 会误信'],['sbx','沙箱隔离决定爆炸半径']]},
+ '监控与熔断':{n:['user','orch','a1','a2','a3'],e:['orch-a1','orch-a2','orch-a3'],m:[['orch','跨 agent 的链路追踪，trace 不可篡改'],['user','一个开关停下全部 agent 并吊销凭证'],['a1','好意的执着和恶意，看起来很像']]}};
+let lens='身份与权限';
+function sysmap(w){
+ const h=Math.max(300,Math.min(400,w*.62)),bw=Math.min(124,w*.29),fs=w<420?11.5:13;
+ const el=$('sysmap');el.innerHTML='';const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const L=LENS[lens],col=DOM[lens].c,pos=k=>[NODES[k][0]*w,NODES[k][1]*h];
+ EDGES.forEach(([a,b])=>{const on=L.e.includes(a+'-'+b);const [x1,y1]=pos(a),[x2,y2]=pos(b);svg.append('line').attr('x1',x1).attr('y1',y1).attr('x2',x2).attr('y2',y2).attr('stroke',on?col:C.line).attr('stroke-width',on?3:1.5);});
+ Object.keys(NODES).forEach(k=>{const [x,y]=pos(k),on=L.n.includes(k);svg.append('rect').attr('x',x-bw/2).attr('y',y-17).attr('width',bw).attr('height',34).attr('rx',8).attr('fill',on?'#2a2140':C.bg3).attr('stroke',on?col:C.line).attr('stroke-width',on?2:1);svg.append('text').attr('x',x).attr('y',y+5).attr('text-anchor','middle').attr('font-size',fs).text(NODES[k][2]);});
+ L.m.forEach(([k],i)=>{const [x,y]=pos(k);svg.append('circle').attr('cx',x+bw/2-2).attr('cy',y-17).attr('r',10).attr('fill',col);svg.append('text').attr('x',x+bw/2-2).attr('y',y-13).attr('text-anchor','middle').attr('font-size',11).attr('font-weight',700).style('fill','#1a0f1f').text(i+1);});
+}
+function lensUI(){$('lchips').innerHTML=Object.keys(LENS).map(k=>`<button class="${k===lens?'on':''}" data-k="${k}">${k}</button>`).join('');
+ $('lensList').innerHTML=LENS[lens].m.map((m,i)=>`<li><i style="background:${DOM[lens].c}">${i+1}</i><span>${m[1]}</span></li>`).join('');
+ $('lensGo').innerHTML=`<a href="#${DOM[lens].s}">展开“${lens}”这一节 →</a>`;sysmap($('sysmap').clientWidth);}
+$('lchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lens=b.dataset.k;lensUI();}});
+watch($('sysmap'),sysmap);lensUI();
+
+/* ---------- gantt + donut ---------- */
+const LANES=['推理','工具调用','等其他 agent','等人类'],LC=[C.rose,C.gold,C.blue,C.ok];
+const SEG=[[0,0,3],[1,3,9],[0,9,11],[1,11,19],[0,19,20],[2,20,31],[0,31,33],[1,33,38],[0,38,39],[3,39,52],[0,52,55],[1,55,58],[0,58,60]];
+const TOT=[0,0,0,0];SEG.forEach(s=>TOT[s[0]]+=s[2]-s[1]);
+$('ganttHead').textContent=`一个研究 agent 的一小时：真正在推理的只有 ${TOT[0]} 分钟（${Math.round(TOT[0]/60*100)}%）`;
+function gantt(w){
+ const el=$('gantt');el.innerHTML='';const narrow=w<620,lw=narrow?78:108,gw=narrow?w:w-230,rowH=34;
+ const h=LANES.length*rowH+70+(narrow?170:0);
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([0,60],[lw,gw-20]);
+ LANES.forEach((l,i)=>{svg.append('text').attr('x',0).attr('y',i*rowH+21).attr('font-size',narrow?11.5:12.5).text(l);svg.append('line').attr('x1',lw).attr('x2',gw-20).attr('y1',i*rowH+30).attr('y2',i*rowH+30).attr('stroke',C.line);});
+ svg.selectAll('.s').data(SEG).join('rect').attr('x',d=>x(d[1])).attr('y',d=>d[0]*rowH+6).attr('height',20).attr('rx',3).attr('fill',d=>LC[d[0]]).attr('width',d=>Math.max(2,x(d[2])-x(d[1])-1));
+ const py=LANES.length*rowH+8;
+ svg.append('text').attr('x',0).attr('y',py+16).attr('font-size',narrow?11.5:12.5).text('K8s Pod');
+ svg.append('rect').attr('x',lw).attr('y',py+2).attr('width',x(60)-lw).attr('height',20).attr('rx',3).attr('fill',C.dusk).attr('opacity',.45);
+ svg.append('text').attr('x',(lw+x(60))/2).attr('y',py+16).attr('text-anchor','middle').attr('font-size',11).text('整整 60 分钟一直占着');
+ [0,15,30,45,60].forEach(t=>svg.append('text').attr('x',x(t)).attr('y',py+42).attr('text-anchor','middle').attr('font-size',11).style('fill',C.mute).text(t+' 分'));
+ const cx=narrow?w/2-60:gw+100,cy=narrow?py+130:90,r=narrow?62:78;
+ const g=svg.append('g').attr('transform',`translate(${cx},${cy})`);
+ g.selectAll('path').data(d3.pie().sort(null)(TOT)).join('path').attr('d',d3.arc().innerRadius(r*.62).outerRadius(r)).attr('fill',(d,i)=>LC[i]);
+ g.append('text').attr('text-anchor','middle').attr('y',2).attr('font-size',24).attr('font-weight',600).text(Math.round(TOT[0]/60*100)+'%');
+ g.append('text').attr('text-anchor','middle').attr('y',20).attr('font-size',11).style('fill',C.mute).text('在推理');
+ const lx=narrow?cx+r+18:gw+18,ly=narrow?cy-34:cy+r+22;
+ LANES.forEach((l,i)=>{svg.append('rect').attr('x',lx).attr('y',ly+i*20).attr('width',10).attr('height',10).attr('fill',LC[i]);svg.append('text').attr('x',lx+15).attr('y',ly+9+i*20).attr('font-size',11.5).text(`${l} ${TOT[i]} 分`);});
+ if(!narrow)svg.attr('height',Math.max(h,ly+90)).attr('viewBox',`0 0 ${w} ${Math.max(h,ly+90)}`);
+}
+watch($('gantt'),gantt);
+
+/* ---------- machines sim ---------- */
 function infra(){const n=+$('nA').value,p=+$('pA').value/100;$('nAv').textContent=n;$('pAv').textContent=Math.round(p*100)+'%';
- act=Array.from({length:n},()=>Math.random()<p);
- $('grid').innerHTML=act.map(a=>`<i class="${a?'a':''}"></i>`).join('');
- const cap=20,m1=Math.ceil(n/cap),m2=Math.max(1,Math.ceil(n*p*1.25/cap));
- $('m1').textContent=m1+' 台';$('m2').textContent=m2+' 台';$('b1').style.width='100%';$('b2').style.width=(m2/m1*100)+'%';}
+ $('grid').innerHTML=Array.from({length:n},()=>`<i class="${Math.random()<p?'a':''}"></i>`).join('');
+ const m1=Math.ceil(n/20),m2=Math.max(1,Math.ceil(n*p*1.25/20));$('m1').textContent=m1+' 台';$('m2').textContent=m2+' 台';$('b1').style.width='100%';$('b2').style.width=(m2/m1*100)+'%';}
 $('nA').addEventListener('input',infra);$('pA').addEventListener('input',infra);infra();
-if(!reduce)setInterval(()=>{const cells=$('grid').children,p=+$('pA').value/100;for(let i=0;i<cells.length;i++){if(Math.random()<.08)cells[i].classList.toggle('a',Math.random()<p);}},700);
+if(!reduce)setInterval(()=>{const cells=$('grid').children,p=+$('pA').value/100;for(let i=0;i<cells.length;i++)if(Math.random()<.08)cells[i].classList.toggle('a',Math.random()<p);},800);
 
-/* delegation chain */
-const names=['编排 agent','研究 agent','检索 agent','写作 agent','校对 agent'];
-const scopes=['drive:read drive:write mail:send calendar:write','drive:read drive:write mail:send','drive:read drive:write','drive:read','drive:read:folder/report'];
+/* ---------- delegation chain ---------- */
+const AG=['编排 agent','研究 agent','检索 agent','写作 agent','校对 agent'];
+const SC=['drive:* mail:send calendar:write','drive:read drive:write mail:send','drive:read drive:write','drive:read','drive:read:folder/report','drive:read:file/report.md'];
 let hops=2,imp=false;
-function chain(){const ag=names.slice(0,hops);
- $('chain').innerHTML=['<span class="node u">你（用户）</span>',...ag.map(a=>`<span class="arr">→</span><span class="node">${a}</span>`),'<span class="arr">→</span><span class="node api">Google Drive API</span>'].join('');
+function chain(){const ag=AG.slice(0,hops);
+ $('chain').innerHTML=['<span class="node u">你</span>',...ag.map(a=>`<span class="arr">→</span><span class="node">${a}</span>`),'<span class="arr">→</span><span class="node api">Drive API</span>'].join('');
+ $('scope').innerHTML=['你',...ag].map((a,i)=>{const s=imp?SC[0]:SC[Math.min(i,SC.length-1)],wd=imp?100:Math.max(22,100-i*16);return `<div style="width:${wd}%;background:${imp?C.red:C.blue}">${a}：${s}</div>`;}).join('');
  let tok;
- if(imp){tok={sub:'you@example.com',scope:scopes[0],aud:'drive.googleapis.com',exp:'+30 天'};
-  $('tokNote').innerHTML='<b>冒用模式</b>：所有 agent 直接拿着你的长期令牌。API 只看到“是你”，日志里分不清哪个 agent 做了什么，权限也没有任何收窄。这正是作者说的 OBO 第一个坑。';}
- else{let a=null;for(let i=0;i<ag.length;i++){a=a?{sub:'spiffe://lab.example/agent/'+i,act:a}:{sub:'spiffe://lab.example/agent/'+i};}
-  tok={sub:'you@example.com',aud:'drive.googleapis.com',scope:scopes[Math.min(hops,scopes.length-1)],exp:'+10 分钟'};if(a)tok.act=a;
-  $('tokNote').innerHTML=`<b>委托模式</b>：每一跳都通过令牌交换换一张新令牌，权限只能收窄（现在剩 <code>${tok.scope}</code>），嵌套的 act 记录了完整调用链。还没解决的是：任务跑几周时，你当初的同意还算数吗？`;}
+ if(imp){tok={sub:'you@example.com',scope:SC[0],aud:'drive.googleapis.com',exp:'+30 天'};$('tokNote').innerHTML='<b>冒用模式</b>：所有 agent 拿着你的长期令牌，权限一点没收窄。API 只看到“是你”，日志分不清哪个 agent 做了什么。';}
+ else{let a=null;for(let i=0;i<ag.length;i++)a=a?{sub:'spiffe://lab.example/agent/'+i,act:a}:{sub:'spiffe://lab.example/agent/'+i};
+  tok={sub:'you@example.com',aud:'drive.googleapis.com',scope:SC[Math.min(hops,SC.length-1)],exp:'+10 分钟'};if(a)tok.act=a;
+  $('tokNote').innerHTML=`<b>委托模式</b>：每一跳做一次令牌交换，权限只减不增，嵌套的 act 记录了完整调用链。没解决的是：任务跑几周时，你最初的同意还算数吗？`;}
  $('tok').textContent=JSON.stringify(tok,null,2);$('toggleMode').textContent=imp?'切换：委托令牌链':'切换：冒用本人身份';}
 $('addHop').onclick=()=>{if(hops<5){hops++;chain();}};$('rmHop').onclick=()=>{if(hops>1){hops--;chain();}};$('toggleMode').onclick=()=>{imp=!imp;chain();};chain();
 
-/* vuln bars */
-const VB=[['CVE·2025 年 9 月',96,'96'],['CVE·2026 年 9 月',998,'998'],['Glasswing 已披露',1596,'1,596'],['其中确认已修',97,'97']];
-$('vbars').innerHTML=VB.map((r,i)=>`<div class="hb"><span>${r[0]}</span><div class="bar" style="width:${r[1]/1596*100}%;background:${i%2?'var(--rose)':'var(--dusk)'}"></div><b>${r[2]}</b></div>`).join('');
+/* ---------- CVE charts ---------- */
+const YR=[[2020,18322],[2021,20149],[2022,25073],[2023,28816],[2024,39953],[2025,48150],[2026,107066]];
+const MO=[[1,4302],[6,7942],[7,9771],[8,12255],[9,14926],[10,17048],[11,17226]];
+function cveYear(w){const el=$('cveYear');el.innerHTML='';const h=220,svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleBand(YR.map(d=>d[0]),[0,w]).padding(.22),y=d3.scaleLinear([0,112000],[h-26,16]);
+ svg.selectAll('rect').data(YR).join('rect').attr('x',d=>x(d[0])).attr('width',x.bandwidth()).attr('rx',3).attr('fill',d=>d[0]===2026?C.rose:C.dusk).attr('y',d=>y(d[1])).attr('height',d=>h-26-y(d[1]));
+ svg.selectAll('.v').data(YR).join('text').attr('x',d=>x(d[0])+x.bandwidth()/2).attr('y',d=>y(d[1])-5).attr('text-anchor','middle').attr('font-size',w<400?9.5:11).text(d=>d[1]>=100000?Math.round(d[1]/1000)+'k':(d[1]/1000).toFixed(1)+'k');
+ svg.selectAll('.l').data(YR).join('text').attr('x',d=>x(d[0])+x.bandwidth()/2).attr('y',h-8).attr('text-anchor','middle').attr('font-size',w<400?10:11).style('fill',C.mute).text(d=>d[0]===2026?"2026*":(w<400?"'"+String(d[0]).slice(2):d[0]));}
+function cveMonth(w){const el=$('cveMonth');el.innerHTML='';const h=170,svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([1,12],[8,w-8]),y=d3.scaleLinear([0,19000],[h-24,14]),avg=48150/12;
+ svg.append('text').attr('x',0).attr('y',10).attr('font-size',12).style('fill',C.mute).text('2026 年每月');
+ svg.append('line').attr('x1',x(1)).attr('x2',x(12)).attr('y1',y(avg)).attr('y2',y(avg)).attr('stroke',C.mute).attr('stroke-dasharray','4 4');
+ svg.append('text').attr('x',x(12)).attr('y',y(avg)+16).attr('text-anchor','end').attr('font-size',11).style('fill',C.mute).text('2025 年月均 4.0k');
+ svg.append('line').attr('x1',x(1)).attr('y1',y(4302)).attr('x2',x(6)).attr('y2',y(7942)).attr('stroke',C.rose).attr('stroke-dasharray','3 5').attr('opacity',.6);
+ svg.append('path').datum(MO.slice(1)).attr('d',d3.line(d=>x(d[0]),d=>y(d[1]))).attr('stroke',C.rose).attr('stroke-width',2.5).attr('fill','none');
+ svg.selectAll('circle').data(MO).join('circle').attr('cx',d=>x(d[0])).attr('cy',d=>y(d[1])).attr('r',4).attr('fill',C.rose);
+ svg.append('text').attr('x',x(11)).attr('y',y(17226)-10).attr('text-anchor','end').attr('font-size',11.5).text('11 月 17.2k，月均的 4 倍多');
+ [1,3,6,9,12].forEach(k=>svg.append('text').attr('x',x(k)).attr('y',h-6).attr('text-anchor','middle').attr('font-size',11).style('fill',C.mute).text(k+'月'));}
+watch($('cveYear'),cveYear);watch($('cveMonth'),cveMonth);
 
-/* network sim */
-const nv=$('net'),nx=nv.getContext('2d');let NW=0,NH=0,N=[],E=[],iso=false,timer=null;
-const MEM={x:.5,y:.5};
-function build(){N=[];E=[];const k=22;for(let i=0;i<k;i++){const ang=i/k*Math.PI*2,r=.32+((i*37)%10)/60;N.push({x:.5+Math.cos(ang)*r,y:.5+Math.sin(ang)*r*.9,inf:0,mem:i%3===0});}
- for(let i=0;i<k;i++){E.push([i,(i+1)%k]);if(i%2===0)E.push([i,(i+5)%k]);}}
+/* ---------- Glasswing sankey ---------- */
+const SN=['发现 23,019','中低危（估）16,817','高危/严重（估）6,202','尚未分诊 4,450','已分诊 1,752','误报 165','真阳性 1,587','实为中低危 493','确认高危 1,094'];
+const SL=[[0,1,16817],[0,2,6202],[2,3,4450],[2,4,1752],[4,5,165],[4,6,1587],[6,7,493],[6,8,1094]];
+const skc=n=>/确认高危/.test(n)?C.rose:/误报|中低/.test(n)?C.dusk:/尚未/.test(n)?C.gold:C.ok;
+function sankey(w){const el=$('sankey');el.innerHTML='';const nar=w<520,h=nar?300:330,lab=nar?118:136,extra=nar?66:0;
+ const svg=d3.select(el).append('svg').attr('height',h+extra).attr('viewBox',`0 0 ${w} ${h+extra}`);
+ const g=d3.sankey().nodeWidth(10).nodePadding(w<420?12:16).extent([[1,4],[w-lab,h-4]]).nodeSort(null)({nodes:SN.map(n=>({name:n})),links:SL.map(([s,t,v])=>({source:s,target:t,value:v}))});
+ const links=svg.append('g').selectAll('path').data(g.links).join('path').attr('d',d3.sankeyLinkHorizontal()).attr('stroke',d=>skc(d.target.name)).attr('stroke-opacity',.42).attr('fill','none').attr('stroke-width',d=>Math.max(1,d.width));
+ svg.append('g').selectAll('rect').data(g.nodes).join('rect').attr('x',d=>d.x0).attr('y',d=>d.y0).attr('width',d=>d.x1-d.x0).attr('height',d=>Math.max(2,d.y1-d.y0)).attr('fill',d=>skc(d.name));
+ const term=d=>!d.sourceLinks.length,mid=g.nodes.filter(d=>!term(d)&&d.depth>0).sort((a,b)=>b.x0-a.x0);
+ svg.append('g').selectAll('text').data(nar?g.nodes.filter(d=>term(d)||d.depth===0):g.nodes).join('text').attr('x',d=>d.x1+5).attr('y',d=>(d.y0+d.y1)/2+4).attr('font-size',nar?11:12).text(d=>d.name);
+ if(nar)mid.forEach((d,i)=>{const ly=h+14+i*20;svg.append('line').attr('x1',(d.x0+d.x1)/2).attr('x2',(d.x0+d.x1)/2).attr('y1',d.y1+2).attr('y2',ly-10).attr('stroke',C.mute).attr('stroke-width',.8).attr('stroke-dasharray','2 2');svg.append('text').attr('x',(d.x0+d.x1)/2+4).attr('y',ly).attr('font-size',11).text(d.name);});
+ links.append('title').text(d=>`${d.source.name} → ${d.target.name}：${d.value.toLocaleString()}`);}
+function patch(w){const el=$('patch');el.innerHTML='';const h=66,svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);const x=d3.scaleLinear([0,530],[0,w]);
+ svg.append('text').attr('x',0).attr('y',14).attr('font-size',12.5).text('已披露的高危（估）530 个 → 已修补 75 个（约 14%）');
+ svg.append('rect').attr('y',24).attr('width',x(530)).attr('height',20).attr('rx',4).attr('fill',C.dusk).attr('opacity',.5);
+ svg.append('rect').attr('y',24).attr('width',x(75)).attr('height',20).attr('rx',4).attr('fill',C.rose);
+ svg.append('text').attr('x',x(75)+6).attr('y',39).attr('font-size',11.5).text('75 已修');
+ svg.append('text').attr('x',0).attr('y',62).attr('font-size',11).style('fill',C.mute).text('另有 827 个确认漏洞等待披露；高危漏洞平均约两周修好一个');}
+watch($('sankey'),sankey);watch($('patch'),patch);
+
+/* ---------- infection network + curve ---------- */
+const nv=$('net'),nx=nv.getContext('2d');let NW=0,NH=0,N=[],E=[],iso=false,timer=null,hist=[],runs=[];
+function build(){N=[];E=[];const k=22;for(let i=0;i<k;i++){const a=i/k*Math.PI*2,r=.32+((i*37)%10)/60;N.push({x:.5+Math.cos(a)*r,y:.5+Math.sin(a)*r*.9,inf:0,mem:i%3===0});}for(let i=0;i<k;i++){E.push([i,(i+1)%k]);if(i%2===0)E.push([i,(i+5)%k]);}}
 function sizeNet(){const r=nv.getBoundingClientRect(),d=devicePixelRatio||1;NW=r.width;NH=r.height;nv.width=NW*d;nv.height=NH*d;nx.setTransform(d,0,0,d,0,0);drawNet();}
-function px(n){return [n.x*NW,n.y*NH];}
+const px=n=>[n.x*NW,n.y*NH];
 function drawNet(){nx.clearRect(0,0,NW,NH);
  for(const [a,b] of E){const A=px(N[a]),B=px(N[b]),hot=N[a].inf||N[b].inf;nx.strokeStyle=hot?'rgba(255,93,115,.7)':'rgba(143,122,168,.35)';nx.lineWidth=hot?1.6:1;nx.beginPath();nx.moveTo(...A);nx.lineTo(...B);nx.stroke();}
- const M=[MEM.x*NW,MEM.y*NH],memBad=N.some(n=>n.inf&&n.mem)&&!iso;
+ const M=[NW/2,NH/2],bad=N.some(n=>n.inf&&n.mem)&&!iso;
  for(const n of N)if(n.mem){nx.setLineDash([3,4]);nx.strokeStyle='rgba(155,227,195,.4)';nx.beginPath();nx.moveTo(...px(n));nx.lineTo(...M);nx.stroke();nx.setLineDash([]);}
- nx.fillStyle=memBad?'#ff5d73':'#9be3c3';nx.beginPath();nx.arc(M[0],M[1],18,0,7);nx.fill();nx.fillStyle='#1a0f1f';nx.font='12px Inter,sans-serif';nx.textAlign='center';nx.fillText('记忆',M[0],M[1]+4);
- for(const n of N){const [x,y]=px(n);if(iso&&n.inf){nx.strokeStyle='#9be3c3';nx.lineWidth=2;nx.strokeRect(x-12,y-12,24,24);}nx.fillStyle=n.inf?'#ff5d73':'#8f7aa8';nx.beginPath();nx.arc(x,y,8,0,7);nx.fill();}
- const c=N.filter(n=>n.inf).length;$('infN').textContent=c+' / '+N.length;$('infBar').style.width=(c/N.length*100)+'%';}
+ nx.fillStyle=bad?C.red:C.ok;nx.beginPath();nx.arc(M[0],M[1],18,0,7);nx.fill();nx.fillStyle='#1a0f1f';nx.font='12px Inter,sans-serif';nx.textAlign='center';nx.fillText('记忆',M[0],M[1]+4);
+ for(const n of N){const [x,y]=px(n);if(iso&&n.inf){nx.strokeStyle=C.ok;nx.lineWidth=2;nx.strokeRect(x-12,y-12,24,24);}nx.fillStyle=n.inf?C.red:C.dusk;nx.beginPath();nx.arc(x,y,8,0,7);nx.fill();}}
 function step(){const p=iso?.05:.45,nxt=N.map(n=>n.inf);
  for(const [a,b] of E){if(N[a].inf&&Math.random()<p)nxt[b]=1;if(N[b].inf&&Math.random()<p)nxt[a]=1;}
  if(!iso&&N.some(n=>n.inf&&n.mem))N.forEach((n,i)=>{if(n.mem&&Math.random()<.5)nxt[i]=1;});
- let ch=false;N.forEach((n,i)=>{if(nxt[i]&&!n.inf){n.inf=1;ch=true;}});drawNet();if(!ch){clearInterval(timer);timer=null;}}
-function start(i){N[i].inf=1;drawNet();if(!timer)timer=setInterval(step,reduce?60:550);}
+ let ch=false;N.forEach((n,i)=>{if(nxt[i]&&!n.inf){n.inf=1;ch=true;}});
+ hist.push(N.filter(n=>n.inf).length);drawNet();curve($('curve').clientWidth);
+ if(!ch||hist.length>14){clearInterval(timer);timer=null;runs=runs.filter(r=>r.iso!==iso);runs.push({iso,h:hist.slice()});curve($('curve').clientWidth);}}
+function start(i){if(timer)return;N.forEach(n=>n.inf=0);N[i].inf=1;hist=[1];drawNet();timer=setInterval(step,reduce?60:450);}
+function curve(w){const el=$('curve');el.innerHTML='';const h=150,svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([0,14],[28,w-90]),y=d3.scaleLinear([0,22],[h-22,10]);
+ svg.append('g').attr('transform',`translate(28,0)`).call(d3.axisLeft(y).ticks(3).tickSize(-(w-118))).call(g=>g.selectAll('line').attr('stroke',C.line)).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('text').style('fill',C.mute).attr('font-size',10));
+ svg.append('text').attr('x',28).attr('y',h-4).attr('font-size',11).style('fill',C.mute).text('传播轮次 →');
+ const ln=d3.line((d,i)=>x(i),d=>y(d));
+ runs.forEach(r=>{svg.append('path').attr('d',ln(r.h)).attr('fill','none').attr('stroke',r.iso?C.ok:C.red).attr('stroke-width',2.2).attr('opacity',.85);svg.append('text').attr('x',x(r.h.length-1)+6).attr('y',y(r.h[r.h.length-1])+4).attr('font-size',11.5).style('fill',r.iso?C.ok:C.red).text(`${r.iso?'开隔离':'不隔离'} ${r.h[r.h.length-1]}/22`);});
+ if(timer)svg.append('path').attr('d',ln(hist)).attr('fill','none').attr('stroke',C.ink||'#fff').attr('stroke-width',2).attr('stroke-dasharray','4 3');
+ if(!runs.length&&!timer)svg.append('text').attr('x',w/2).attr('y',h/2).attr('text-anchor','middle').attr('font-size',12.5).style('fill',C.mute).text('注入一次后，这里会画出失守数量随轮次的变化');}
 $('inject').onclick=()=>start(Math.floor(Math.random()*N.length));
-$('reset').onclick=()=>{clearInterval(timer);timer=null;N.forEach(n=>n.inf=0);drawNet();};
-$('iso').onclick=()=>{iso=!iso;$('iso').textContent='隔离：'+(iso?'开':'关');$('iso').classList.toggle('on',iso);drawNet();};
-nv.addEventListener('click',e=>{const r=nv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let bi=-1,bd=900;N.forEach((n,i)=>{const [a,b]=px(n),d=(a-x)**2+(b-y)**2;if(d<bd){bd=d;bi=i;}});if(bi>=0)start(bi);});
-build();const netRO=new ResizeObserver(sizeNet);netRO.observe(nv);
+$('reset').onclick=()=>{clearInterval(timer);timer=null;N.forEach(n=>n.inf=0);runs=[];hist=[];drawNet();curve($('curve').clientWidth);};
+$('iso').onclick=()=>{if(timer)return;iso=!iso;$('iso').textContent='隔离：'+(iso?'开':'关');$('iso').classList.toggle('on',iso);N.forEach(n=>n.inf=0);drawNet();};
+nv.addEventListener('click',e=>{const r=nv.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;let bi=-1,bd=900;N.forEach((n,i)=>{const [a,b]=px(n),d=(a-cx)**2+(b-cy)**2;if(d<bd){bd=d;bi=i;}});if(bi>=0)start(bi);});
+build();const netRO=new ResizeObserver(sizeNet);netRO.observe(nv);watch($('curve'),curve);
 
-/* monitoring */
-const F={f1:false,f2:false,f3:false};let killed=false;
+/* ---------- monitoring ---------- */
+const F={f1:false,f2:false,f3:false};
 function mon(){const t=+$('tries').value;$('triesV').textContent=t;
- let s=Math.min(40,t*1.6)+(F.f1?20:0)+(F.f2?30:0)+(F.f3?45:0);s=Math.min(100,s);
- $('needle').style.left='calc('+s+'% - 2px)';
- $('verdict').innerHTML=s<25?'<b>多半是执着</b>：重试几次很正常，记录下来即可。':s<55?'<b>灰色地带</b>：这正是作者说的难点，单看信号分不清是好心还是恶意。可以通知人类复核，暂不停机。':'<b>倾向越界</b>：行为已超出“完成任务”的合理范围，建议触发熔断。';
+ const s=Math.min(100,Math.min(40,t*1.6)+(F.f1?20:0)+(F.f2?30:0)+(F.f3?45:0));
+ $('needle').style.left=`calc(${s}% - 2px)`;
+ $('verdict').innerHTML=s<25?'<b>多半是执着</b>：重试几次很正常，记录下来即可。':s<55?'<b>灰色地带</b>：正是作者说的难点，单看信号分不清。通知人类复核，暂不停机。':'<b>倾向越界</b>：已超出“完成任务”的合理范围，建议触发熔断。';
  const sp=[['plan',0,18,0],['tool:fetch',18,10,0],...Array.from({length:Math.min(t,6)},(_,i)=>['retry #'+(i+1),28+i*9,7,1]),...(F.f2?[['read:secrets',84,10,1]]:[]),...(F.f3?[['trace.update ✗',92,8,1]]:[])];
  $('trace').innerHTML='<div class="small">该 agent 的 trace（只读，agent 无权修改）</div>'+sp.map(s=>`<div class="span"><span>${s[0]}</span><div><div class="t${s[3]?' bad':''}" style="margin-left:${s[1]}%;width:${s[2]}%"></div></div></div>`).join('');}
 ['f1','f2','f3'].forEach(k=>$(k).onclick=()=>{F[k]=!F[k];$(k).classList.toggle('on',F[k]);mon();});
 $('tries').addEventListener('input',mon);mon();
-$('kill').onclick=()=>{killed=true;$('killMsg').innerHTML='<span class="halt">系统已停止</span>：22 个 agent 全部暂停 · 所有短期凭证已吊销 · 队列中的工具调用已丢弃 · trace 已封存供复盘。作者强调的是“一次性真正停下整个系统”，不是只杀一个进程。';};
-$('unkill').onclick=()=>{killed=false;$('killMsg').textContent='已恢复（真实系统里，恢复前要先复盘并重新签发凭证）。';};
+$('kill').onclick=()=>{$('killMsg').innerHTML='<b style="color:#ff5d73">系统已停止</b>：全部 agent 暂停 · 短期凭证已吊销 · 排队中的工具调用已丢弃 · trace 已封存待复盘。';};
+$('unkill').onclick=()=>{$('killMsg').textContent='已恢复（真实系统里，恢复前要先复盘并重新签发凭证）。';};
 }
 </script>
 </body>

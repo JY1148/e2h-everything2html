@@ -4,74 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>常驻 agent 是怎么搭起来的</title>
-<meta name="claude:search" content="一份交互式中文解读页，拆解 Anthropic 关于构建常驻 agent 的文章：事件收件箱、定时器、记忆、权限和发件箱如何组成一个循环。读者可以发送事件、制造崩溃、审批延迟的工具调用、浏览记忆文件、调整上下文窗口。钴蓝标题条配白底的工程数据手册风格。">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="一份交互式中文解读页，拆解 Anthropic 关于构建常驻 agent 的文章。开头是一天 24 小时的泳道图，展示 agent 大部分时间在睡；随后有成本斜率图、可实时画出泳道和桑基图的收件箱模拟器、权限决策流程图、上下文窗口堆叠条和自建与托管的责任分担矩阵。钴蓝标题条配白底的工程数据手册风格。">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--bg2:light-dark(#eef2ff,#141a2e);--bg3:light-dark(#dfe6ff,#1d2542);--ink:light-dark(#0b0d14,#eef1fa);--mute:light-dark(#4a5170,#9aa3c4);--blue:#1240e0;--blue2:light-dark(#1240e0,#7d99ff);--acc:light-dark(#d7263d,#ff6b7f);--ok:light-dark(#0a7d4f,#5fd6a3);--warn:light-dark(#a86400,#ffc160);--line:light-dark(#c9d3f5,#263052)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--bg2:light-dark(#eef2ff,#141a2e);--bg3:light-dark(#dfe6ff,#1d2542);--ink:light-dark(#0b0d14,#eef1fa);--mute:light-dark(#4a5170,#9aa3c4);--blue:#1240e0;--blue2:light-dark(#1240e0,#7d99ff);--b3:light-dark(#a9bbff,#3a4f9a);--acc:light-dark(#d7263d,#ff6b7f);--ok:light-dark(#0a7d4f,#5fd6a3);--warn:light-dark(#a86400,#ffc160);--grey:light-dark(#9aa3c4,#59627f);--line:light-dark(#c9d3f5,#263052)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk","Noto Sans SC",sans-serif;line-height:1.1;margin:0}
-h2{font-size:clamp(26px,4.4vw,40px);font-weight:700}h3{font-size:18px;margin:20px 0 6px}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans SC",sans-serif;line-height:1.12;margin:0}
+h2{font-size:clamp(25px,4.2vw,38px);font-weight:700}h3{font-size:18px;margin:20px 0 6px}
 p{margin:10px 0;max-width:68ch}a{color:var(--blue2)}code{font-size:.92em;background:var(--bg3);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-.w{max-width:1240px;margin:0 auto;padding:0 16px}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
 section{padding:56px 0;border-top:1px solid var(--line)}
-.m{color:var(--mute)}.small{font-size:13px;color:var(--mute)}
+.m{color:var(--mute)}.small{font-size:13px;color:var(--mute)}.kick{font-size:13px;color:var(--blue2);font-weight:600;margin-bottom:6px}
 button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--blue2)}button:focus-visible,input:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 button.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}button.on{background:var(--blue2);color:var(--bg);border-color:var(--blue2)}
 button:disabled{opacity:.45;cursor:not-allowed}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px;align-items:start}
 .panel{background:var(--bg2);border-radius:12px;padding:16px}
 details.bg{background:var(--bg2);border-radius:12px;padding:2px 16px 10px;margin-top:14px}
 details.bg summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
 input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.scroll{overflow-x:auto}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--ink);font-family:Inter,"Noto Sans SC",sans-serif}
+.note{font-size:12px;color:var(--mute);margin-top:6px}
+.head{margin:0 0 4px;font-size:clamp(19px,2.8vw,24px);font-weight:700;font-family:"Space Grotesk","Noto Sans SC",sans-serif;line-height:1.25}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--mute);font-weight:600}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <style>
 .strip{background:var(--blue);color:#fff;padding:26px 0 22px}
-.strip h1{font-size:clamp(30px,5.6vw,52px);font-weight:700;max-width:20ch}
+.strip h1{font-size:clamp(30px,5.4vw,50px);font-weight:700;max-width:20ch}
 .strip p{color:#dfe6ff;max-width:64ch;margin:12px 0 0}
-.strip .by{font-size:14px;color:#b9c8ff;margin-bottom:10px}
+.strip .by{font-size:13px;color:#b9c8ff;margin-bottom:10px}
+#day{border-top:0;padding-top:26px}
+#dayCap{min-height:48px;font-size:14px;background:var(--bg2);border-radius:10px;padding:10px 12px;margin-top:8px}
 </style>
 <header class="strip"><div class="w">
-  <div class="by">解读 · Anthropic《Building always-on agents》· 作者 William Hu · 2026 年 11 月 13 日</div>
+  <div class="by">解读 · Anthropic《Building always-on agents》· William Hu · 2026-11-13</div>
   <h1>“常驻”agent 其实大部分时间在睡觉</h1>
-  <p>文章的核心结论：常驻 agent 跟普通 agent 跑的是同一个循环，区别在外面那层架构。“一直在线”只是用户的感受，实际上它被事件唤醒、干完一段活、把结果存好，再睡下去。撑起这个循环的是五个组件：<b>收件箱、定时器、记忆、权限、发件箱</b>。下面的模拟器可以直接上手玩。</p>
+  <p>文章的核心：常驻 agent 跟普通 agent 跑的是同一个循环，区别在外面那层架构。“一直在线”只是用户的感受。它被事件唤醒，干完一段活，把结果存好，再睡下去。撑起这个循环的是五个组件：<b>收件箱、定时器、记忆、权限、发件箱</b>。</p>
 </div></header>
 
+<section id="day"><div class="w">
+  <p class="head" id="dayHead"></p>
+  <p class="small">每一行是一个组件，每个色块是一次活动。点任意一次运行（蓝色块）看它那次做了什么。</p>
+  <div class="chart" id="dayChart"></div>
+  <div id="dayCap" aria-live="polite"></div>
+  <p class="note">示意的一天，按文章描述的循环构造。</p>
+</div></section>
+
 <style>
-#sim{padding:28px 0 40px;border-top:0}
-.simg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0}
+.flow span{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:14px}
+.flow i{font-style:normal;color:var(--mute)}
+</style>
+<section id="why"><div class="w">
+  <div class="kick">为什么偏偏是现在</div>
+  <div class="g2">
+    <div>
+      <h2>任务越长，新模型省得越多</h2>
+      <p>文章把常驻 agent 的回潮归结为两点：模型更会判断（知道用户想要什么，也知道什么时候该停下确认），以及智能变便宜了，长周期任务尤其明显。右图以 Opus 5 的成本为 100。</p>
+      <h3>先分清两个词</h3>
+      <p><b>Run（运行）</b>：一段完整的工作，收到事件、完成任务、存下发生了什么。<br><b>Session（会话）</b>：一次运行所在的那份记录，包括消息和工具调用。多次运行可以接着同一个会话，也可以开新的。</p>
+      <div class="flow"><span>事件进收件箱</span><i>→</i><span>worker 开始 run</span><i>→</i><span>读记忆</span><i>→</i><span>在权限内行动</span><i>→</i><span>更新记忆</span><i>→</i><span>写发件箱</span><i>↺</i></div>
+    </div>
+    <div class="panel"><div class="chart" id="slope"></div><p class="note">数据：Anthropic《Building always-on agents》。长周期编程基准上每个已解决任务的成本降 78%，一般工作负载降 40%。</p></div>
+  </div>
+</div></section>
+
+<style>
+.simg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:860px){.simg{grid-template-columns:minmax(0,1fr)}}
 .box{background:var(--bg2);border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
-.box h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.box h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .box h3 span{font-family:Inter,"Noto Sans SC";font-weight:400;font-size:12px;color:var(--mute)}
 .ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:6px 8px;border-radius:6px;background:var(--bg);margin:4px 0;border-left:3px solid var(--blue2)}
 .ev.timer{border-left-color:var(--warn)}.ev.hook{border-left-color:var(--ok)}.ev.approve{border-left-color:var(--acc)}
 .tag{font-size:11px;padding:1px 6px;border-radius:9px;background:var(--bg3);white-space:nowrap}
-.tag.p{background:var(--blue2);color:var(--bg)}.tag.d{opacity:.6}.tag.x{background:var(--acc);color:#fff}
+.tag.p{background:var(--blue2);color:var(--bg)}.tag.d{opacity:.6}
 .stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:8px 0}
-.st{font-size:12px;text-align:center;padding:8px 2px;border-radius:6px;background:var(--bg);color:var(--mute);border:1px solid var(--line);transition:background .25s}
+.st{font-size:12px;text-align:center;padding:8px 2px;border-radius:6px;background:var(--bg);color:var(--mute);border:1px solid var(--line)}
 .st.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .wk{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mute);margin-right:6px;vertical-align:middle}
 .dot.run{background:var(--ok)}.dot.dead{background:var(--acc)}
 .msg{font-size:13px;padding:8px 10px;border-radius:10px;background:var(--bg);margin:5px 0}
 .card{border:2px solid var(--acc);border-radius:10px;padding:10px;margin:6px 0;background:var(--bg)}
-#log{font:12px/1.5 ui-monospace,Menlo,monospace;max-height:150px;overflow:auto;background:var(--bg);border-radius:8px;padding:8px;color:var(--mute)}
+#log{font:12px/1.5 ui-monospace,Menlo,monospace;max-height:130px;overflow:auto;background:var(--bg);border-radius:8px;padding:8px;color:var(--mute)}
 #log b{color:var(--ink);font-weight:600}
-.clock{font-family:"Space Grotesk";font-size:13px;color:var(--mute)}
 .empty{font-size:13px;color:var(--mute);padding:4px 0}
+.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.counters div{background:var(--bg);border-radius:8px;padding:8px;font-size:12px;color:var(--mute)}
+.counters b{display:block;font-family:"Space Grotesk";font-size:22px;color:var(--ink)}
 </style>
 <section id="sim"><div class="w">
-  <h2 style="font-size:clamp(22px,3.4vw,30px)">模拟器：一个帮你盯项目的常驻 agent</h2>
-  <p class="small">左边投递事件、制造故障，右边看它怎么醒来、干活、汇报。时间是加速的模拟时钟，场景和数字为演示设定。</p>
+  <div class="kick">动手</div>
+  <h2>模拟器：一个帮你盯项目的常驻 agent</h2>
+  <p class="small">投递事件、制造故障，看它怎么醒来、干活、汇报。下方的泳道图会实时画出你这次模拟的时间线，后面的桑基图也能切换成你这次的数据。时间是加速的模拟时钟。</p>
   <div class="row">
     <button class="pri" id="bUser">用户发消息</button>
     <button id="bHook">Webhook：PR 有新评论</button>
@@ -82,95 +121,54 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
   <div class="simg">
     <div style="display:grid;gap:12px">
       <div class="box"><h3>① 收件箱 <span>持久化的事件表 · 唯一事实来源</span></h3><div id="inbox"></div></div>
-      <div class="box"><h3>② 定时器 <span>调度器按固定间隔轮询</span></h3><div id="timers"></div><div class="clock" id="clock"></div></div>
+      <div class="box"><h3>② 定时器 <span>调度器按固定间隔轮询</span></h3><div id="timers"></div><div class="small" id="clock"></div></div>
     </div>
     <div style="display:grid;gap:12px">
-      <div class="box">
-        <h3>Worker 与本次运行 <span>每个收件箱只允许一个活跃 worker</span></h3>
+      <div class="box"><h3>Worker <span>每个收件箱只允许一个活跃 worker</span></h3>
         <div class="wk"><div id="wkState"></div><button id="bRestart" hidden>重启 worker</button></div>
-        <div class="stages" id="stages"></div>
-        <div class="small" id="runNote"></div>
-      </div>
-      <div class="box"><h3>⑤ 发件箱 → 用户 <span>只汇报结果，不直播过程</span></h3>
-        <label class="small" for="noise">汇报频率：<b id="noiseV"></b></label>
-        <input type="range" id="noise" min="0" max="2" step="1" value="1">
-        <div id="outbox"></div>
-      </div>
-      <div class="box"><h3>运行日志</h3><div id="log" aria-live="polite"></div></div>
+        <div class="stages" id="stages"></div><div class="small" id="runNote"></div></div>
+      <div class="box"><h3>⑤ 发件箱 → 你 <span>只汇报结果，不直播过程</span></h3>
+        <label class="small" for="noise">汇报频率：<b id="noiseV"></b></label><input type="range" id="noise" min="0" max="2" step="1" value="1">
+        <div id="outbox"></div></div>
     </div>
   </div>
+  <div class="box" style="margin-top:14px"><h3>你这次模拟的时间线 <span>最近 60 个时钟刻度</span></h3><div class="chart" id="live"></div>
+    <div class="counters" id="counters"></div></div>
+  <details class="bg"><summary>运行日志</summary><div id="log" aria-live="polite"></div></details>
+</div></section>
+
+<section id="flowsec"><div class="w">
+  <div class="kick">事件最后都变成了什么</div>
+  <h2 id="skHead"></h2>
+  <p>从来源，到收件箱去重与合并，到 run，再到文章说的三种结局：发一条消息、什么都不发、或者发起延迟调用问你。大多数 run 什么也不发，这正是文章建议的“先安静，再慢慢赢得注意力”。</p>
+  <div class="row" id="skMode"><button class="on" data-m="week">示意的一周</button><button data-m="sim">我刚才的模拟</button></div>
+  <div class="chart" id="sankey"></div>
+  <p class="note" id="skNote"></p>
 </div></section>
 
 <style>
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0}
-.flow span{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
-.flow i{font-style:normal;color:var(--mute)}
-.fig{font-family:"Space Grotesk";font-size:42px;font-weight:700;line-height:1;color:var(--blue2)}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:18px 0}
-.figs div{background:var(--bg2);border-radius:12px;padding:16px}
-</style>
-<section id="cycle"><div class="w">
-  <h2>为什么现在又流行起来了：判断力更好，智能更便宜</h2>
-  <p>文章把常驻 agent 的回潮归结为两点。一是模型更会判断：知道用户想要什么，也知道什么时候该停下来确认。二是智能变便宜了，长周期任务尤其明显。</p>
-  <div class="figs">
-    <div><div class="fig">−78%</div><div class="small">某个长周期编程基准上，Opus 5.5 每解决一个任务的成本比 Opus 5 低这么多</div></div>
-    <div><div class="fig">−40%</div><div class="small">同样两个模型在一般工作负载上的成本降幅。长任务省得更多，正好利好常驻 agent</div></div>
-  </div>
-  <h3>两个先分清的词</h3>
-  <p><b>Run（运行）</b>：一段完整的工作，即收到事件、完成任务、存下发生了什么。<br><b>Session（会话）</b>：一次运行所在的那份对话记录，包括消息和工具调用。多次运行可以接着同一个会话，也可以开新的。</p>
-  <div class="flow"><span>事件进收件箱</span><i>→</i><span>worker 开始 run</span><i>→</i><span>读记忆</span><i>→</i><span>在权限内行动</span><i>→</i><span>更新记忆</span><i>→</i><span>写发件箱</span><i>→</i><span>可能设个定时器</span><i>↺</i></div>
-</div></section>
-
-<style>
-.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl th{color:var(--mute);font-weight:600}
-@media(max-width:600px){.tbl{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
+.mid{display:grid;gap:8px}
+.mid button{text-align:left}
 </style>
 <section id="inboxsec"><div class="w">
-  <h2>① 收件箱：先落盘，再干活</h2>
+  <div class="kick">① 收件箱 · ② 定时器</div>
+  <h2>先落盘，再干活</h2>
   <div class="g2">
     <div>
-      <p>常驻 agent 不只被用户消息唤醒，还会被 webhook、定时任务、后台作业唤醒。如果每个来源都直接调用 agent，会出两种事故：事件撞在一起时<b>几个 run 互相打架</b>；进程崩溃时<b>事件丢失</b>。</p>
-      <p>解法是让所有来源先写进一个持久化的收件箱，它由三部分组成：</p>
-      <table class="tbl stack"><thead><tr><th>部件</th><th>通常是</th><th>职责</th></tr></thead><tbody>
-        <tr><td>事件列表</td><td>数据库表</td><td>持久保存每个事件和它的状态</td></tr>
-        <tr><td>Handler</td><td>HTTP 接口</td><td>收到就立刻确认，深度检查留给 run</td></tr>
-        <tr><td>Worker</td><td>后台服务</td><td>取出待处理事件，启动 run</td></tr>
-      </tbody></table>
-      <h3>文章给的几条实践</h3>
-      <p>· 记录每个事件的状态，按来源 ID 去重；先从“每个用户一个收件箱”做起。<br>· Handler 要快速确认，提示注入筛查这类深度检查放在 run 里做。<br>· 收件箱是唯一事实来源，worker 崩了，换一个上来就能重试。<br>· 每个收件箱只允许一个活跃 worker，免得重复干活或互相覆盖。<br>· 把待处理事件攒成一批：用户连发三条，只回一条。</p>
+      <p>常驻 agent 会被用户消息、webhook、定时任务、后台作业唤醒。每个来源都直接调 agent，会出两种事故：事件撞在一起时<b>几个 run 互相打架</b>；进程崩溃时<b>事件丢失</b>。解法是让所有来源先写进持久化的收件箱：事件表（通常是数据库表）、handler（HTTP 接口，收到就立刻确认）、worker（后台服务）。</p>
+      <p>文章的几条实践：记录每个事件的状态并按来源 ID 去重；先从“每个用户一个收件箱”做起；handler 快速确认，提示注入筛查之类的深度检查放在 run 里做；收件箱是唯一事实来源，worker 崩了换一个就能重试；每个收件箱只允许一个活跃 worker；把待处理事件攒成一批，用户连发三条只回一条。上面的模拟器里这些都能试出来。</p>
+      <details class="bg"><summary>背景：幂等与“至少一次”投递</summary><p>大多数 webhook 平台按“至少一次”投递，超时后会重发，所以同一事件可能到两次。常见做法是用来源方给的事件 ID 做唯一键，第二次到达时直接忽略。handler 要尽快返回 2xx，响应慢了对方会以为失败而重发。</p></details>
+      <details class="bg"><summary>背景：为什么只能有一个 worker</summary><p>这是单写者（single-writer）思路：同一份状态只让一个进程写，就不会出现两个 run 同时改记忆、互相覆盖。实现上常用数据库行锁、租约或队列分区键。</p></details>
     </div>
-    <div>
-      <div class="panel">
-        <h3 style="margin-top:0">run 进行中又来了新事件，怎么办？</h3>
-        <p class="small">文章列了三种策略。点一下看各自的取舍。</p>
-        <div class="row" id="midBtns"></div>
-        <div id="midOut" class="small" style="min-height:66px"></div>
-      </div>
-      <details class="bg"><summary>背景：幂等与“至少一次”投递</summary>
-        <p>大多数 webhook 平台按“至少一次”投递：网络抖动或超时后会重发，所以同一个事件可能到两次。常见做法是用来源方给的事件 ID 做唯一键，第二次到达时直接忽略，这叫幂等处理。</p>
-        <p>这也是为什么 handler 要尽快返回 2xx：响应太慢，对方会以为失败并重发，反而制造更多重复。</p>
-      </details>
-      <details class="bg"><summary>背景：为什么是“一个 worker”</summary>
-        <p>这是分布式系统里的单写者（single-writer）思路：同一份状态只允许一个进程写，就不会出现两个 run 同时改记忆、一个覆盖另一个的情况。实现上常用数据库行锁、租约（lease）或队列的分区键来保证。</p>
-      </details>
+    <div class="panel">
+      <p class="head" style="font-size:19px">run 进行中又来了新事件，怎么办？</p>
+      <p class="small">文章列了三种策略。</p>
+      <div class="mid" id="midBtns"></div>
+      <div id="midOut" class="small" style="min-height:60px;margin-top:10px"></div>
+      <h3>定时器：agent 给自己定闹钟</h3>
+      <p style="font-size:15px"><b>跟进</b>是 agent 自己设的截止时间，比如三天后看对方回没回邮件；<b>日程</b>是重复任务，比如每日简报。它们存在单独的持久化存储里，调度器按固定间隔轮询，把到期的定时器<b>变成收件箱里的一个事件</b>，而不是直接唤醒 agent。所以去重、排队、崩溃恢复的好处它都能享受到。</p>
+      <details class="bg" style="background:var(--bg)"><summary>背景：持久化执行引擎</summary><p>Temporal、Restate、AWS Step Functions 这类引擎会记录工作流每一步的状态，进程挂了也能从断点继续，“睡三天再醒”也不会因为重启丢失。代价是要接受它的编程模型和运维成本。</p></details>
     </div>
-  </div>
-</div></section>
-
-<section id="timersec"><div class="w">
-  <h2>② 定时器：agent 给自己定闹钟</h2>
-  <div class="g2">
-    <div>
-      <p>定时器分两种。<b>跟进（follow-up）</b>是 agent 自己设的截止时间，比如“三天后看看对方回没回邮件”。<b>日程（schedule）</b>是重复任务，比如每天早上的简报。</p>
-      <p>它们单独存在一个持久化的存储里，日程还要记录重复规则。调度器按固定间隔轮询：找出到期的定时器，把跟进标记为完成，或把日程推进到下一次，然后往收件箱投一个事件。</p>
-      <p>注意最后这一步：<b>定时器不直接唤醒 agent，而是变成收件箱里的一个事件</b>，所以去重、排队、崩溃恢复的好处它都能享受到。调度器可以自己写，也可以用持久化执行引擎。</p>
-    </div>
-    <details class="bg" open><summary>背景：什么是持久化执行引擎</summary>
-      <p>持久化执行（durable execution）引擎，例如 Temporal、Restate、AWS Step Functions，会把一个工作流每一步的状态都记下来。进程挂了、机器重启了，工作流能从断点继续，“睡 3 天再醒来”这种定时也不会因为服务重启而丢失。</p>
-      <p>对常驻 agent 来说，它能同时解决定时器和崩溃恢复两个问题。代价是要接受它的编程模型和运维成本。</p>
-    </details>
   </div>
 </div></section>
 
@@ -178,116 +176,93 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 .tree{font:14px/1.6 ui-monospace,Menlo,monospace}
 .tree button{display:flex;width:100%;justify-content:space-between;text-align:left;background:transparent;border:0;border-radius:6px;min-height:40px;padding:6px 8px;font:inherit}
 .tree button.sel{background:var(--bg3)}
-.tree .ind{padding-left:22px}
 .tree em{font-style:normal;font-size:11px;font-family:Inter,"Noto Sans SC";padding:1px 7px;border-radius:9px;align-self:center}
 .always{background:var(--blue2);color:var(--bg)}.ondemand{background:var(--bg3);color:var(--mute)}
-#fileView{white-space:pre-wrap;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg2);border-radius:8px;padding:12px;min-height:150px;margin:0}
-.cw{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0}
-.cw div{transition:width .35s;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;white-space:nowrap;overflow:hidden}
-.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute)}
-.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+#fileView{white-space:pre-wrap;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border-radius:8px;padding:12px;min-height:150px;margin:10px 0 0}
 </style>
 <section id="memsec"><div class="w">
-  <h2>③ 记忆：只存查不回来的东西</h2>
+  <div class="kick">③ 记忆与上下文</div>
+  <h2>只存查不回来的东西</h2>
   <div class="g2">
     <div>
-      <p>每次 run 都是断开的，记忆负责把它们串起来。它通常是一个文件目录，映射到数据库或对象存储上，这样 worker 换了，记忆还在。</p>
-      <p>文章的经验法则：<b>只存 agent 没法再查到的东西</b>。能在工单系统里查到的，存一个指向它的链接，而不是复制一份。</p>
-      <p>文章分了四类记忆：<b>用户指令</b>（每次都加载）、<b>用户笔记</b>（agent 学到的偏好、角色和被纠正过的地方，可以从一个文件长成多个，靠索引加载）、<b>已说过的话</b>（避免重复汇报）、<b>任务进度</b>（每个任务一个文件，新 run 接着做）。</p>
+      <p>每次 run 都是断开的，记忆负责把它们串起来。它通常是一个文件目录，映射到数据库或对象存储上，worker 换了记忆还在。经验法则：<b>只存 agent 没法再查到的东西</b>，能在工单系统里查到的就存一个链接。</p>
+      <p>四类记忆：用户指令（每次加载）、用户笔记（学到的偏好和被纠正过的地方，靠索引加载）、已说过的话（避免重复汇报）、任务进度（新 run 接着做）。</p>
       <div class="panel">
-        <h3 style="margin-top:0">点开文件看看</h3>
         <div class="tree" id="tree"></div>
+        <pre id="fileView"></pre>
         <div class="row"><button id="bDream">让它“做梦”整理记忆</button></div>
-        <p class="small">“做梦”是文章提到的可选步骤：离线回看过往会话，整理记忆、删掉过时条目、发现跨 run 的规律。文件内容为示例。</p>
+        <p class="small">“做梦”是可选步骤：离线回看过往会话，整理记忆、删过时条目、找跨 run 的规律。文件内容为示例。</p>
       </div>
     </div>
     <div>
-      <pre id="fileView"></pre>
-      <div class="panel" style="margin-top:16px">
-        <h3 style="margin-top:0">上下文窗口里装了什么</h3>
-        <p class="small">每次启动都要加载系统提示、工具定义和记忆，这是固定开销。接着同一个会话，还会带回整份历史记录。比例为示意。</p>
-        <div class="cw" id="cw"></div>
-        <div class="lg" id="cwl"></div>
-        <div class="row">
-          <button id="cSession">接着旧会话</button>
-          <button id="cCompact">压缩旧消息</button>
-          <button id="cCache">提示缓存：开</button>
-        </div>
-        <div class="small" id="cwNote"></div>
-      </div>
-      <details class="bg"><summary>背景：提示缓存与压缩</summary>
-        <p><b>提示缓存</b>：如果每次请求开头那一段（系统提示、工具定义、常驻记忆）完全相同，API 可以复用上次算好的结果，这部分重复输入的成本和延迟都会大幅下降。所以开头要稳定，经常变的内容放后面。</p>
-        <p><b>压缩（compaction）</b>：会话太长时，把较早的消息总结成一段摘要。文章提醒，压缩和开新会话都会丢细节，所以重要的事实要边做边写进记忆。</p>
-      </details>
+      <p class="head">接着旧会话最连贯，也最占地方</p>
+      <p class="small">同一个 run 在三种做法下，上下文窗口里装了什么。比较三个场景时，并排的堆叠条比三个饼图更容易看出差别。比例为示意。</p>
+      <div class="chart" id="ctx"></div>
+      <div class="row"><button id="cCache" class="on">提示缓存：开</button></div>
+      <p class="small" id="ctxNote"></p>
+      <details class="bg"><summary>背景：提示缓存与压缩</summary><p><b>提示缓存</b>：请求开头那段（系统提示、工具定义、常驻记忆）每次都一样时，API 可以复用上次的计算，这部分更快也更便宜。所以开头要稳定，常变的内容放后面。</p><p><b>压缩</b>：会话太长时把较早的消息总结成摘要。文章提醒压缩和开新会话都会丢细节，重要的事实要边做边写进记忆。</p></details>
     </div>
   </div>
 </div></section>
 
 <style>
 .acts{display:grid;gap:6px;margin:10px 0}
-.acts button{text-align:left;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.verdict{border-radius:10px;padding:12px;background:var(--bg);margin-top:8px;min-height:88px;font-size:14px}
+.acts button{text-align:left;font-size:14px;min-height:40px}
+.verdict{border-radius:10px;padding:12px;background:var(--bg);margin-top:8px;min-height:70px;font-size:14px}
 .v-allow{color:var(--ok);font-weight:700}.v-block{color:var(--acc);font-weight:700}.v-defer{color:var(--warn);font-weight:700}
-.proxy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center;text-align:center;font-size:13px;margin:12px 0}
+.proxy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;margin:12px 0}
 .proxy div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 4px}
 .proxy .k{border-color:var(--blue2)}
+.fcwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.fcwrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="permsec"><div class="w">
-  <h2>④ 权限：风险最高的一环</h2>
-  <div class="g2">
-    <div>
-      <p>每次 run 都拿着用户的访问权限，而且没人盯着。所以每个工具调用都只有三种结局：<b>放行</b>、<b>拦下</b>，或者<b>等人批准</b>。</p>
-      <h3>凭证：agent 根本碰不到真密钥</h3>
-      <p>推荐做法是放一个外部代理，由它在请求发出去时把凭证注进去。</p>
-      <div class="proxy"><div>Agent<br><span class="small">请求不带密钥</span></div><div class="k">凭证代理<br><span class="small">注入 token</span></div><div>外部 API<br><span class="small">收到完整请求</span></div></div>
-      <h3>自动模式</h3>
-      <p>用分类器审查风险较高的动作，拦掉危险的。但最重要的决定仍然要用户过目。</p>
-      <h3>延迟的工具调用</h3>
-      <p>一个 hook 把调用暂停，结束本次 run，把会话停在调用中途存下来。请求送到用户面前（比如用 MCP Apps 做的交互卡片）。用户的回答作为一个新事件回到收件箱，让会话继续。等待期间，worker 可以去处理别的事件。在上面的模拟器里点“用户发消息”，有时就会碰到它。</p>
-    </div>
+  <div class="kick">④ 权限</div>
+  <h2>每个工具调用只有三个出口，其中一个会绕回收件箱</h2>
+  <p>每次 run 都拿着用户的权限，而且没人盯着，所以这是风险最高的一环。工具调用要么<b>放行</b>，要么<b>拦下</b>，要么<b>等人批准</b>。“等人批准”不是让 run 干等：一个 hook 把调用暂停、结束本次 run、把会话停在调用中途存档；请求送到你面前（比如用 MCP Apps 做的交互卡片）；你的回答作为新事件回到收件箱，让会话继续。</p>
+  <div class="fcwrap">
+    <div class="chart" id="fc"></div>
     <div class="panel">
-      <h3 style="margin-top:0">练习：这个调用该怎么处理？</h3>
-      <p class="small">点一个动作，看一种合理的策略会怎么判。规则为演示设定，不是任何产品的真实策略。</p>
+      <p class="head" style="font-size:18px">选一个动作，看它走哪条路</p>
+      <p class="small">判定规则为演示设定，不是任何产品的真实策略。</p>
       <div class="acts" id="acts"></div>
       <div class="verdict" id="verdict">先选一个动作。</div>
-      <details class="bg"><summary>背景：MCP Apps 是什么</summary>
-        <p>MCP（Model Context Protocol）是让模型连接外部工具和数据的开放协议。MCP Apps 是在它之上的扩展，让工具不只返回文字，还能返回一块可交互的界面，比如带“批准 / 拒绝”按钮的卡片，显示在用户的聊天窗口里。</p>
-      </details>
     </div>
+  </div>
+  <div class="g2" style="margin-top:22px">
+    <div><h3>凭证：agent 根本碰不到真密钥</h3><p>推荐的做法是放一个外部代理，由它在请求发出时把凭证注入进去。</p>
+      <div class="proxy"><div>Agent<br><span class="small">请求不带密钥</span></div><div class="k">凭证代理<br><span class="small">注入 token</span></div><div>外部 API<br><span class="small">收到完整请求</span></div></div></div>
+    <div><h3>自动模式</h3><p>用分类器审查风险较高的动作，拦掉危险的；但最重要的决定仍要用户过目。</p>
+      <details class="bg"><summary>背景：MCP Apps</summary><p>MCP（Model Context Protocol）是让模型连接外部工具和数据的开放协议。MCP Apps 让工具返回一块可交互的界面，比如带“批准 / 拒绝”按钮的卡片，显示在用户的聊天窗口里。</p></details></div>
   </div>
 </div></section>
 
 <section id="outsec"><div class="w">
-  <h2>⑤ 发件箱：先安静，再慢慢赢得注意力</h2>
+  <div class="kick">⑤ 发件箱</div>
+  <h2>先安静，再慢慢赢得注意力</h2>
   <div class="g2">
-    <div>
-      <p>常驻 agent 在后台干活，用户要的是结果和关键细节，不是逐步直播。一次 run 只有三种结尾：发一条消息、什么都不发、或者发起一个延迟的工具调用来问用户。</p>
-      <p>简单场景给 agent 一个“发送”工具直接投递就够了。需要控制节奏、或者出错要能恢复时，再上正式的发件箱：一张表加一个投递器（dispatcher）。</p>
-      <p>消息量要调：太多是噪音，太少会漏事。文章建议写评测（eval）来找平衡点，并且<b>从安静开始，用表现慢慢赢得用户的注意力</b>。在模拟器里拖一下“汇报频率”就能感受到差别。</p>
-    </div>
-    <details class="bg" open><summary>背景：事务性发件箱模式</summary>
-      <p>“发件箱”这个词来自微服务里的事务性发件箱（transactional outbox）模式：业务数据和“要发出去的消息”在同一个数据库事务里写入，再由独立的投递进程负责真正发送、失败重试。这样不会出现“状态改了但消息没发”或者“消息发了但状态没存”。</p>
-      <p>放到 agent 上，就是“记忆更新了”和“通知用户”这两件事要么一起成功，要么都能重试。</p>
-    </details>
+    <div><p>常驻 agent 在后台干活，用户要的是结果和关键细节，不是逐步直播。简单场景给 agent 一个“发送”工具直接投递就够了；需要控制节奏、出错要能恢复时，再上正式的发件箱：一张表加一个投递器。</p>
+      <p>消息量要调：太多是噪音，太少会漏事。文章建议写评测来找平衡点。在模拟器里拖“汇报频率”，再看桑基图里“什么都不发”那股流的变化。</p></div>
+    <details class="bg" open><summary>背景：事务性发件箱模式</summary><p>来自微服务的事务性发件箱（transactional outbox）：业务数据和“要发出去的消息”在同一个数据库事务里写入，再由独立的投递进程负责发送和重试。放到 agent 上，就是“记忆更新了”和“通知用户”要么一起成功，要么都能重试。</p></details>
   </div>
 </div></section>
 
 <style>
-.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
-.opt>div{background:var(--bg2);border-radius:12px;padding:16px;border-top:4px solid var(--blue2)}
-.opt h3{margin:0 0 6px}
-.opt ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.rm{width:100%;border-collapse:collapse;font-size:14px}
+.rm th,.rm td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.rm th{font-size:12px;color:var(--mute)}
+.rm .c{text-align:center;width:28%}
+.rm .grp td{background:var(--bg2);font-weight:700;font-size:13px}
+.you,.them,.half{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;white-space:nowrap}
+.you{background:var(--ink);color:var(--bg)}.them{background:var(--blue);color:#fff}.half{background:var(--bg3);color:var(--blue2)}
 </style>
 <section id="build"><div class="w">
-  <h2>自己搭，还是用托管的？</h2>
-  <div class="opt">
-    <div><h3>自己搭：Messages API / Agent SDK</h3><p class="small">灵活度和掌控度最高。</p>
-      <ul><li>五个组件都要自己实现和运维</li><li>存储、调度、权限策略完全由你决定</li><li>适合有特殊合规或架构要求的团队</li></ul></div>
-    <div><h3>托管：Claude Managed Agents（测试版）</h3><p class="small">更快上线，掌控少一些。</p>
-      <ul><li>Anthropic 托管记忆存储（也可以自托管），存储可设为只读，处理外部内容时很有用；“做梦”是研究预览</li><li>“大脑和手分离”：harness、沙箱和会话日志彼此独立，沙箱或 harness 挂了可以换掉，从最后一条日志继续</li><li>用 Vault 存凭证，权限策略会标记危险动作，并支持延迟调用</li><li>定时部署覆盖日程类定时器，直接启动会话、绕过收件箱；跟进类定时器、收件箱和（需要的话）发件箱仍要自己做</li></ul></div>
-  </div>
+  <div class="kick">自己搭，还是用托管的</div>
+  <h2>选托管，五个组件里还有两个半要自己做</h2>
+  <p>文章给了两条路：用 Messages API 或 Agent SDK 自建，灵活度和掌控度最高；或者用 Claude Managed Agents（测试版），它托管循环、调度、记忆和权限，上线更快、掌控少一些。下表逐项对照，类似云厂商的“责任共担模型”。</p>
+  <table class="rm"><thead><tr><th>组件</th><th class="c">自建（API / SDK）</th><th class="c">Managed Agents</th></tr></thead><tbody id="rmBody"></tbody></table>
   <h3>文章点名的坑</h3>
-  <table class="tbl stack"><thead><tr><th>坑</th><th>对应的组件</th></tr></thead><tbody>
+  <table class="tbl stack"><thead><tr><th>坑</th><th>对应组件</th></tr></thead><tbody>
     <tr><td>没有收件箱：run 打架、事件丢失</td><td>① 收件箱</td></tr>
     <tr><td>webhook handler 太慢</td><td>① 收件箱</td></tr>
     <tr><td>上下文膨胀，压缩后丢细节</td><td>③ 记忆</td></tr>
@@ -298,133 +273,232 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 </div></section>
 
 <section id="src"><div class="w">
-  <h2>来源</h2>
+  <h2 style="font-size:26px">来源</h2>
   <ol style="font-size:14px;padding-left:20px">
     <li><a href="https://claude.com/resources/articles/building-always-on-agents">William Hu：Building always-on agents（Claude 官网，2026-11-13）</a></li>
     <li><a href="https://modelcontextprotocol.io/">Model Context Protocol 官方文档</a></li>
     <li><a href="https://microservices.io/patterns/data/transactional-outbox.html">microservices.io：Transactional outbox 模式</a></li>
   </ol>
-  <p class="small">原文为英文，本页为中文解读，不是全文翻译。模拟器、权限练习和上下文比例均为示意，不代表任何产品的真实行为。</p>
+  <p class="small">本页为中文解读，不是全文翻译。标“示意”的图和模拟器为演示设定；成本斜率图为文章原文数据。</p>
 </div></section>
 
+<script src="../../lib/d3-7.9.0.min.js"></script>
+<script src="../../lib/d3-sankey-0.12.3.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const K=()=>({blue:css('--blue2'),b2:'#5a7cf0',b3:css('--b3'),ok:css('--ok'),warn:css('--warn'),acc:css('--acc'),mute:css('--mute'),line:css('--line'),bg:css('--bg'),bg2:css('--bg2'),grey:css('--grey'),ink:css('--ink')});
+const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);return ro;};
+const evCol=(c,s)=>s==='用户'?c.blue:s==='定时器'?c.warn:s==='审批'?c.acc:c.ok;
+
+/* ---------- B1: day swimlane ---------- */
+const DAY={ev:[[7.2,'用户'],[7.25,'用户'],[8,'定时器'],[9.6,'Webhook'],[9.62,'Webhook'],[11.3,'Webhook'],[13.1,'用户'],[15.9,'审批'],[17.4,'Webhook'],[18,'定时器'],[22.5,'Webhook']],
+ timers:[8,18],
+ runs:[[7.3,7.55,'合并处理你 7:12 和 7:15 连发的两条消息：查明昨晚构建失败的原因，开了修复 PR，回复一条。'],[8,8.2,'每日早报：3 个 PR 待审，1 个构建失败已修复。'],[9.65,9.85,'PR #482 有新评论（9:37 那次重复投递已被去重）。按评论补了测试，推送，不打扰你。'],[11.35,11.5,'PR #482 CI 通过。没有需要你决定的事，什么也不发。'],[13.15,13.4,'你让它给客户回邮件。发邮件需要你批准：发起延迟调用、存档会话、结束 run。'],[15.95,16.15,'你在 15:54 点了批准。这个回答作为新事件进收件箱，恢复会话，发出邮件。'],[17.45,17.6,'PR #490 有人提问，它从记忆里查到负责人是 Lin，转给 Lin，不打扰你。'],[18,18.2,'每日晚报。'],[22.55,22.7,'夜间依赖更新的 webhook。改动无风险，记进 progress，什么也不发。']],
+ wait:[13.4,15.9],out:[7.55,8.2,13.4,16.15,18.2]};
+const awake=DAY.runs.reduce((a,r)=>a+(r[1]-r[0]),0)*60;
+$('dayHead').textContent=`24 小时里，它真正醒着的时间加起来只有 ${Math.round(awake)} 分钟，其余时间都在睡`;
+let daySel=4;
+function day(w){if(!w)return;const c=K(),el=$('dayChart');el.innerHTML='';const nar=w<560,lw=nar?52:112,rh=nar?40:48;
+ const L=nar?['事件','调度','运行','等批准','发给你']:['事件进来','调度器','Worker 运行','等你批准','发给你'];
+ const h=L.length*rh+30,svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([0,24],[lw,w-18]),y=i=>i*rh;
+ L.forEach((l,i)=>{svg.append('rect').attr('x',lw).attr('y',y(i)).attr('width',w-18-lw).attr('height',rh-8).attr('fill',i%2?'transparent':c.bg2);svg.append('text').attr('x',0).attr('y',y(i)+rh/2).attr('font-size',nar?11:12.5).text(l);});
+ for(let t=0;t<=24;t+=nar?6:3){svg.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',0).attr('y2',h-24).attr('stroke',c.line).attr('stroke-width',.6);svg.append('text').attr('x',x(t)).attr('y',h-6).attr('text-anchor','middle').attr('font-size',11).style('fill',c.mute).text(t+':00');}
+ DAY.ev.forEach(e=>svg.append('circle').attr('cx',x(e[0])).attr('cy',y(0)+(rh-8)/2).attr('r',nar?4:5).attr('fill',evCol(c,e[1])));
+ DAY.timers.forEach(t=>svg.append('path').attr('d',`M${x(t)},${y(1)+6}l6,${(rh-20)/2}l-6,${(rh-20)/2}l-6,-${(rh-20)/2}z`).attr('fill',c.warn));
+ svg.append('rect').attr('x',x(DAY.wait[0])).attr('y',y(3)+8).attr('width',x(DAY.wait[1])-x(DAY.wait[0])).attr('height',rh-24).attr('rx',(rh-24)/2).attr('fill','none').attr('stroke',c.acc).attr('stroke-width',2).attr('stroke-dasharray','5 4');
+ if(!nar)svg.append('text').attr('x',(x(DAY.wait[0])+x(DAY.wait[1]))/2).attr('y',y(3)+rh/2+1).attr('text-anchor','middle').attr('font-size',11).style('fill',c.acc).text('会话已存档');
+ DAY.out.forEach(t=>svg.append('rect').attr('x',x(t)-3).attr('y',y(4)+8).attr('width',6).attr('height',rh-24).attr('fill',c.blue));
+ svg.selectAll('.run').data(DAY.runs).join('rect').attr('x',d=>x(d[0])-2).attr('y',y(2)+4).attr('width',d=>Math.max(8,x(d[1])-x(d[0])+4)).attr('height',rh-16).attr('rx',3).attr('fill',(d,i)=>i===daySel?c.acc:c.blue).style('cursor','pointer').on('click',(e,d)=>{daySel=DAY.runs.indexOf(d);day(w);});
+ if(!nar){svg.append('text').attr('x',x(2.5)).attr('y',y(2)+rh/2).attr('font-size',12).style('fill',c.mute).text('睡眠中');svg.append('text').attr('x',x(19.6)).attr('y',y(2)+rh/2).attr('font-size',12).style('fill',c.mute).text('睡眠中');}
+ const r=DAY.runs[daySel],fm=t=>`${Math.floor(t)}:${String(Math.round(t%1*60)).padStart(2,'0')}`;
+ $('dayCap').innerHTML=`<b>${fm(r[0])}–${fm(r[1])}</b>　${r[2]}`;}
+watch($('dayChart'),day);
+
+/* ---------- B5: slope ---------- */
+function slope(w){if(!w)return;const c=K(),el=$('slope');el.innerHTML='';const h=250,svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x0=Math.min(70,w*.18),x1=w-Math.max(118,w*.36),y=d3.scaleLinear([0,100],[h-34,18]);
+ [['长周期编程任务',22,c.blue],['一般工作负载',60,c.grey]].forEach(([l,v,col])=>{svg.append('line').attr('x1',x0).attr('x2',x1).attr('y1',y(100)).attr('y2',y(v)).attr('stroke',col).attr('stroke-width',3);svg.append('circle').attr('cx',x1).attr('cy',y(v)).attr('r',6).attr('fill',col);svg.append('text').attr('x',x1+10).attr('y',y(v)+4).attr('font-size',14).attr('font-weight',700).style('fill',col).text(`${v}（−${100-v}%）`);svg.append('text').attr('x',x1+10).attr('y',y(v)+21).attr('font-size',12).style('fill',c.mute).text(l);});
+ svg.append('circle').attr('cx',x0).attr('cy',y(100)).attr('r',6).attr('fill',c.mute);svg.append('text').attr('x',x0-10).attr('y',y(100)+5).attr('text-anchor','end').attr('font-size',13).text('100');
+ svg.append('text').attr('x',x0).attr('y',h-8).attr('text-anchor','middle').attr('font-size',12).style('fill',c.mute).text('Opus 5');svg.append('text').attr('x',x1).attr('y',h-8).attr('text-anchor','middle').attr('font-size',12).style('fill',c.mute).text('Opus 5.5');}
+watch($('slope'),slope);
 
 /* ---------- simulator ---------- */
-const S={t:0,inbox:[],timers:[{kind:'日程',label:'每日项目简报',due:12,every:40}],worker:'idle',run:null,stage:-1,out:[],paused:false,seq:1,hookN:0,lastHook:null,pendingApproval:null};
+const S={t:0,inbox:[],timers:[{kind:'日程',label:'每日项目简报',due:14,every:40}],worker:'idle',run:null,stage:-1,out:[],paused:false,seq:1,hookN:0,lastHook:null,pending:false,
+ rec:{ev:[],runs:[],wait:[],out:[]},cnt:{用户:0,Webhook:0,定时器:0,审批:0,dedup:0,merged:0,runs:0,msg:0,none:0,defer:0}};
 const STG=['唤醒','读记忆','行动','权限检查','写记忆','发件箱'];
 const userMsgs=['帮我看看昨晚的构建为什么挂了','顺便把发布说明草稿也写一下','周五前要给客户回邮件，记得提醒我','这个 PR 能合了吗？'];
-const log=h=>{const el=$('log');el.insertAdjacentHTML('afterbegin',`<div><b>t=${S.t}</b> ${h}</div>`);};
+const log=h=>$('log').insertAdjacentHTML('afterbegin',`<div><b>t=${S.t}</b> ${h}</div>`);
+const noise=()=>+$('noise').value;
+let skMode='week';
 function add(src,text,srcId){
-  if(srcId&&S.inbox.some(e=>e.srcId===srcId)){log(`收到重复事件 <b>${srcId}</b>，按来源 ID 去重，忽略`);flash('inbox');return;}
-  S.inbox.push({id:S.seq++,src,text,srcId,st:'待处理'});log(`handler 收到 ${src} 事件，立即确认并落盘`);render();
-}
-function flash(id){const el=$(id);el.animate&&!reduce&&el.animate([{outline:'2px solid var(--acc)'},{outline:'0 solid transparent'}],{duration:700});}
-function noiseLevel(){return +$('noise').value;}
-function startRun(){
-  const pend=S.inbox.filter(e=>e.st==='待处理');if(!pend.length)return;
-  const users=pend.filter(e=>e.src==='用户');
-  const batch=users.length>1?users:[pend[0]];
-  batch.forEach(e=>e.st='处理中');
-  S.worker='run';S.run={events:batch,ticks:0};S.stage=0;
-  log(batch.length>1?`把 ${batch.length} 条连续的用户消息合并成一次 run`:`worker 取出事件 #${batch[0].id}，开始 run`);
-}
-function finishRun(){
-  const ev=S.run.events,first=ev[0],n=noiseLevel();
-  let msg=null,approval=false;
-  if(first.src==='用户'){
-    if(/客户/.test(ev.map(e=>e.text).join())&&!S.pendingApproval){approval=true;}
-    else msg=ev.length>1?`一并处理了你的 ${ev.length} 条消息：构建失败是依赖版本冲突，已开修复 PR；发布说明草稿放在 progress/release.md`:'已处理：结论和链接放在这条消息里';
-    if(/客户/.test(ev.map(e=>e.text).join())){S.timers.push({kind:'跟进',label:'看客户回没回邮件',due:S.t+18});log('agent 自己设了一个跟进定时器');}
-  }else if(first.src==='Webhook'){msg=n>=1?'PR #482 有人要求改测试，已补上并推送':null;if(n===2)msg='PR #482 有新评论 → 读了评论 → 改了测试 → 跑了 CI → 推送了';}
-  else if(first.src==='定时器'){msg=first.text.includes('简报')?(n===0?null:'今日简报：3 个 PR 待审，1 个构建失败已修复'):(n===0?null:'客户还没回邮件，要我再发一封提醒吗？');}
-  else if(first.src==='审批'){msg=first.text.includes('批准')?'已按你批准的内容给客户发了邮件':'好的，邮件没有发';}
-  if(n===0&&first.src==='Webhook')log('汇报频率“安静”：这次 run 结束时什么也不发');
-  if(approval){S.pendingApproval={id:S.seq};S.out.unshift({type:'card'});log('<b>延迟的工具调用</b>：发邮件需要用户批准，存档会话并结束 run');}
-  else if(msg){S.out.unshift({type:'msg',text:msg});}
-  ev.forEach(e=>e.st='完成');
-  S.worker='idle';S.run=null;S.stage=-1;
-  log('记忆已更新，run 结束，worker 回到空闲');
-}
-function tick(){
-  if(S.paused)return;S.t++;
-  for(const tm of S.timers){if(!tm.done&&S.t>=tm.due){add('定时器',tm.label);if(tm.every){tm.due+=tm.every;log(`日程推进到 t=${tm.due}`);}else{tm.done=true;log('跟进定时器标记完成');}}}
-  if(S.worker==='run'){S.stage++;if(S.stage>=STG.length)finishRun();}
-  else if(S.worker==='idle')startRun();
-  render();
-}
+ if(srcId&&S.inbox.some(e=>e.srcId===srcId)){S.cnt.dedup++;S.cnt[src]++;S.rec.ev.push([S.t,src,1]);log(`重复事件 <b>${srcId}</b>，按来源 ID 去重，忽略`);render();return;}
+ S.inbox.push({id:S.seq++,src,text,srcId,st:'待处理'});S.cnt[src]++;S.rec.ev.push([S.t,src,0]);log(`handler 收到${src}事件，立即确认并落盘`);render();}
+function startRun(){const pend=S.inbox.filter(e=>e.st==='待处理');if(!pend.length)return;
+ const users=pend.filter(e=>e.src==='用户'),batch=users.length>1?users:[pend[0]];
+ batch.forEach(e=>e.st='处理中');S.worker='run';S.run={events:batch,start:S.t};S.stage=0;S.cnt.runs++;S.cnt.merged+=batch.length-1;
+ log(batch.length>1?`把 ${batch.length} 条连续的用户消息合并成一次 run`:`worker 取出事件 #${batch[0].id}，开始 run`);}
+function finishRun(){const ev=S.run.events,f=ev[0],n=noise(),txt=ev.map(e=>e.text).join();let msg=null,ap=false;
+ if(f.src==='用户'){if(/客户/.test(txt)&&!S.pending){ap=true;S.timers.push({kind:'跟进',label:'看客户回没回邮件',due:S.t+20});log('agent 自己设了一个跟进定时器');}
+  else msg=ev.length>1?`一并处理了你的 ${ev.length} 条消息：构建失败是依赖冲突，已开修复 PR`:'已处理：结论和链接在这条消息里';}
+ else if(f.src==='Webhook')msg=n===2?'PR #482 有新评论 → 读评论 → 改测试 → 跑 CI → 推送了':n===1&&Math.random()<.35?'PR #482 有人要求改测试，已补上并推送':null;
+ else if(f.src==='定时器')msg=n===0?null:f.text.includes('简报')?'今日简报：3 个 PR 待审，1 个构建失败已修复':'客户还没回邮件，要我再发一封提醒吗？';
+ else if(f.src==='审批')msg=f.text.includes('批准')?'已按你批准的内容给客户发了邮件':(n?'好的，邮件没有发':null);
+ if(ap){S.pending=true;S.out.unshift({type:'card'});S.cnt.defer++;S.rec.wait.push([S.t,null]);log('<b>延迟的工具调用</b>：发邮件需要你批准，存档会话并结束 run');}
+ else if(msg){S.out.unshift({type:'msg',text:msg});S.cnt.msg++;S.rec.out.push(S.t);}else{S.cnt.none++;log('这次 run 结束时什么也不发');}
+ ev.forEach(e=>e.st='完成');S.rec.runs.push([S.run.start,S.t]);S.worker='idle';S.run=null;S.stage=-1;log('记忆已更新，run 结束，worker 回到空闲');}
+function tick(){if(S.paused)return;S.t++;
+ for(const tm of S.timers){if(!tm.done&&S.t>=tm.due){add('定时器',tm.label);if(tm.every)tm.due+=tm.every;else tm.done=true;}}
+ if(S.worker==='run'){S.stage++;if(S.stage>=STG.length)finishRun();}else if(S.worker==='idle')startRun();
+ render();}
 function render(){
-  const ib=S.inbox.slice(-7);
-  $('inbox').innerHTML=ib.length?ib.map(e=>`<div class="ev ${e.src==='定时器'?'timer':e.src==='Webhook'?'hook':e.src==='审批'?'approve':''}"><span class="tag">#${e.id}</span><span>${e.src}：${e.text}</span><span class="tag ${e.st==='处理中'?'p':e.st==='完成'?'d':''}">${e.st}</span></div>`).join(''):'<div class="empty">空。投递一个事件试试。</div>';
-  const tms=S.timers.filter(t=>!t.done);
-  $('timers').innerHTML=tms.map(t=>`<div class="ev timer"><span class="tag">${t.kind}</span><span>${t.label}</span><span class="tag">t=${t.due}</span></div>`).join('')||'<div class="empty">没有待触发的定时器</div>';
-  $('clock').textContent='模拟时钟 t = '+S.t+(S.paused?'（已暂停）':'');
-  $('wkState').innerHTML=S.worker==='dead'?'<span class="dot dead"></span>worker 已崩溃':S.worker==='run'?`<span class="dot run"></span>运行中 · 处理 ${S.run.events.map(e=>'#'+e.id).join(' ')}`:'<span class="dot"></span>空闲（睡眠中）';
-  $('bRestart').hidden=S.worker!=='dead';
-  $('stages').innerHTML=STG.map((s,i)=>`<div class="st${i===S.stage?' on':''}">${s}</div>`).join('');
-  $('runNote').textContent=S.worker==='dead'?'正在处理的事件仍是“处理中”。收件箱是事实来源，重启后会被放回待处理并重试。':S.worker==='run'?'这次 run 期间到达的新事件会排队，等下一次 run。':'';
-  $('noiseV').textContent=['安静：只报重要结果','适中：报结果和关键细节','啰嗦：每一步都报'][noiseLevel()];
-  $('outbox').innerHTML=S.out.slice(0,5).map(o=>o.type==='card'?`<div class="card"><b>需要你批准</b><div class="small">agent 想给客户发送进度邮件（草稿已备好）</div><div class="row"><button class="pri" data-ap="1">批准</button><button data-ap="0">拒绝</button></div></div>`:`<div class="msg">${o.text}</div>`).join('')||'<div class="empty">还没有发给用户的消息</div>';
-  $('bPause').textContent=S.paused?'继续':'暂停';
-}
+ const ib=S.inbox.slice(-6);
+ $('inbox').innerHTML=ib.length?ib.map(e=>`<div class="ev ${e.src==='定时器'?'timer':e.src==='Webhook'?'hook':e.src==='审批'?'approve':''}"><span class="tag">#${e.id}</span><span>${e.src}：${e.text}</span><span class="tag ${e.st==='处理中'?'p':e.st==='完成'?'d':''}">${e.st}</span></div>`).join(''):'<div class="empty">空。投递一个事件试试。</div>';
+ $('timers').innerHTML=S.timers.filter(t=>!t.done).map(t=>`<div class="ev timer"><span class="tag">${t.kind}</span><span>${t.label}</span><span class="tag">t=${t.due}</span></div>`).join('')||'<div class="empty">没有待触发的定时器</div>';
+ $('clock').textContent='模拟时钟 t = '+S.t+(S.paused?'（已暂停）':'');
+ $('wkState').innerHTML=S.worker==='dead'?'<span class="dot dead"></span>worker 已崩溃':S.worker==='run'?`<span class="dot run"></span>运行中 · ${S.run.events.map(e=>'#'+e.id).join(' ')}`:'<span class="dot"></span>空闲（睡眠中）';
+ $('bRestart').hidden=S.worker!=='dead';
+ $('stages').innerHTML=STG.map((s,i)=>`<div class="st${i===S.stage?' on':''}">${s}</div>`).join('');
+ $('runNote').textContent=S.worker==='dead'?'处理中的事件仍在收件箱里。重启后会被放回待处理并重试。':S.worker==='run'?'这次 run 期间到达的新事件会排队，等下一次 run。':'';
+ $('noiseV').textContent=['安静：只报重要结果','适中：报结果和关键细节','啰嗦：每一步都报'][noise()];
+ $('outbox').innerHTML=S.out.slice(0,4).map(o=>o.type==='card'?`<div class="card"><b>需要你批准</b><div class="small">agent 想给客户发送进度邮件（草稿已备好）</div><div class="row"><button class="pri" data-ap="1">批准</button><button data-ap="0">拒绝</button></div></div>`:`<div class="msg">${o.text}</div>`).join('')||'<div class="empty">还没有发给你的消息</div>';
+ $('bPause').textContent=S.paused?'继续':'暂停';
+ const C=S.cnt,ev=C.用户+C.Webhook+C.定时器+C.审批;
+ $('counters').innerHTML=[['事件',ev],['run',C.runs],['发出消息',C.msg],['醒着的刻度',S.rec.runs.reduce((a,r)=>a+r[1]-r[0],0)+(S.run?S.t-S.run.start:0)]].map(([l,v])=>`<div><b>${v}</b>${l}</div>`).join('');
+ live($('live').clientWidth);if(skMode==='sim')sankey($('sankey').clientWidth);}
+function live(w){if(!w)return;const c=K(),el=$('live');el.innerHTML='';const nar=w<560,lw=nar?52:96,rh=30,L=['事件','运行','等批准','发给你'];
+ const h=L.length*rh+22,svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const t1=Math.max(60,S.t+1),t0=t1-60,x=d3.scaleLinear([t0,t1],[lw,w-8]),cl=t=>Math.max(t0,t);
+ L.forEach((l,i)=>{svg.append('rect').attr('x',lw).attr('y',i*rh).attr('width',w-8-lw).attr('height',rh-6).attr('fill',i%2?'transparent':c.bg);svg.append('text').attr('x',0).attr('y',i*rh+17).attr('font-size',11.5).text(l);});
+ S.rec.ev.filter(e=>e[0]>=t0).forEach(e=>svg.append('circle').attr('cx',x(e[0])).attr('cy',12).attr('r',4).attr('fill',e[2]?'none':evCol(c,e[1])).attr('stroke',evCol(c,e[1])).attr('stroke-width',e[2]?1.5:0));
+ [...S.rec.runs,...(S.run?[[S.run.start,S.t]]:[])].filter(r=>r[1]>=t0).forEach(r=>svg.append('rect').attr('x',x(cl(r[0]))).attr('y',rh+3).attr('width',Math.max(3,x(r[1])-x(cl(r[0])))).attr('height',rh-12).attr('rx',2).attr('fill',c.blue));
+ S.rec.wait.forEach(wt=>{const e=wt[1]===null?S.t:wt[1];if(e<t0)return;svg.append('rect').attr('x',x(cl(wt[0]))).attr('y',2*rh+5).attr('width',Math.max(4,x(e)-x(cl(wt[0])))).attr('height',rh-16).attr('rx',(rh-16)/2).attr('fill','none').attr('stroke',c.acc).attr('stroke-dasharray','4 3').attr('stroke-width',1.6);});
+ S.rec.out.filter(t=>t>=t0).forEach(t=>svg.append('rect').attr('x',x(t)-2).attr('y',3*rh+4).attr('width',4).attr('height',rh-14).attr('fill',c.blue));
+ svg.append('text').attr('x',lw).attr('y',h-4).attr('font-size',10.5).style('fill',c.mute).text('t='+t0);svg.append('text').attr('x',w-8).attr('y',h-4).attr('text-anchor','end').attr('font-size',10.5).style('fill',c.mute).text('t='+t1+'（现在）');}
 $('bUser').onclick=()=>add('用户',userMsgs[(S.seq-1)%userMsgs.length]);
-$('bHook').onclick=()=>{S.hookN++;S.lastHook='gh-delivery-'+(1000+S.hookN);add('Webhook','PR #482 新评论（'+S.lastHook+'）',S.lastHook);};
-$('bDup').onclick=()=>{if(!S.lastHook){log('还没有可重投的 webhook，先点一次“Webhook：PR 有新评论”');return;}add('Webhook','PR #482 新评论（'+S.lastHook+'）',S.lastHook);};
-$('bCrash').onclick=()=>{if(S.worker==='dead')return;S.worker='dead';S.stage=-1;log('<b>worker 崩溃！</b>run 中断');render();};
-$('bRestart').onclick=()=>{S.inbox.forEach(e=>{if(e.st==='处理中')e.st='待处理';});S.run=null;S.worker='idle';log('新 worker 上线，把“处理中”的事件放回待处理，准备重试');render();};
+$('bHook').onclick=()=>{S.hookN++;S.lastHook='gh-delivery-'+(1000+S.hookN);add('Webhook','PR #482 新评论',S.lastHook);};
+$('bDup').onclick=()=>{if(!S.lastHook){log('先点一次“Webhook：PR 有新评论”');return;}add('Webhook','PR #482 新评论',S.lastHook);};
+$('bCrash').onclick=()=>{if(S.worker==='dead')return;if(S.run)S.rec.runs.push([S.run.start,S.t]);S.worker='dead';S.stage=-1;log('<b>worker 崩溃！</b>run 中断');render();};
+$('bRestart').onclick=()=>{S.inbox.forEach(e=>{if(e.st==='处理中')e.st='待处理';});S.run=null;S.worker='idle';log('新 worker 上线，把处理中的事件放回待处理，准备重试');render();};
 $('bPause').onclick=()=>{S.paused=!S.paused;render();};
 $('noise').addEventListener('input',render);
-$('outbox').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b)return;const ok=b.dataset.ap==='1';S.out=S.out.filter(o=>o.type!=='card');S.pendingApproval=null;add('审批',ok?'用户批准了发邮件':'用户拒绝了发邮件');log('用户的回答作为新事件进入收件箱，将恢复之前存档的会话');});
-setTimeout(()=>add('用户',userMsgs[0]),400);
-render();setInterval(tick,reduce?1400:1100);
+$('outbox').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b)return;S.out=S.out.filter(o=>o.type!=='card');S.pending=false;const wt=S.rec.wait.find(x=>x[1]===null);if(wt)wt[1]=S.t;add('审批',b.dataset.ap==='1'?'你批准了发邮件':'你拒绝了发邮件');log('你的回答作为新事件进入收件箱，将恢复之前存档的会话');});
+watch($('live'),live);
+
+/* ---------- B2: sankey ---------- */
+const WEEK={用户:46,Webhook:132,定时器:28,审批:8,dedup:19,merged:27,runs:168,none:129,msg:31,defer:8};
+function sankey(w){if(!w)return;const c=K(),el=$('sankey');el.innerHTML='';const d=skMode==='week'?WEEK:S.cnt;
+ const tot=d.用户+d.Webhook+d.定时器+d.审批;
+ $('skHead').textContent=skMode==='week'?`示意的一周：${tot} 个事件，最后只发出 ${d.msg} 条消息`:`你这次模拟：${tot} 个事件，发出 ${d.msg} 条消息`;
+ $('skNote').textContent=skMode==='week'?'示意数据。':'数据来自上面模拟器里你刚才的操作，会实时更新。';
+ if(tot===0||d.runs===0){el.innerHTML='<p class="small" style="padding:30px 0">还没有足够的模拟数据。到上面的模拟器里投递几个事件，等它跑完一两次 run 再回来看。</p>';return;}
+ const names=[`用户消息 ${d.用户}`,`Webhook ${d.Webhook}`,`定时器 ${d.定时器}`,`审批回复 ${d.审批}`,`收件箱 ${tot}`,`去重丢弃 ${d.dedup}`,`合并进同一 run ${d.merged}`,`触发 run ${d.runs}`,`什么都不发 ${d.none}`,`发一条消息 ${d.msg}`,`延迟调用：问你 ${d.defer}`];
+ const inRun=tot-d.dedup-d.merged,done=d.none+d.msg+d.defer,pend=Math.max(0,inRun-done);
+ let links=[[0,4,d.用户],[1,4,d.Webhook],[2,4,d.定时器],[3,4,d.审批],[4,5,d.dedup],[4,6,d.merged],[4,7,inRun],[7,8,d.none],[7,9,d.msg],[7,10,d.defer]];
+ if(pend>0){names.push(`处理中或排队 ${pend}`);links.push([7,11,pend]);}
+ links=links.filter(l=>l[2]>0);const used=new Set();links.forEach(l=>{used.add(l[0]);used.add(l[1]);});
+ const idx=[...used].sort((a,b)=>a-b),map=new Map(idx.map((v,i)=>[v,i]));
+ const nar=w<560,lab=nar?112:150,h=nar?330:360;
+ const g=d3.sankey().nodeWidth(12).nodePadding(nar?10:14).extent([[1,4],[w-lab,h-4]]).nodeSort(null)({nodes:idx.map(i=>({name:names[i]})),links:links.map(([s,t,v])=>({source:map.get(s),target:map.get(t),value:v}))});
+ const col=n=>/丢弃|合并|不发|排队/.test(n)?c.grey:/问你|审批/.test(n)?c.acc:/定时/.test(n)?c.warn:/Webhook/.test(n)?c.ok:c.blue;
+ const mid=g.nodes.filter(n=>n.sourceLinks.length&&n.targetLinks.length).sort((a,b)=>b.x0-a.x0),extra=nar?mid.length*20+14:0;
+ const svg=d3.select(el).append('svg').attr('height',h+extra).attr('viewBox',`0 0 ${w} ${h+extra}`);
+ svg.append('g').selectAll('path').data(g.links).join('path').attr('d',d3.sankeyLinkHorizontal()).attr('stroke',l=>col(l.target.name.startsWith('收件箱')?l.source.name:l.target.name)).attr('stroke-opacity',.35).attr('fill','none').attr('stroke-width',l=>Math.max(1,l.width));
+ svg.append('g').selectAll('rect').data(g.nodes).join('rect').attr('x',n=>n.x0).attr('y',n=>n.y0).attr('width',12).attr('height',n=>Math.max(2,n.y1-n.y0)).attr('fill',n=>col(n.name));
+ svg.append('g').selectAll('text').data(nar?g.nodes.filter(n=>!mid.includes(n)):g.nodes).join('text').attr('x',n=>n.x1+6).attr('y',n=>(n.y0+n.y1)/2+4).attr('font-size',nar?11:12.5).text(n=>n.name);
+ if(nar)mid.forEach((n,i)=>{const ly=h+14+i*20,cx=(n.x0+n.x1)/2;svg.append('line').attr('x1',cx).attr('x2',cx).attr('y1',n.y1+2).attr('y2',ly-10).attr('stroke',c.mute).attr('stroke-width',.8).attr('stroke-dasharray','2 2');svg.append('text').attr('x',cx+4).attr('y',ly).attr('font-size',11).text(n.name);});}
+$('skMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;skMode=b.dataset.m;[...$('skMode').children].forEach(x=>x.classList.toggle('on',x===b));sankey($('sankey').clientWidth);});
+watch($('sankey'),sankey);
 
 /* ---------- mid-run strategies ---------- */
-const MID=[['排到下一次','最简单也最稳：当前 run 照常做完，新事件留在收件箱，下次再处理。代价是响应慢一拍。'],['并入当前 run','把新事件塞进正在进行的会话里一起处理，用户补充的信息能马上用上。要小心：新信息可能和 agent 已经做到一半的事冲突。'],['打断并重启','停掉当前 run，带着新事件重新开始。适合用户说“等等，方向错了”的情况，但已经花掉的工作可能要重做。']];
+const MID=[['排到下一次','最简单也最稳：当前 run 照常做完，新事件留在收件箱，下次再处理。代价是响应慢一拍。模拟器默认就是这种。'],['并入当前 run','把新事件塞进正在进行的会话里一起处理，用户补充的信息能马上用上。要小心新信息和做到一半的事冲突。'],['打断并重启','停掉当前 run，带着新事件重新开始。适合用户说“等等，方向错了”，但已经花掉的工作可能要重做。']];
 $('midBtns').innerHTML=MID.map((m,i)=>`<button data-i="${i}">${m[0]}</button>`).join('');
 $('midBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('midBtns').children].forEach(x=>x.classList.toggle('on',x===b));$('midOut').textContent=MID[+b.dataset.i][1];});
 
 /* ---------- memory ---------- */
-const FILES={
- 'instructions.md':{a:1,d:'用户指令，每次 run 开头加载',c:'# 用户指令\n- 你负责盯 web-app 仓库的 PR 和构建\n- 只在需要我决定时打扰我\n- 对外发邮件前必须先问我'},
+const FILES={'instructions.md':{a:1,d:'用户指令，每次 run 开头加载',c:'# 用户指令\n- 你负责盯 web-app 仓库的 PR 和构建\n- 只在需要我决定时打扰我\n- 对外发邮件前必须先问我'},
  'index.md':{a:1,d:'笔记和进度的索引，每次加载',c:'# 索引\n- notes/preferences.md  沟通偏好\n- notes/team.md  团队和角色\n- progress/release.md  发布说明进度'},
  'reported.md':{a:1,d:'已经告诉过用户的事，避免重复',c:'# 已汇报\n- 12/10 构建失败原因：依赖冲突（已修复）\n- 12/11 PR #477 已合并'},
- 'notes/preferences.md':{a:0,d:'agent 学到的偏好和被纠正过的地方',c:'# 偏好\n- 喜欢先给结论，再给链接\n- 周末不要发消息\n- 纠正：“PR #470 是 Lin 负责的，不是我”\n- （过时）用 Jenkins 看构建状态'},
- 'notes/team.md':{a:0,d:'按需读取',c:'# 团队\n- Lin：后端，负责支付模块\n- Sam：前端\n- 工单系统：https://tracker.example/WEB（存指针，不存副本）'},
- 'progress/release.md':{a:0,d:'任务进度，新 run 从这里接着做',c:'# 发布说明 v3.2\n已完成：\n- 收集已合并 PR 列表\n剩余：\n- 写用户可见变更摘要\n- 等 Lin 确认支付相关条目'}
-};
+ 'notes/preferences.md':{a:0,d:'学到的偏好和被纠正过的地方',c:'# 偏好\n- 喜欢先给结论，再给链接\n- 周末不要发消息\n- 纠正：“PR #470 是 Lin 负责的，不是我”\n- （过时）用 Jenkins 看构建状态'},
+ 'notes/team.md':{a:0,d:'按需读取',c:'# 团队\n- Lin：后端，负责支付模块\n- Sam：前端\n- 工单：https://tracker.example/WEB（存指针，不存副本）'},
+ 'progress/release.md':{a:0,d:'任务进度，新 run 从这里接着做',c:'# 发布说明 v3.2\n已完成：\n- 收集已合并 PR 列表\n剩余：\n- 写用户可见变更摘要\n- 等 Lin 确认支付相关条目'}};
 let sel='instructions.md',dreamed=false;
-function tree(){const top=['instructions.md','index.md','reported.md'],dirs={notes:['notes/preferences.md','notes/team.md'],progress:['progress/release.md']};
- const item=(f,pad)=>`<button class="${f===sel?'sel':''}" style="padding-left:${pad}px" data-f="${f}"><span>${f.split('/').pop()}</span><em class="${FILES[f].a?'always':'ondemand'}">${FILES[f].a?'每次加载':'按需读取'}</em></button>`;
- $('tree').innerHTML='<div>memory/</div>'+top.map(f=>item(f,22)).join('')+Object.entries(dirs).map(([d,fs])=>`<div class="ind">${d}/</div>`+fs.map(f=>item(f,44)).join('')).join('');
+function tree(){const it=(f,pad)=>`<button class="${f===sel?'sel':''}" style="padding-left:${pad}px" data-f="${f}"><span>${f.split('/').pop()}</span><em class="${FILES[f].a?'always':'ondemand'}">${FILES[f].a?'每次加载':'按需读取'}</em></button>`;
+ $('tree').innerHTML='<div>memory/</div>'+['instructions.md','index.md','reported.md'].map(f=>it(f,20)).join('')+'<div style="padding-left:20px">notes/</div>'+['notes/preferences.md','notes/team.md'].map(f=>it(f,40)).join('')+'<div style="padding-left:20px">progress/</div>'+it('progress/release.md',40);
  $('fileView').textContent='// '+FILES[sel].d+'\n\n'+FILES[sel].c;}
 $('tree').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){sel=b.dataset.f;tree();}});
-$('bDream').onclick=()=>{if(dreamed)return;dreamed=true;FILES['notes/preferences.md'].c=FILES['notes/preferences.md'].c.replace('\n- （过时）用 Jenkins 看构建状态','')+'\n- 规律：连续 3 次构建失败都在周一早上，可能和周末依赖自动更新有关';FILES['index.md'].c+='\n- （做梦后更新）preferences.md 已清理 1 条过时条目';sel='notes/preferences.md';tree();$('bDream').textContent='已整理：删 1 条过时笔记，补 1 条规律';$('bDream').disabled=true;};
+$('bDream').onclick=()=>{if(dreamed)return;dreamed=true;FILES['notes/preferences.md'].c=FILES['notes/preferences.md'].c.replace('\n- （过时）用 Jenkins 看构建状态','')+'\n- 规律：连续 3 次构建失败都在周一早上，可能和周末依赖自动更新有关';sel='notes/preferences.md';tree();$('bDream').textContent='已整理：删 1 条过时笔记，补 1 条规律';$('bDream').disabled=true;};
 tree();
 
-/* ---------- context window ---------- */
-const C={old:false,compact:false,cache:true};
-const CW=[['系统提示','#1240e0'],['工具定义','#3a63f0'],['记忆','#7d99ff'],['触发事件','#0a7d4f'],['历史记录','#a86400'],['空余','transparent']];
-function cw(){const hist=C.old?(C.compact?12:46):0;const v=[8,10,7,4,hist];v.push(Math.max(0,100-v.reduce((a,b)=>a+b,0)));
- $('cw').innerHTML=v.map((x,i)=>`<div style="width:${x}%;background:${CW[i][1]};${i===5?'outline:1px dashed var(--line);outline-offset:-1px;color:var(--mute)':''}">${x>=14?CW[i][0]:''}</div>`).join('');
- $('cwl').innerHTML=CW.slice(0,5).map(c=>`<span><i style="background:${c[1]}"></i>${c[0]}</span>`).join('');
- $('cSession').textContent=C.old?'改成开新会话':'接着旧会话';$('cCompact').disabled=!C.old;$('cCompact').classList.toggle('on',C.compact);
- $('cCache').textContent='提示缓存：'+(C.cache?'开':'关');$('cCache').classList.toggle('on',C.cache);
- $('cwNote').textContent=(C.old?(C.compact?'旧消息已压缩成摘要：省了空间，但细节没了，所以重要事实要提前写进记忆。':'整份历史都带回来了：连贯，但很占地方。'):'新会话：只有固定开销加触发事件，最省，但之前的对话细节要靠记忆补。')+(C.cache?' 开头三块每次都一样，命中缓存后这部分又快又便宜。':' 没有缓存时，固定开销每次都按全价重新计算。');}
-$('cSession').onclick=()=>{C.old=!C.old;if(!C.old)C.compact=false;cw();};$('cCompact').onclick=()=>{C.compact=!C.compact;cw();};$('cCache').onclick=()=>{C.cache=!C.cache;cw();};cw();
+/* ---------- B6: context stacked bars ---------- */
+let cache=true;
+function ctx(w){if(!w)return;const c=K(),el=$('ctx');el.innerHTML='';const parts=['系统提示','工具定义','记忆','触发事件','历史记录'],cols=[c.blue,c.b2,c.b3,c.ok,c.warn];
+ const rows=[['新开会话',[8,10,7,4,0]],['接着旧会话',[8,10,7,4,46]],['压缩后接着',[8,10,7,4,12]]];
+ const nar=w<480,lw=nar?74:92,svg=d3.select(el).append('svg');
+ const x=d3.scaleLinear([0,100],[lw,w-44]);
+ rows.forEach(([l,v],i)=>{let acc=0;const yy=i*48+6;svg.append('text').attr('x',0).attr('y',yy+17).attr('font-size',12.5).text(l);
+  svg.append('rect').attr('x',lw).attr('y',yy).attr('width',x(100)-lw).attr('height',24).attr('fill','none').attr('stroke',c.line).attr('stroke-dasharray','3 3');
+  v.forEach((p,j)=>{if(!p)return;svg.append('rect').attr('x',x(acc)).attr('y',yy).attr('width',x(acc+p)-x(acc)).attr('height',24).attr('fill',cols[j]);acc+=p;});
+  if(cache)svg.append('rect').attr('x',x(0)-1).attr('y',yy-3).attr('width',x(25)-x(0)+2).attr('height',30).attr('fill','none').attr('stroke',c.ink).attr('stroke-width',1.4).attr('rx',3);
+  svg.append('text').attr('x',x(acc)+6).attr('y',yy+17).attr('font-size',12).style('fill',c.mute).text(acc+'%');});
+ let lx=0,ly=rows.length*48+14;parts.forEach((p,j)=>{const tw=p.length*13+26;if(lx+tw>w){lx=0;ly+=20;}svg.append('rect').attr('x',lx).attr('y',ly).attr('width',10).attr('height',10).attr('fill',cols[j]);svg.append('text').attr('x',lx+14).attr('y',ly+9).attr('font-size',11.5).text(p);lx+=tw;});
+ svg.attr('height',ly+18).attr('viewBox',`0 0 ${w} ${ly+18}`);
+ $('ctxNote').textContent=cache?'框起来的是每次都一样的开头（系统提示、工具定义、常驻记忆）。开着提示缓存，这部分命中缓存，更快也更便宜；所以开头要稳定，常变的东西放后面。':'没有缓存时，固定开头每次都要全价重新计算。';
+ $('cCache').textContent='提示缓存：'+(cache?'开':'关');$('cCache').classList.toggle('on',cache);}
+$('cCache').onclick=()=>{cache=!cache;ctx($('ctx').clientWidth);};watch($('ctx'),ctx);
 
-/* ---------- permissions ---------- */
+/* ---------- B4: permission flowchart with path highlight ---------- */
 const ACTS=[
- ['读取 PR 评论','allow','只读、范围明确，直接放行，不该打扰用户。'],
- ['在自己的分支上推送测试修复','allow','在用户授权的仓库和分支范围内，可逆，放行并记录。'],
- ['给客户发送进度邮件','defer','对外、不可撤回、代表用户说话：做成延迟的工具调用，存档会话，等用户批准后作为新事件恢复。'],
- ['强制推送到 main 分支','block','高风险且难以恢复，自动模式的分类器应直接拦下，并在汇报里说明。'],
- ['读取 .env 里的 API 密钥','block','agent 不该接触真实密钥。凭证由外部代理在请求时注入，这个读取本身就是可疑信号。'],
- ['把调试日志发到一个陌生网址','block','可能是被注入的指令在外传数据。拦下，并标记这次 run 所读的外部内容。']];
-const VL={allow:['v-allow','放行'],block:['v-block','拦下'],defer:['v-defer','等人批准']};
-$('acts').innerHTML=ACTS.map((a,i)=>`<button data-i="${i}"><span>${a[0]}</span><span class="small">判定 →</span></button>`).join('');
-$('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=ACTS[+b.dataset.i],v=VL[a[1]];[...$('acts').children].forEach(x=>x.classList.toggle('on',x===b));$('verdict').innerHTML=`<span class="${v[0]}">${v[1]}</span><br>${a[2]}`;});
+ ['读取 PR 评论',['s-d1','d1-d2','d2-al'],'al','只读、范围明确：在授权内、风险低，直接放行，不打扰你。'],
+ ['在自己的分支上推送测试修复',['s-d1','d1-d2','d2-al'],'al','在你授权的仓库和分支范围内，可逆：放行并记录。'],
+ ['在团队频道发构建状态',['s-d1','d1-d2','d2-d3','d3-al'],'al','对外可见，所以分类器会多看一眼；但内容可逆、可记录，不需要你亲自决定：放行。'],
+ ['给客户发送进度邮件',['s-d1','d1-d2','d2-d3','d3-df','df-ib','ib-s'],'df','对外、不可撤回、代表你说话：发起延迟调用，存档会话；你的回答作为新事件回到收件箱，会话从这里继续。'],
+ ['强制推送到 main 分支',['s-d1','d1-d2','d2-d3','d3-bl'],'bl','在授权范围内，但高风险且难以恢复：分类器直接拦下，并在汇报里说明。'],
+ ['读取 .env 里的 API 密钥',['s-d1','d1-bl'],'bl','agent 不该接触真实密钥，凭证由外部代理注入。这个读取超出授权，本身就是可疑信号。'],
+ ['把调试日志发到一个陌生网址',['s-d1','d1-bl'],'bl','目标不在授权范围内，可能是被注入的指令在外传数据：拦下，并标记这次 run 读过的外部内容。']];
+let act=3;
+function fc(w){if(!w)return;const c=K(),el=$('fc');el.innerHTML='';const nar=w<600;
+ const N=nar?{s:[.46,26,'agent 发起工具调用',.8],d1:[.3,104,'在授权范围内？'],bl:[.78,104,'拦下',.3],d2:[.3,200,'风险高吗？'],d3:[.78,200,'要你决定？'],al:[.3,300,'放行',.36],df:[.78,300,'延迟调用',.3],ib:[.78,372,'回答进收件箱',.34]}
+  :{s:[.2,30,'agent 发起一个工具调用',.3],d1:[.2,112,'在授权范围内？'],bl:[.6,112,'拦下，并在汇报里说明',.28],d2:[.2,212,'分类器：风险高吗？'],d3:[.6,212,'需要你来决定？'],al:[.2,312,'放行',.2],df:[.8,312,'延迟调用：存档会话',.28],ib:[.8,372,'回答作为新事件进收件箱',.3]};
+ const h=404,dw=nar?Math.min(74,w*.22):Math.min(100,w*.15),dh=28;
+ const P=k=>[N[k][0]*w,N[k][1]],half=k=>N[k][3]?N[k][3]*w/2:dw;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const A=ACTS[act],on=new Set(A[1]),hot=c.acc;
+ const defs=svg.append('defs');[['ar',c.mute],['arh',hot]].forEach(([id,col])=>defs.append('marker').attr('id',id).attr('viewBox','0 0 10 10').attr('refX',9).attr('refY',5).attr('markerWidth',7).attr('markerHeight',7).attr('orient','auto').append('path').attr('d','M0,0L10,5L0,10z').attr('fill',col));
+ const edge=(id,pts,lab,lx,ly,dash)=>{const o=on.has(id);svg.append('path').attr('d',d3.line()(pts)).attr('fill','none').attr('stroke',o?hot:c.mute).attr('stroke-width',o?3:1.2).attr('stroke-dasharray',dash?'5 4':null).attr('marker-end',`url(#${o?'arh':'ar'})`);if(lab)svg.append('text').attr('x',lx).attr('y',ly).attr('font-size',11.5).style('fill',o?hot:c.mute).attr('font-weight',o?700:400).text(lab);};
+ const [sx,sy]=P('s'),[ax,ay]=P('d1'),[bx,by]=P('bl'),[cx2,cy2]=P('d2'),[ex,ey]=P('d3'),[lx,ly]=P('al'),[fx,fy]=P('df'),[ix,iy]=P('ib');
+ edge('s-d1',[[ax,sy+18],[ax,ay-dh]]);
+ edge('d1-bl',[[ax+dw,ay],[bx-half('bl'),by]],'否',(ax+dw+bx-half('bl'))/2-6,ay-6);
+ edge('d1-d2',[[ax,ay+dh],[cx2,cy2-dh]],'是',ax+6,(ay+cy2)/2+4);
+ edge('d2-al',[[cx2,cy2+dh],[lx,ly-18]],'否',cx2+6,(cy2+ly)/2+4);
+ edge('d2-d3',[[cx2+dw,cy2],[ex-dw,ey]],'是',(cx2+dw+ex-dw)/2-(nar?14:6),cy2-(nar?14:6));
+ edge('d3-bl',[[ex,ey-dh],[bx,by+18]],'危险',ex+6,(ey+by)/2+4);
+ edge('d3-df',[[ex,ey+dh],[fx,fy-18]],'是',fx+6,(ey+fy)/2+4);
+ edge('d3-al',[[ex-dw*.55,ey+dh*.5],[lx+half('al'),ly-8]],nar?'否':'否（可逆、可记录）',nar?(ex+lx)/2+4:(ex+lx)/2-30,(ey+ly)/2+(nar?14:8));
+ edge('df-ib',[[fx,fy+18],[ix,iy-18]]);
+ edge('ib-s',[[ix+half('ib'),iy],[w-3,iy],[w-3,sy],[sx+half('s'),sy]],null,0,0,true);
+ svg.append('text').attr('x',w-9).attr('y',nar?iy-28:(sy+iy)/2+40).attr('text-anchor','end').attr('font-size',11.5).style('fill',on.has('ib-s')?hot:c.mute).text('恢复会话');
+ const box=(k,fill)=>{const [x,y]=P(k),hw=half(k),o=A[2]===k||k==='s'||(k==='ib'&&on.has('df-ib'));svg.append('rect').attr('x',x-hw).attr('y',y-18).attr('width',hw*2).attr('height',36).attr('rx',8).attr('fill',fill||c.bg2).attr('stroke',o?hot:c.line).attr('stroke-width',o?2.5:1).attr('opacity',fill&&!o?.55:1);svg.append('text').attr('x',x).attr('y',y+5).attr('text-anchor','middle').attr('font-size',nar?12:12.5).style('fill',fill?'#fff':c.ink).text(N[k][2]);};
+ const dia=k=>{const [x,y]=P(k),o=[...on].some(e=>e.startsWith(k+'-'));svg.append('path').attr('d',`M${x},${y-dh}L${x+dw},${y}L${x},${y+dh}L${x-dw},${y}z`).attr('fill',c.bg).attr('stroke',o?hot:c.blue).attr('stroke-width',o?2.5:1.4);svg.append('text').attr('x',x).attr('y',y+4).attr('text-anchor','middle').attr('font-size',nar?11.5:12).text(N[k][2]);};
+ box('s');dia('d1');dia('d2');dia('d3');box('bl','#d7263d');box('al','#0a7d4f');box('df','#a86400');box('ib');}
+function acts(){$('acts').innerHTML=ACTS.map((a,i)=>`<button class="${i===act?'on':''}" data-i="${i}">${a[0]}</button>`).join('');
+ const a=ACTS[act],v={al:['v-allow','放行'],bl:['v-block','拦下'],df:['v-defer','等你批准']}[a[2]];
+ $('verdict').innerHTML=`<span class="${v[0]}">${v[1]}</span>　${a[3]}`;fc($('fc').clientWidth);}
+$('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){act=+b.dataset.i;acts();}});
+watch($('fc'),fc);acts();
+
+/* ---------- B3: responsibility matrix ---------- */
+const RM=[['① 收件箱'],['事件表、handler、worker、去重','you','you'],['② 定时器'],['日程（重复任务）','you','them'],['跟进（agent 自设的截止时间）','you','you'],['③ 记忆'],['记忆存储（可设只读）','you','them|或自托管'],['“做梦”整理','you','half|研究预览'],['④ 权限'],['凭证保管（Vault）','you','them'],['危险动作标记 + 延迟调用','you','them'],['⑤ 发件箱'],['节奏控制、出错重投','you','you|需要时'],['循环本身'],['harness、沙箱、会话日志（可替换、可续跑）','you','them']];
+const tagH=s=>{const [k,extra]=s.split('|');return k==='half'?`<span class="half">${extra}</span>`:`<span class="${k}">${k==='you'?'你':'托管'}</span>${extra?' <span class="small">'+extra+'</span>':''}`;};
+$('rmBody').innerHTML=RM.map(r=>r.length===1?`<tr class="grp"><td colspan="3">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td class="c">${tagH(r[1])}</td><td class="c">${tagH(r[2])}</td></tr>`).join('');
+
+/* ---------- start ---------- */
+setTimeout(()=>add('用户',userMsgs[0]),500);
+render();setInterval(tick,reduce?1400:1000);
+const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',()=>{day($('dayChart').clientWidth);slope($('slope').clientWidth);ctx($('ctx').clientWidth);fc($('fc').clientWidth);sankey($('sankey').clientWidth);live($('live').clientWidth);});
 }
 </script>
 </body>
