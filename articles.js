@@ -6,6 +6,13 @@
 // note  : 一句话简介
 window.ARTICLES = [
   {
+    id: "always-on-agents",
+    title: "常驻 agent 怎么搭",
+    path: "articles/always-on-agents/index.html",
+    date: "2026-12-12",
+    note: "解读 Anthropic《Building always-on agents》：收件箱、定时器、记忆、权限、发件箱"
+  },
+  {
     id: "multiagent-engineering",
     title: "多智能体的工程新难题",
     path: "articles/multiagent-engineering/index.html",
