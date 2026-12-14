@@ -27,6 +27,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 .list a:hover{border-color:var(--rose)}
 .list b{font-size:18px}.list small{display:block;color:var(--mute);margin-top:4px}
 .ext{color:var(--mute);font-size:13px;white-space:nowrap;text-decoration:none}
+@media(max-width:600px){.ext{display:none}.brand{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -55,14 +56,18 @@ tabs.innerHTML = '<a href="#home">目录</a>' + A.map(a => `<a href="#${esc(a.id
 document.getElementById('list').innerHTML = A.map(a =>
   `<a href="#${esc(a.id)}"><b>${esc(a.title)}</b><small>${esc(a.date)} · ${esc(a.note || '')}</small></a>`).join('');
 function show(){
-  const id = location.hash.slice(1);
+  const [id, anchor] = location.hash.slice(1).split('/');
   const a = A.find(x => x.id === id) || (id === 'home' || !A.length ? null : (id ? null : A[0]));
   for (const t of tabs.children) {
     if (t.getAttribute('href') === '#' + (a ? a.id : 'home')) t.setAttribute('aria-current', 'page');
     else t.removeAttribute('aria-current');
   }
   if (a) {
-    if (view.getAttribute('src') !== a.path) view.src = a.path;
+    const want = a.path + (anchor ? '#' + anchor : '');
+    if (view.getAttribute('src') !== want) {
+      if (anchor && view.getAttribute('src') && view.getAttribute('src').split('#')[0] === a.path) { try { view.contentWindow.location.hash = anchor; } catch (e) { view.src = want; } view.setAttribute('src', want); }
+      else view.src = want;
+    }
     view.hidden = false; home.hidden = true; open.href = a.path; open.hidden = false;
     document.title = a.title + ' · 交互式阅读';
     const cur = tabs.querySelector('[aria-current]'); if (cur) cur.scrollIntoView({block:'nearest', inline:'nearest'});

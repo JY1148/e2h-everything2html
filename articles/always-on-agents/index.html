@@ -52,7 +52,7 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 <header class="strip"><div class="w">
   <div class="by">解读 · Anthropic《Building always-on agents》· William Hu · 2026-11-13</div>
   <h1>“常驻”agent 其实大部分时间在睡觉</h1>
-  <p>文章的核心：常驻 agent 跟普通 agent 跑的是同一个循环，区别在外面那层架构。“一直在线”只是用户的感受。它被事件唤醒，干完一段活，把结果存好，再睡下去。撑起这个循环的是五个组件：<b>收件箱、定时器、记忆、权限、发件箱</b>。</p>
+  <p>文章的核心：常驻 agent 跟普通 agent 跑的是同一个循环，区别在外面那层架构。“一直在线”只是用户的感受。<span class="t" data-k="sleep" id="b-sleep" style="--acc-l2:#fff;--hl-l2:rgba(255,255,255,.18)">它被事件唤醒，干完一段活，把结果存好，再睡下去</span>。撑起这个循环的是五个组件：<b>收件箱、定时器、记忆、权限、发件箱</b>。</p>
   <div id="modebar" style="color:#fff;--acc-l2:#fff;--mode-on-ink:#1240e0;--line:rgba(255,255,255,.5)"></div>
 </div></header>
 
@@ -156,7 +156,7 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
   <h2>先落盘，再干活</h2>
   <p>如果每个事件来源都直接调用 agent，事件撞在一起时几个 run 会互相打架，进程崩溃时事件会丢。所以所有来源都先写进一个持久化的收件箱，按来源 ID <span class="t" data-k="idem">去重</span>，并且每个收件箱只允许<span class="t" data-k="single">一个活跃 worker</span>。定时器也不直接唤醒 agent，而是到点往收件箱里投一个事件，自己可以写调度器，也可以用<span class="t" data-k="durable">持久化执行引擎</span>。</p>
   <details class="fold" id="inbox-tips"><summary>细节：文章给收件箱的六条实践</summary>
-    <ol style="margin:4px 0;padding-left:20px;font-size:15px"><li>记录每个事件的状态，按来源 ID 去重。</li><li>先从“每个用户一个收件箱”做起。</li><li>handler 收到就立刻确认；提示注入筛查之类的深度检查放进 run 里做。</li><li>收件箱是唯一事实来源，worker 崩了，换一个上来就能重试。</li><li>每个收件箱只允许一个活跃 worker，免得重复干活或互相覆盖。</li><li>把待处理事件攒成一批：用户连发三条，只回一条。</li></ol>
+    <ol style="margin:4px 0;padding-left:20px;font-size:15px"><li>记录每个事件的状态，按来源 ID 去重。</li><li>先从“每个用户一个收件箱”做起。</li><li>handler 收到就立刻确认；<span class="t" data-k="inj" id="b-inj">提示注入筛查之类的深度检查放进 run 里做</span>。</li><li>收件箱是唯一事实来源，worker 崩了，换一个上来就能重试。</li><li>每个收件箱只允许一个活跃 worker，免得重复干活或互相覆盖。</li><li>把待处理事件攒成一批：用户连发三条，只回一条。</li></ol>
     <p class="small">定时器分两种：跟进是 agent 自己设的截止时间（比如三天后看对方回没回），日程是重复任务（比如每日简报）。调度器按固定间隔轮询，把到期的跟进标记完成、把日程推进到下一次。</p></details>
   <details class="fold" id="inbox-mid"><summary>细节：run 进行中又来了新事件，怎么办？</summary><div class="mid" id="midBtns"></div>
       <div id="midOut" class="small" style="min-height:60px;margin-top:10px"></div></details>
@@ -175,7 +175,7 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
   <h2>只存查不回来的东西</h2>
   <div class="g2">
     <div>
-      <p>每次 run 都是断开的，记忆负责把它们串起来：通常是一个映射到数据库或对象存储的文件目录，存用户指令、学到的偏好、已经汇报过的事、任务进度。经验法则是只存 agent 没法再查到的东西，能在工单系统里查到的就存一个链接。</p>
+      <p>每次 run 都是断开的，<span class="t" data-k="memory" id="b-memory">记忆负责把它们串起来</span>：通常是一个映射到数据库或对象存储的文件目录，存用户指令、学到的偏好、已经汇报过的事、任务进度。经验法则是只存 agent 没法再查到的东西，能在工单系统里查到的就存一个链接。</p>
       <p>另一头是上下文窗口。接着旧会话最连贯，但最占地方；<span class="t" data-k="compact">压缩</span>和开新会话都会丢细节，所以重要事实要边做边写进记忆；开头那段固定内容可以靠<span class="t" data-k="cache">提示缓存</span>省钱。记忆还可以定期<span class="t" data-k="dream">“做梦”</span>整理。</p>
       <details class="fold" id="mem-files"><summary>打开示例记忆目录</summary><div class="tree" id="tree"></div>
         <pre id="fileView"></pre>
@@ -206,7 +206,7 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 <section id="permsec"><div class="w">
   <div class="kick">④ 权限</div>
   <h2>每个工具调用只有三个出口，其中一个会绕回收件箱</h2>
-  <p>每次 run 都拿着你的权限，而且没人盯着，这是风险最高的一环。agent 根本不该碰到真密钥，凭证由<span class="t" data-k="proxy">外部代理</span>在请求发出时注入；风险较高的动作交给<span class="t" data-k="auto">自动模式</span>的分类器审查。需要你拍板的事，走<span class="t" data-k="defer">延迟调用</span>，请求以<span class="t" data-k="mcpapps">交互卡片</span>的形式送到你面前。</p>
+  <p>每次 run 都拿着你的权限，而且没人盯着，这是风险最高的一环。agent 根本不该碰到真密钥，凭证由<span class="t" data-k="proxy" id="b-proxy">外部代理</span>在请求发出时注入；风险较高的动作交给<span class="t" data-k="auto">自动模式</span>的分类器审查。需要你拍板的事，走<span class="t" data-k="defer" id="b-defer">延迟调用</span>，请求以<span class="t" data-k="mcpapps">交互卡片</span>的形式送到你面前。</p>
   <div class="fcwrap">
     <div class="chart" id="fc"></div>
     <div class="panel">
@@ -236,7 +236,7 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 <section id="build"><div class="w">
   <div class="kick">自己搭，还是用托管的</div>
   <h2>选托管，五个组件里还有两个半要自己做</h2>
-  <p>两条路：用 Messages API 或 Agent SDK 自建，掌控度最高；或者用 <span class="t" data-k="managed">Claude Managed Agents</span>（测试版），上线更快、掌控少一些。下表逐项对照，类似云厂商的“责任共担模型”。</p>
+  <p>两条路：用 Messages API 或 Agent SDK 自建，掌控度最高；或者用 <span class="t" data-k="managed" id="b-managed">Claude Managed Agents</span>（测试版），上线更快、掌控少一些。下表逐项对照，类似云厂商的“责任共担模型”。</p>
   <table class="rm"><thead><tr><th>组件</th><th class="c">自建（API / SDK）</th><th class="c">Managed Agents</th></tr></thead><tbody id="rmBody"></tbody></table>
   <details class="fold" id="pitfalls"><summary>细节：文章点名的六个坑</summary>
   <table class="tbl stack"><thead><tr><th>坑</th><th>对应组件</th></tr></thead><tbody>
@@ -261,6 +261,8 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 
 <script src="../../lib/d3-7.9.0.min.js"></script>
 <script src="../../lib/d3-sankey-0.12.3.min.js"></script>
+<script src="../../articles.js"></script>
+<script src="../../concepts.js"></script>
 <script src="../../lib/e2h-layers.js"></script>
 <script>
 {
@@ -274,7 +276,7 @@ const evCol=(c,s)=>s==='用户'?c.blue:s==='定时器'?c.warn:s==='审批'?c.acc
 /* ---------- B1: day swimlane ---------- */
 const DAY={ev:[[7.2,'用户'],[7.25,'用户'],[8,'定时器'],[9.6,'Webhook'],[9.62,'Webhook'],[11.3,'Webhook'],[13.1,'用户'],[15.9,'审批'],[17.4,'Webhook'],[18,'定时器'],[22.5,'Webhook']],
  timers:[8,18],
- runs:[[7.3,7.55,'合并处理你 7:12 和 7:15 连发的两条消息：查明昨晚构建失败的原因，开了修复 PR，回复一条。'],[8,8.2,'每日早报：3 个 PR 待审，1 个构建失败已修复。'],[9.65,9.85,'PR #482 有新评论（9:37 那次重复投递已被去重）。按评论补了测试，推送，不打扰你。'],[11.35,11.5,'PR #482 CI 通过。没有需要你决定的事，什么也不发。'],[13.15,13.4,'你让它给客户回邮件。发邮件需要你批准：发起延迟调用、存档会话、结束 run。'],[15.95,16.15,'你在 15:54 点了批准。这个回答作为新事件进收件箱，恢复会话，发出邮件。'],[17.45,17.6,'PR #490 有人提问，它从记忆里查到负责人是 Lin，转给 Lin，不打扰你。'],[18,18.2,'每日晚报。'],[22.55,22.7,'夜间依赖更新的 webhook。改动无风险，记进 progress，什么也不发。']],
+ runs:[[7.3,7.55,'合并处理你 7:12 和 7:15 连发的两条消息：查明昨晚构建失败的原因，开了修复 PR，回复一条。'],[8,8.2,'每日早报：3 个 PR 待审，1 个构建失败已修复。'],[9.65,9.85,'PR #482 有新评论（9:37 那次重复投递已被去重）。按评论补了测试，推送，不打扰你。'],[11.35,11.5,'PR #482 CI 通过。没有需要你决定的事，什么也不发。'],[13.15,13.4,'你让它给客户回邮件。发邮件需要你批准：发起延迟调用、结束 run，会话保存在调用中途。'],[15.95,16.15,'你在 15:54 点了批准。这个回答作为新事件进收件箱，恢复会话，发出邮件。'],[17.45,17.6,'PR #490 有人提问，它从记忆里查到负责人是 Lin，转给 Lin，不打扰你。'],[18,18.2,'每日晚报。'],[22.55,22.7,'夜间依赖更新的 webhook。改动无风险，记进 progress，什么也不发。']],
  wait:[13.4,15.9],out:[7.55,8.2,13.4,16.15,18.2]};
 const awake=DAY.runs.reduce((a,r)=>a+(r[1]-r[0]),0)*60;
 $('dayHead').textContent=`24 小时里，它真正醒着的时间加起来只有 ${Math.round(awake)} 分钟，其余时间都在睡`;
@@ -288,10 +290,10 @@ function day(w){if(!w)return;const c=K(),el=$('dayChart');el.innerHTML='';const 
  E2H.bind(svg.selectAll('.evd').data(DAY.ev).join('circle').attr('cx',e=>x(e[0])).attr('cy',y(0)+(rh-8)/2).attr('r',nar?5:6).attr('fill',e=>evCol(c,e[1])),e=>`<b>${fm(e[0])} ${e[1]}事件</b><br>${e[1]==='用户'?'你发来的消息。handler 立刻确认并写进收件箱。':e[1]==='定时器'?'调度器发现日程到期，往收件箱投了一个事件。':e[1]==='审批'?'你在卡片上点了批准，回答作为新事件进收件箱。':'外部系统（GitHub）的通知。同一个投递 ID 再来一次会被去重。'}`);
  DAY.timers.forEach(t=>svg.append('path').attr('d',`M${x(t)},${y(1)+6}l6,${(rh-20)/2}l-6,${(rh-20)/2}l-6,-${(rh-20)/2}z`).attr('fill',c.warn));
  svg.append('rect').attr('x',x(DAY.wait[0])).attr('y',y(3)+8).attr('width',x(DAY.wait[1])-x(DAY.wait[0])).attr('height',rh-24).attr('rx',(rh-24)/2).attr('fill','none').attr('stroke',c.acc).attr('stroke-width',2).attr('stroke-dasharray','5 4');
- if(!nar)svg.append('text').attr('x',(x(DAY.wait[0])+x(DAY.wait[1]))/2).attr('y',y(3)+rh/2+1).attr('text-anchor','middle').attr('font-size',11).style('fill',c.acc).text('会话已存档');
+ if(!nar)svg.append('text').attr('x',(x(DAY.wait[0])+x(DAY.wait[1]))/2).attr('y',y(3)+rh/2+1).attr('text-anchor','middle').attr('font-size',11).style('fill',c.acc).text('会话已保存');
  DAY.out.forEach(t=>svg.append('rect').attr('x',x(t)-3).attr('y',y(4)+8).attr('width',6).attr('height',rh-24).attr('fill',c.blue));
  E2H.bind(svg.selectAll('.run').data(DAY.runs).join('rect').attr('x',d=>x(d[0])-2).attr('y',y(2)+4).attr('width',d=>Math.max(8,x(d[1])-x(d[0])+4)).attr('height',rh-16).attr('rx',3).attr('fill',c.blue),d=>`<b>${fm(d[0])}–${fm(d[1])} 的一次 run</b>（${Math.round((d[1]-d[0])*60)} 分钟）<br>${d[2]}`,{links:()=>[['本页：自己跑一遍模拟器','#sim-box','本页']]});
- E2H.bind(svg.append('rect').datum(DAY.wait).attr('x',x(DAY.wait[0])).attr('y',y(3)+4).attr('width',x(DAY.wait[1])-x(DAY.wait[0])).attr('height',rh-16).attr('fill','transparent'),d=>`<b>${fm(d[0])}–${fm(d[1])} 等你批准</b><br>会话停在“发邮件”这个调用中途，已经存档。这两个半小时里 worker 没有干等，照常处理别的事件。`,{links:()=>[['本页：延迟调用怎么走','#permsec','本页']]});
+ E2H.bind(svg.append('rect').datum(DAY.wait).attr('x',x(DAY.wait[0])).attr('y',y(3)+4).attr('width',x(DAY.wait[1])-x(DAY.wait[0])).attr('height',rh-16).attr('fill','transparent'),d=>`<b>${fm(d[0])}–${fm(d[1])} 等你批准</b><br>会话停在“发邮件”这个调用中途，已经保存。这两个半小时里 worker 没有干等，照常处理别的事件。`,{links:()=>[['本页：延迟调用怎么走','#permsec','本页']]});
  if(!nar){svg.append('text').attr('x',x(2.5)).attr('y',y(2)+rh/2).attr('font-size',12).style('fill',c.mute).text('睡眠中');svg.append('text').attr('x',x(19.6)).attr('y',y(2)+rh/2).attr('font-size',12).style('fill',c.mute).text('睡眠中');}
 }
 watch($('dayChart'),day);
@@ -325,7 +327,7 @@ function finishRun(){const ev=S.run.events,f=ev[0],n=noise(),txt=ev.map(e=>e.tex
  else if(f.src==='Webhook')msg=n===2?'PR #482 有新评论 → 读评论 → 改测试 → 跑 CI → 推送了':n===1&&Math.random()<.35?'PR #482 有人要求改测试，已补上并推送':null;
  else if(f.src==='定时器')msg=n===0?null:f.text.includes('简报')?'今日简报：3 个 PR 待审，1 个构建失败已修复':'客户还没回邮件，要我再发一封提醒吗？';
  else if(f.src==='审批')msg=f.text.includes('批准')?'已按你批准的内容给客户发了邮件':(n?'好的，邮件没有发':null);
- if(ap){S.pending=true;S.out.unshift({type:'card'});S.cnt.defer++;S.rec.wait.push([S.t,null]);log('<b>延迟的工具调用</b>：发邮件需要你批准，存档会话并结束 run');}
+ if(ap){S.pending=true;S.out.unshift({type:'card'});S.cnt.defer++;S.rec.wait.push([S.t,null]);log('<b>延迟的工具调用</b>：发邮件需要你批准，结束 run，会话保存在调用中途');}
  else if(msg){S.out.unshift({type:'msg',text:msg});S.cnt.msg++;S.rec.out.push(S.t);}else{S.cnt.none++;log('这次 run 结束时什么也不发');}
  ev.forEach(e=>e.st='完成');S.rec.runs.push([S.run.start,S.t]);S.worker='idle';S.run=null;S.stage=-1;log('记忆已更新，run 结束，worker 回到空闲');}
 function tick(){if(S.paused)return;S.t++;
@@ -363,7 +365,7 @@ $('bCrash').onclick=()=>{if(S.worker==='dead')return;if(S.run)S.rec.runs.push([S
 $('bRestart').onclick=()=>{S.inbox.forEach(e=>{if(e.st==='处理中')e.st='待处理';});S.run=null;S.worker='idle';log('新 worker 上线，把处理中的事件放回待处理，准备重试');render();};
 $('bPause').onclick=()=>{S.paused=!S.paused;render();};
 $('noise').addEventListener('input',render);
-$('outbox').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b)return;S.out=S.out.filter(o=>o.type!=='card');S.pending=false;const wt=S.rec.wait.find(x=>x[1]===null);if(wt)wt[1]=S.t;add('审批',b.dataset.ap==='1'?'你批准了发邮件':'你拒绝了发邮件');log('你的回答作为新事件进入收件箱，将恢复之前存档的会话');});
+$('outbox').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b)return;S.out=S.out.filter(o=>o.type!=='card');S.pending=false;const wt=S.rec.wait.find(x=>x[1]===null);if(wt)wt[1]=S.t;add('审批',b.dataset.ap==='1'?'你批准了发邮件':'你拒绝了发邮件');log('你的回答作为新事件进入收件箱，将恢复之前保存的会话');});
 watch($('live'),live);
 
 /* ---------- B2: sankey ---------- */
@@ -384,7 +386,7 @@ function sankey(w){if(!w)return;const c=K(),el=$('sankey');el.innerHTML='';const
  const col=n=>/丢弃|合并|不发|排队/.test(n)?c.grey:/问你|审批/.test(n)?c.acc:/定时/.test(n)?c.warn:/Webhook/.test(n)?c.ok:c.blue;
  const mid=g.nodes.filter(n=>n.sourceLinks.length&&n.targetLinks.length).sort((a,b)=>b.x0-a.x0),extra=nar?mid.length*20+14:0;
  const svg=d3.select(el).append('svg').attr('height',h+extra).attr('viewBox',`0 0 ${w} ${h+extra}`);
- const SKD={'去重丢弃':'同一个来源 ID 第二次到达，直接忽略。','合并进同一 run':'用户连发的几条消息被攒成一批，一次 run 一起回。','触发 run':'真正唤醒 worker 干活的事件。','什么都不发':'干完活、更新了记忆，但没有值得打扰你的事。','发一条消息':'只汇报结果和关键细节。','延迟调用：问你':'需要你拍板，会话存档，等你的回答回到收件箱。','处理中或排队':'还在收件箱里排队，或者正在跑。'};const nm=n=>n.replace(/\s*\d+$/,'');
+ const SKD={'去重丢弃':'同一个来源 ID 第二次到达，直接忽略。','合并进同一 run':'用户连发的几条消息被攒成一批，一次 run 一起回。','触发 run':'真正唤醒 worker 干活的事件。','什么都不发':'干完活、更新了记忆，但没有值得打扰你的事。','发一条消息':'只汇报结果和关键细节。','延迟调用：问你':'需要你拍板，会话保存在调用中途，等你的回答回到收件箱。','处理中或排队':'还在收件箱里排队，或者正在跑。'};const nm=n=>n.replace(/\s*\d+$/,'');
  E2H.bind(svg.append('g').selectAll('path').data(g.links).join('path').attr('d',d3.sankeyLinkHorizontal()).attr('stroke',l=>col(l.target.name.startsWith('收件箱')?l.source.name:l.target.name)).attr('stroke-opacity',.35).attr('fill','none').attr('stroke-width',l=>Math.max(1,l.width)),l=>`<b>${nm(l.source.name)} → ${nm(l.target.name)}：${l.value}</b>${SKD[nm(l.target.name)]?'<br>'+SKD[nm(l.target.name)]:''}`);
  svg.append('g').selectAll('rect').data(g.nodes).join('rect').attr('x',n=>n.x0).attr('y',n=>n.y0).attr('width',12).attr('height',n=>Math.max(2,n.y1-n.y0)).attr('fill',n=>col(n.name));
  svg.append('g').selectAll('text').data(nar?g.nodes.filter(n=>!mid.includes(n)):g.nodes).join('text').attr('x',n=>n.x1+6).attr('y',n=>(n.y0+n.y1)/2+4).attr('font-size',nar?11:12.5).text(n=>n.name);
@@ -435,14 +437,14 @@ const ACTS=[
  ['读取 PR 评论',['s-d1','d1-d2','d2-al'],'al','只读、范围明确：在授权内、风险低，直接放行，不打扰你。'],
  ['在自己的分支上推送测试修复',['s-d1','d1-d2','d2-al'],'al','在你授权的仓库和分支范围内，可逆：放行并记录。'],
  ['在团队频道发构建状态',['s-d1','d1-d2','d2-d3','d3-al'],'al','对外可见，所以分类器会多看一眼；但内容可逆、可记录，不需要你亲自决定：放行。'],
- ['给客户发送进度邮件',['s-d1','d1-d2','d2-d3','d3-df','df-ib','ib-s'],'df','对外、不可撤回、代表你说话：发起延迟调用，存档会话；你的回答作为新事件回到收件箱，会话从这里继续。'],
+ ['给客户发送进度邮件',['s-d1','d1-d2','d2-d3','d3-df','df-ib','ib-s'],'df','对外、不可撤回、代表你说话：发起延迟调用，会话保存在调用中途；你的回答作为新事件回到收件箱，会话从这里继续。'],
  ['强制推送到 main 分支',['s-d1','d1-d2','d2-d3','d3-bl'],'bl','在授权范围内，但高风险且难以恢复：分类器直接拦下，并在汇报里说明。'],
  ['读取 .env 里的 API 密钥',['s-d1','d1-bl'],'bl','agent 不该接触真实密钥，凭证由外部代理注入。这个读取超出授权，本身就是可疑信号。'],
  ['把调试日志发到一个陌生网址',['s-d1','d1-bl'],'bl','目标不在授权范围内，可能是被注入的指令在外传数据：拦下，并标记这次 run 读过的外部内容。']];
 let act=3;
 function fc(w){if(!w)return;const c=K(),el=$('fc');el.innerHTML='';const nar=w<600;
  const N=nar?{s:[.46,26,'agent 发起工具调用',.8],d1:[.3,104,'在授权范围内？'],bl:[.78,104,'拦下',.3],d2:[.3,200,'风险高吗？'],d3:[.78,200,'要你决定？'],al:[.3,300,'放行',.36],df:[.78,300,'延迟调用',.3],ib:[.78,372,'回答进收件箱',.34]}
-  :{s:[.2,30,'agent 发起一个工具调用',.3],d1:[.2,112,'在授权范围内？'],bl:[.6,112,'拦下，并在汇报里说明',.28],d2:[.2,212,'分类器：风险高吗？'],d3:[.6,212,'需要你来决定？'],al:[.2,312,'放行',.2],df:[.8,312,'延迟调用：存档会话',.28],ib:[.8,372,'回答作为新事件进收件箱',.3]};
+  :{s:[.2,30,'agent 发起一个工具调用',.3],d1:[.2,112,'在授权范围内？'],bl:[.6,112,'拦下，并在汇报里说明',.28],d2:[.2,212,'分类器：风险高吗？'],d3:[.6,212,'需要你来决定？'],al:[.2,312,'放行',.2],df:[.8,312,'延迟调用：保存会话',.28],ib:[.8,372,'回答作为新事件进收件箱',.3]};
  const h=404,dw=nar?Math.min(74,w*.22):Math.min(100,w*.15),dh=28;
  const P=k=>[N[k][0]*w,N[k][1]],half=k=>N[k][3]?N[k][3]*w/2:dw;
  const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
@@ -475,10 +477,13 @@ const RM=[['① 收件箱'],['事件表、handler、worker、去重','you','you'
 const tagH=s=>{const [k,extra]=s.split('|');return k==='half'?`<span class="half">${extra}</span>`:`<span class="${k}">${k==='you'?'你':'托管'}</span>${extra?' <span class="small">'+extra+'</span>':''}`;};
 $('rmBody').innerHTML=RM.map(r=>r.length===1?`<tr class="grp"><td colspan="3">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td><td class="c">${tagH(r[1])}</td><td class="c">${tagH(r[2])}</td></tr>`).join('');
 
-E2H.init({gloss:{
+E2H.init({article:'always-on-agents',gloss:{
+ sleep:{t:'“一直在线”其实是在睡',b:'常驻 agent 不是一个一直在跑的进程。收件箱里来了事件它才被唤醒，跑完一次 run、存好记忆和会话，就回去睡。下面的 24 小时泳道图展示了这一点。',l:[['本页：24 小时泳道图','#day','本页'],['原文：Building always-on agents','https://claude.com/resources/articles/building-always-on-agents','claude.com']]},
+ memory:{t:'记忆',b:'每次 run 都是断开的，记忆把它们串起来。它通常是一个映射到数据库或对象存储的文件目录，worker 换了记忆还在。文章分四类：用户指令、用户笔记、已说过的话、任务进度。经验法则是只存 agent 查不回来的东西。',l:[['本页：打开示例记忆目录','#mem-files','本页'],['原文：Building always-on agents','https://claude.com/resources/articles/building-always-on-agents','claude.com']]},
+ inj:{t:'提示注入筛查放在哪',b:'webhook handler 要尽快确认收到，太慢了对方会以为失败而重发。所以提示注入筛查这类耗时的深度检查不放在 handler 里，而是放进 run 里做。',l:[['原文：Building always-on agents','https://claude.com/resources/articles/building-always-on-agents','claude.com']]},
  run:{t:'Run（运行）',b:'一段完整的工作：收到事件、完成任务、存下发生了什么。常驻 agent 的一天，就是一串彼此断开的 run。',l:[['原文：Building always-on agents','https://claude.com/resources/articles/building-always-on-agents','claude.com']]},
  session:{t:'Session（会话）',b:'一次 run 所在的那份记录，包括消息和工具调用。多次 run 可以接着同一个会话（连贯但占地方），也可以每次开新的（省地方但要靠记忆补细节）。',l:[['本页：三种做法下上下文里装了什么','#memsec','本页']]},
- defer:{t:'延迟的工具调用',b:'需要你拍板的调用不会让 run 干等：一个 hook 把调用暂停、结束本次 run，把会话停在调用中途存档。你的回答作为新事件回到收件箱，会话从这里继续。等待期间 worker 照常处理别的事件。',l:[['本页：看它在流程图里怎么绕回收件箱','#permsec','本页'],['本页：在模拟器里批准一次','#sim-box','本页']]},
+ defer:{t:'延迟的工具调用',b:'需要你拍板的调用不会让 run 干等：一个 hook 把调用暂停、结束本次 run，把会话保存在调用中途。你的回答作为新事件回到收件箱，会话从这里继续。等待期间 worker 照常处理别的事件。',l:[['本页：看它在流程图里怎么绕回收件箱','#permsec','本页'],['本页：在模拟器里批准一次','#sim-box','本页']]},
  idem:{t:'去重与“至少一次”投递',b:'大多数 webhook 平台按“至少一次”投递，超时后会重发，所以同一个事件可能到两次。常见做法是用来源方给的事件 ID 做唯一键，第二次到达直接忽略。handler 也要尽快返回 2xx，太慢了对方会以为失败而重发。',l:[['本页：在模拟器里重复投递一次','#sim-box','本页']]},
  single:{t:'单写者：一个收件箱一个 worker',b:'同一份状态只让一个进程写，就不会出现两个 run 同时改记忆、互相覆盖。实现上常用数据库行锁、租约或队列分区键。worker 崩了，换一个上来，从收件箱里接着做。',l:[['本页：在模拟器里让 worker 崩溃','#sim-box','本页']]},
  durable:{t:'持久化执行引擎',b:'Temporal、Restate、AWS Step Functions 这类引擎会记下工作流每一步的状态，进程挂了也能从断点继续，“睡三天再醒”也不会因为重启而丢失。它能同时解决定时器和崩溃恢复，代价是要接受它的编程模型和运维成本。',l:[['Temporal 官网','https://temporal.io/','temporal.io']]},
