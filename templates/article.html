@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English title · 中文标题</title>
+<!-- 1. Language head script: copy verbatim (same as lib/e2h-lang-head.js). Must run before paint. -->
+<script>(function(){var ok=['en','zh','bi'],q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('e2h-lang')}catch(e){}
+var l=ok.indexOf(q)>-1?q:(ok.indexOf(s)>-1?s:'zh');var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='zh'?'zh-CN':'en';window.LANG=l;
+window.L=function(en,zh){return l==='zh'?zh:en};
+window.LB=function(en,zh){return l==='en'?en:l==='zh'?zh:'<span lang="en">'+en+'</span><span lang="zh">'+zh+'</span>'};
+window.T=function(o){return o==null?'':typeof o==='string'?o:window.L(o.en,o.zh)};
+window.TB=function(o){return o==null?'':typeof o==='string'?o:window.LB(o.en,o.zh)};})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 2. Give each article its own visual identity; keep these variables, they drive the shared layers. */
+:root{--bg:#fff;--bg2:#f3f4f6;--bg3:#e5e7eb;--ink:#111;--mute:#555;--line:#d4d4d8;--acc:#0b5fff;
+ --acc-l2:#0b5fff;--fold-bg:#f3f4f6;--hl-l2:rgba(11,95,255,.1);--mode-on-ink:#fff}
+/* 3. Language rules: required. */
+html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
+html[data-lang=bi] [lang=zh]{display:block;opacity:.8;font-size:.92em;margin-top:.2em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.15;margin:0}h2{font-size:clamp(24px,4.4vw,36px)}
+p{margin:10px 0;max-width:68ch}a{color:var(--acc)}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kick{font-size:13px;color:var(--acc);margin-bottom:6px}.small{font-size:13px;color:var(--mute)}.note{font-size:12px;color:var(--mute)}
+button{font:inherit;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chart svg{display:block;width:100%;overflow:visible}.chart text{fill:var(--ink);font-family:Inter,"Noto Sans SC",sans-serif}
+</style>
+</head>
+<body>
+
+<header><div class="w" style="padding-top:36px">
+  <div class="small"><span lang="en">A close reading of AUTHOR, “ORIGINAL TITLE” · YYYY-MM-DD</span><span lang="zh">解读 · AUTHOR《ORIGINAL TITLE》· YYYY-MM-DD</span></div>
+  <!-- Level 1: the thesis as a claim, not a topic -->
+  <h1><span lang="en">The article's main claim, as a sentence</span><span lang="zh">文章的核心论断，写成一句话</span></h1>
+  <p><span lang="en">Three or four sentences of the argument. A term with a card: <span class="t" data-k="example" data-a="c-example">example term</span>.</span><span lang="zh">三四句话讲清论证。带卡片的术语：<span class="t" data-k="example" data-a="c-example">示例术语</span>。</span></p>
+  <div id="modebar"></div>
+</div></header>
+
+<section id="s1"><div class="w">
+  <div class="kick"><span lang="en">Section label</span><span lang="zh">小节标签</span></div>
+  <!-- Level 1: insight-first heading + 3–4 sentences + one main chart -->
+  <h2><span lang="en">An insight, not a topic</span><span lang="zh">一句洞察，而不是一个话题</span></h2>
+  <p><span lang="en">What the chart shows and why it matters.</span><span lang="zh">这张图说明什么、为什么重要。</span></p>
+  <div class="chart" id="chart1"></div>
+  <p class="note"><span lang="en">Illustrative data. / Data: SOURCE.</span><span lang="zh">示意数据。/ 数据：来源。</span></p>
+  <!-- Level 2: details and simulators fold away -->
+  <details class="fold" id="s1-more"><summary><span lang="en">Detail: …</span><span lang="zh">细节：……</span></summary>
+    <p><span lang="en">Supporting argument from the original.</span><span lang="zh">原文的细节论述。</span></p>
+  </details>
+</div></section>
+
+<section id="src"><div class="w">
+  <h2 style="font-size:24px"><span lang="en">Sources</span><span lang="zh">来源</span></h2>
+  <ol style="font-size:14px;padding-left:20px"><li><a href="https://example.com">Original title (site, date)</a></li></ol>
+  <p class="small"><span lang="en">A commentary in our own words, not a translation of the original. Charts marked “illustrative” use made-up values.</span><span lang="zh">本页为解读，不是全文翻译。标“示意”的图为演示数据。</span></p>
+</div></section>
+
+<script src="../../lib/d3-7.9.0.min.js"></script>
+<script src="../../articles.js"></script>
+<script src="../../concepts.js"></script>
+<script src="../../lib/e2h-layers.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LK=(en,zh)=>({en,zh});           /* bilingual data value */
+const HERE=L('this page','本页');
+const ORIG=[LK('Original: TITLE','原文：TITLE'),'https://example.com','example.com'];
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);return ro;};
+
+/* Logic keys are English and never shown; labels are LK pairs. Never branch on label text. */
+const DATA=[{k:'a',n:LK('Part A','部分 A'),v:60},{k:'b',n:LK('Part B','部分 B'),v:40}];
+
+function chart1(w){if(!w)return;const el=$('chart1');el.innerHTML='';const nar=w<560,h=nar?160:200;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleBand(DATA.map(d=>d.k),[0,w]).padding(.3),y=d3.scaleLinear([0,100],[h-24,8]);
+ /* E2H.bind: hover shows a tooltip, click pins a level-2 card; LB() puts both languages in bi mode */
+ E2H.bind(svg.selectAll('rect').data(DATA).join('rect').attr('x',d=>x(d.k)).attr('width',x.bandwidth()).attr('y',d=>y(d.v)).attr('height',d=>h-24-y(d.v)).attr('fill',css('--acc')),
+  d=>`<b>${LB(`${d.n.en}: ${d.v}%`,`${d.n.zh}：${d.v}%`)}</b>`,{links:()=>[ORIG,[LK('This page: detail','本页：细节'),'#s1-more',HERE]]});
+ /* SVG text: L()/T() only (one language; bi shows English) */
+ svg.selectAll('text').data(DATA).join('text').attr('x',d=>x(d.k)+x.bandwidth()/2).attr('y',h-6).attr('text-anchor','middle').attr('font-size',12).text(d=>T(d.n));}
+watch($('chart1'),chart1);
+
+E2H.init({article:'ARTICLE-ID',gloss:{
+ example:{t:LK('Example term','示例术语'),b:LK('Two to four sentences of background, in our own words.','两到四句背景知识，用自己的话写。'),l:[ORIG,[LK('This page: detail','本页：细节'),'#s1-more',HERE]]}
+}});
+}
+</script>
+</body>
+</html>

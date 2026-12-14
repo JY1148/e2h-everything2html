@@ -1,13 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>交互式阅读</title>
+<title>e2h · Interactive reading</title>
+<script>(function(){var ok=['en','zh','bi'],q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('e2h-lang')}catch(e){}
+var l=ok.indexOf(q)>-1?q:(ok.indexOf(s)>-1?s:'zh');var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='zh'?'zh-CN':'en';window.LANG=l;
+window.L=function(en,zh){return l==='zh'?zh:en};
+window.LB=function(en,zh){return l==='en'?en:l==='zh'?zh:'<span lang="en">'+en+'</span><span lang="zh">'+zh+'</span>'};
+window.T=function(o){return o==null?'':typeof o==='string'?o:window.L(o.en,o.zh)};
+window.TB=function(o){return o==null?'':typeof o==='string'?o:window.LB(o.en,o.zh)};})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1a0f1f;--bg2:#24162b;--bg3:#2f1f37;--ink:#f6eef8;--mute:#bfaecb;--rose:#ff8fa3;--line:#3d2b46}
 *{box-sizing:border-box;min-width:0}
+html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
+html[data-lang=bi] [lang=zh]{display:block;opacity:.8;font-size:.92em;margin-top:.15em}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans SC",system-ui,sans-serif;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
@@ -27,23 +35,27 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 .list a:hover{border-color:var(--rose)}
 .list b{font-size:18px}.list small{display:block;color:var(--mute);margin-top:4px}
 .ext{color:var(--mute);font-size:13px;white-space:nowrap;text-decoration:none}
-@media(max-width:600px){.ext{display:none}.brand{display:none}}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:18px;padding:2px;flex:none}
+.lang button{border:0;background:none;color:var(--mute);font:inherit;font-size:12.5px;padding:5px 9px;border-radius:14px;min-height:32px;cursor:pointer}
+.lang button.on{background:var(--rose);color:#1a0f1f;font-weight:700}
+@media(max-width:600px){.ext{display:none}.brand{display:none}.lang button{padding:5px 7px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><a href="#">交互式阅读</a></div>
-  <nav id="tabs" aria-label="文章"></nav>
-  <a class="ext" id="open" href="#" target="_blank" rel="noopener">新窗口打开 ↗</a>
+  <div class="brand"><a href="#home" id="brand"></a></div>
+  <nav id="tabs"></nav>
+  <div class="lang" id="lang" role="group" aria-label="Language / 语言"><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="bi">EN+中</button></div>
+  <a class="ext" id="open" href="#" target="_blank" rel="noopener"></a>
 </header>
 <main>
   <section id="home">
-    <h1>交互式阅读</h1>
-    <p style="color:var(--mute)">把值得细读的文章拆开、补上背景知识，做成可以动手玩的页面。点上方标签切换文章。</p>
+    <h1><span lang="en">Interactive reading</span><span lang="zh">交互式阅读</span></h1>
+    <p style="color:var(--mute)"><span lang="en">Articles worth a close read, taken apart, given the background they assume, and turned into pages you can play with. Use the tabs above to switch articles.</span><span lang="zh">把值得细读的文章拆开、补上背景知识，做成可以动手玩的页面。点上方标签切换文章。</span></p>
     <div class="list" id="list"></div>
   </section>
-  <iframe id="view" title="文章内容" hidden></iframe>
+  <iframe id="view" hidden></iframe>
 </main>
 <script src="articles.js"></script>
 <script>
@@ -52,9 +64,21 @@ const A = window.ARTICLES || [];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tabs = document.getElementById('tabs'), view = document.getElementById('view'),
       home = document.getElementById('home'), open = document.getElementById('open');
-tabs.innerHTML = '<a href="#home">目录</a>' + A.map(a => `<a href="#${esc(a.id)}">${esc(a.title)}</a>`).join('');
+const BRAND = L('Interactive reading', '交互式阅读');
+document.getElementById('brand').textContent = BRAND;
+tabs.setAttribute('aria-label', L('Articles', '文章'));
+view.title = L('Article', '文章内容');
+open.textContent = L('Open in new window ↗', '新窗口打开 ↗');
+const tb = o => typeof o === 'string' ? esc(o) : LB(esc(o.en), esc(o.zh));
+tabs.innerHTML = `<a href="#home">${L('Contents', '目录')}</a>` + A.map(a => `<a href="#${esc(a.id)}">${esc(T(a.title))}</a>`).join('');
 document.getElementById('list').innerHTML = A.map(a =>
-  `<a href="#${esc(a.id)}"><b>${esc(a.title)}</b><small>${esc(a.date)} · ${esc(a.note || '')}</small></a>`).join('');
+  `<a href="#${esc(a.id)}"><b>${tb(a.title)}</b><small>${esc(a.date)} · ${tb(a.note || '')}</small></a>`).join('');
+const langBox = document.getElementById('lang');
+langBox.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+langBox.addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (!b || b.dataset.l === LANG) return;
+  try { localStorage.setItem('e2h-lang', b.dataset.l); } catch (err) {}
+  const u = new URL(location.href); u.searchParams.set('lang', b.dataset.l); location.href = u.toString(); });
+const withLang = p => p.replace(/(#|$)/, `?lang=${LANG}$1`);
 function show(){
   const [id, anchor] = location.hash.slice(1).split('/');
   const a = A.find(x => x.id === id) || (id === 'home' || !A.length ? null : (id ? null : A[0]));
@@ -63,16 +87,16 @@ function show(){
     else t.removeAttribute('aria-current');
   }
   if (a) {
-    const want = a.path + (anchor ? '#' + anchor : '');
+    const want = withLang(a.path) + (anchor ? '#' + anchor : '');
     if (view.getAttribute('src') !== want) {
-      if (anchor && view.getAttribute('src') && view.getAttribute('src').split('#')[0] === a.path) { try { view.contentWindow.location.hash = anchor; } catch (e) { view.src = want; } view.setAttribute('src', want); }
+      if (anchor && view.getAttribute('src') && view.getAttribute('src').split('#')[0] === withLang(a.path)) { try { view.contentWindow.location.hash = anchor; } catch (e) { view.src = want; } view.setAttribute('src', want); }
       else view.src = want;
     }
-    view.hidden = false; home.hidden = true; open.href = a.path; open.hidden = false;
-    document.title = a.title + ' · 交互式阅读';
+    view.hidden = false; home.hidden = true; open.href = withLang(a.path); open.hidden = false;
+    document.title = T(a.title) + ' · ' + BRAND;
     const cur = tabs.querySelector('[aria-current]'); if (cur) cur.scrollIntoView({block:'nearest', inline:'nearest'});
   } else {
-    view.hidden = true; home.hidden = false; open.hidden = true; document.title = '交互式阅读';
+    view.hidden = true; home.hidden = false; open.hidden = true; document.title = BRAND;
   }
 }
 addEventListener('hashchange', show); show();
