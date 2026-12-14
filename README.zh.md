@@ -9,11 +9,11 @@
 ## 结构
 
 ```
-index.html                  首页：顶部标签栏切换文章，下方嵌入阅读
+index.html                  首页：按主题分区展示文章（分区定义在 articles.js 的 TOPICS）
 articles.js                 文章清单（顺序、双语标题和简介、路径）
 concepts.js                 跨文章概念库，记录每篇各自怎么讲它
 articles/<id>/index.html    每篇文章一个文件夹
-lib/e2h-layers.js           共享层：术语卡片、图表卡片、折叠块、速读/全部展开、语言切换
+lib/e2h-layers.js           共享层：术语卡片、图表卡片、折叠块、速读/全部展开、右上角悬浮的“首页”和“语言”按钮
 lib/d3-*.min.js             D3 与 d3-sankey（本地副本）
 templates/article.html      新文章的起点模板
 tools/check.py              每次推送前运行的检查

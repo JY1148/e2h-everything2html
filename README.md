@@ -9,11 +9,11 @@ Every page comes in three languages: English, Chinese, and English + Chinese. To
 ## Structure
 
 ```
-index.html                  hub: a tab per article, the article loads below
+index.html                  home page: articles grouped by topic (TOPICS in articles.js)
 articles.js                 article list (order, bilingual title and note, path)
 concepts.js                 concepts shared across articles, with how each article treats them
 articles/<id>/index.html    one folder per article
-lib/e2h-layers.js           shared layer: term cards, chart cards, folds, Skim / Expand all, language switch
+lib/e2h-layers.js           shared layer: term cards, chart cards, folds, Skim / Expand all, floating Home + Language buttons
 lib/d3-*.min.js             D3 and d3-sankey, vendored
 templates/article.html      starting point for a new article
 tools/check.py              checks to run before every push

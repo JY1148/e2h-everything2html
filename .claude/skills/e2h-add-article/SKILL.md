@@ -36,7 +36,9 @@ Tools you will need, and what each is for:
 | Check | `tools/check.py --browser` (Playwright), then `tools/shots.py` to look at the result |
 | Ship | git; `push.negotiate=true` when pushing from a shallow clone |
 
-Shared code you use but normally don't change: `lib/e2h-layers.js` (layers, cards, modes, language switch), `lib/d3-*.min.js`, `index.html` (the hub).
+Shared code you use but normally don't change: `lib/e2h-layers.js` (layers, cards, modes, and the floating Home + Language buttons every page gets from `E2H.init`), `lib/d3-*.min.js`, `index.html` (the home page, built from `articles.js`, grouped by `TOPICS`).
+
+Navigation: there is no top bar. Each article gets two floating buttons at the top right, **Home** and **Language**, added by `E2H.init`; don't add your own nav or language switch. They take the top ~56 px on the right, and the shared layer adds 44 px of top padding to the body to make room.
 
 ---
 
@@ -202,7 +204,7 @@ For opinion pieces, a diagram of the argument is a fine chart. Its note line sho
   - Folds: `<details class="fold" id="…">`, used for supporting detail, lists of practices, and simulators.
   - Density: about 3–6 term cards per section. Don't card everything.
 - **Level 3, links inside level 2**: external sources (original, docs, papers) and in-page links to deeper content (`'#fold-id'`; this opens the fold and scrolls to it). Every card should have at least one link. The original article is the default.
-- The modebar (`<div id="modebar">`) gives **Skim / Expand all** and the language switch. "Expand all" opens every fold and lists each section's term cards inline, so test the page in that mode too.
+- The modebar (`<div id="modebar">`) gives **Skim / Expand all**. The language menu is the floating button at the top right. "Expand all" opens every fold and lists each section's term cards inline, so test the page in that mode too.
 
 ### 3.4 Mobile
 Test at 390 px. Charts must redraw from `clientWidth` (use the `watch(el, fn)` helper) and have a narrow layout:
@@ -235,7 +237,7 @@ Each article gets its own palette and type pairing, suited to its subject. Keep 
 
 ## Bilingual authoring (required)
 
-Every page ships in three languages from one file: English, Chinese, and English + Chinese. The reader switches with `?lang=en|zh|bi` or the switch in the modebar; the choice is remembered.
+Every page ships in three languages from one file: English, Chinese, and English + Chinese. The reader switches with `?lang=en|zh|bi` or the floating Language button; the choice is remembered.
 
 **Write both languages yourself, as commentary in your own words.** Don't translate the original, and don't quote it at length in either language.
 
@@ -273,13 +275,17 @@ Rules for script text:
 2. **Register it** at the top of `articles.js`:
    ```js
    { id: "<id>", title: { en: "…", zh: "…" }, path: "articles/<id>/index.html", date: "YYYY-MM-DD",
+     topic: "<a TOPICS key>", kind: "essay|podcast|video|paper|talk",
      note: { en: "one line", zh: "一句话" } },
    ```
+   - `topic` decides which section of the home page the card sits in. Use an existing key from `TOPICS` at the bottom of `articles.js` when one fits. Add a new topic only when none does. A topic has a `key` (not `id`), a bilingual `name` and `blurb`, and a `color` that reads on a dark background. Ask the user before adding one if they are around.
+   - `kind` picks the card's cover art (lines for an essay, a waveform for a podcast, a play button for a video) and its badge.
+   - The newest entry is also featured at the top of the home page. Look at the home page at 390 and 1100 px after adding.
 3. **Add cross-article links** to `concepts.js` (Stage 2), with the independent check done.
 4. **Run the checks:**
    ```
    python3 tools/check.py             # static: registration, language pairing, anchors, gloss keys
-   python3 tools/check.py --browser   # renders every page in en/zh/bi at 390/1100, deep links
+   python3 tools/check.py --browser   # renders every page and the home page in en/zh/bi at 390/1100, floating buttons, old #id redirects, deep links
    ```
    Fix everything until it prints `ALL CHECKS PASSED`.
 5. **Look at it.** Take screenshots in `en` and `bi` at 390 and 1100 px and open a few cards. The checks catch leaks and errors, not ugliness.

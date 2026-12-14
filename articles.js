@@ -1,14 +1,18 @@
-// Article list / 文章清单. Newest first; the first one opens by default.
-// id    : lowercase letters, digits, hyphens; appears in the URL as #id
-// title : {en, zh} short tab title
+// Article list / 文章清单. Newest first; the newest is featured at the top of the home page.
+// id    : lowercase letters, digits, hyphens; index.html#id redirects to the article
+// title : {en, zh} short title
 // path  : relative path to the article HTML
 // date  : publish date
+// topic : a key from TOPICS below; decides which section of the home page it sits in
+// kind  : "essay" | "podcast" | "video" | "paper" | "talk"; drives the card art and badge
 // note  : {en, zh} one-line summary
 window.ARTICLES = [
   {
     id: "rmb-exports",
     title: { en: "A stronger yuan, still-rising exports", zh: "人民币升值，出口还在涨" },
     path: "articles/rmb-exports/index.html",
+    topic: "economy",
+    kind: "video",
     date: "2026-12-14",
     note: {
       en: "A Bilibili video's case that exchange rates follow economic strength: dollar-priced inputs, intermediate goods, two studies, and who moved the factories",
@@ -19,6 +23,8 @@ window.ARTICLES = [
     id: "dhh-tobi-ai-optimism",
     title: { en: "The case for AI optimism", zh: "AI 乐观的理由" },
     path: "articles/dhh-tobi-ai-optimism/index.html",
+    topic: "ai-future",
+    kind: "podcast",
     date: "2026-12-13",
     note: {
       en: "DHH and Tobi Lütke on David Senra's Founders: the AI reset, PDI prompting, engineers' veto, AI doom, open weights",
@@ -29,6 +35,8 @@ window.ARTICLES = [
     id: "always-on-agents",
     title: { en: "Building always-on agents", zh: "常驻 agent 怎么搭" },
     path: "articles/always-on-agents/index.html",
+    topic: "ai-agents",
+    kind: "essay",
     date: "2026-12-12",
     note: {
       en: "Anthropic's “Building always-on agents”: inbox, timers, memory, permissions, outbox",
@@ -39,10 +47,35 @@ window.ARTICLES = [
     id: "multiagent-engineering",
     title: { en: "Multi-agent engineering problems", zh: "多智能体的工程新难题" },
     path: "articles/multiagent-engineering/index.html",
+    topic: "ai-agents",
+    kind: "essay",
     date: "2026-12-12",
     note: {
       en: "Katelyn Lesse's essay: infrastructure, identity and access, security and isolation, monitoring and halting",
       zh: "解读 Katelyn Lesse 长文：基础设施、身份权限、安全隔离、监控熔断"
     }
+  }
+];
+
+// Home-page sections / 首页分区, in display order. Use `key`, not `id` (id is reserved for articles).
+// color: the section's accent on the home page
+window.TOPICS = [
+  {
+    key: "ai-agents",
+    name: { en: "Building with AI agents", zh: "AI Agent 工程" },
+    blurb: { en: "What it takes once an agent leaves the demo: running, remembering, asking permission, staying safe.", zh: "agent 离开演示之后要面对什么：怎么运行、怎么记忆、怎么申请权限、怎么保证安全。" },
+    color: "#8ea2ff"
+  },
+  {
+    key: "ai-future",
+    name: { en: "AI, work and the future", zh: "AI 与未来" },
+    blurb: { en: "Builders and founders on what AI changes for work, companies and society, and what it doesn't.", zh: "建造者和创业者眼中，AI 改变了工作、公司和社会的什么，又没改变什么。" },
+    color: "#ffd21f"
+  },
+  {
+    key: "economy",
+    name: { en: "Economy and trade", zh: "经济与贸易" },
+    blurb: { en: "Exchange rates, exports, and the numbers behind the headlines.", zh: "汇率、出口，以及新闻标题背后的数字。" },
+    color: "#ff7a59"
   }
 ];

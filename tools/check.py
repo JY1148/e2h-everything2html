@@ -27,6 +27,10 @@ for field in ('title', 'note'):
             fail(f'articles.js: {field} must be {{en, zh}}: {m.group(0)[:60]}')
 if len(set(ids)) != len(ids): fail('articles.js: duplicate id')
 ART = dict(zip(ids, paths))
+topic_keys = set(re.findall(r'\bkey:\s*"([^"]+)"', arts_src))
+for aid, t in re.findall(r'\bid:\s*"([^"]+)"[^}]*?\btopic:\s*"([^"]+)"', arts_src, flags=re.S):
+    if t not in topic_keys: fail(f'articles.js: {aid} has topic "{t}", which is not in TOPICS')
+if len(re.findall(r'\btopic:\s*"', arts_src)) < len(ids): fail('articles.js: every article needs a topic (see TOPICS)')
 
 # ---------- per-article static checks ----------
 class Walk(HTMLParser):
@@ -114,7 +118,7 @@ if '--browser' in sys.argv:
     port = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start()
     LEAK = r"""(()=>{const bad=[];const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
       while(n=tw.nextNode()){const t=n.textContent.trim();if(!t)continue;const el=n.parentElement;
-      if(!el||el.closest('script,style,.e2h-lang'))continue;if(!el.getClientRects().length)continue;
+      if(!el||el.closest('script,style,.e2h-lang,.e2h-fab'))continue;if(!el.getClientRects().length)continue;
       if(/[\u3400-\u9fff]/.test(t))bad.push(t.slice(0,40));}return bad.slice(0,8)})()"""
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -133,13 +137,41 @@ if '--browser' in sys.argv:
                         if leak: fail(f'{aid} en {w}: visible Chinese {leak}')
                     pg.close()
             ok(f'{aid}: rendered in en/zh/bi at 390/1100')
+        # home page: renders in every language and width, no sideways scroll, no Chinese in English
+        for lang in ('en', 'zh', 'bi'):
+            for w in (390, 1100):
+                pg = b.new_page(viewport={'width': w, 'height': 850}, has_touch=w < 500, is_mobile=w < 500)
+                errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+                pg.goto(f'http://127.0.0.1:{port}/index.html?lang={lang}'); pg.wait_for_timeout(1200)
+                if errs: fail(f'home {lang} {w}: JS errors {errs[:2]}')
+                if pg.evaluate('document.documentElement.scrollWidth') > w + 1: fail(f'home {lang} {w}: page scrolls sideways')
+                if pg.locator('a.card').count() < len(ART): fail(f'home {lang} {w}: not every article has a card')
+                if lang == 'en':
+                    leak = pg.evaluate(LEAK)
+                    if leak: fail(f'home en {w}: visible Chinese {leak}')
+                pg.close()
+        ok('home page rendered in en/zh/bi at 390/1100')
+        # every article has the floating Home + Language buttons
+        for aid, path in ART.items():
+            pg = b.new_page(viewport={'width': 390, 'height': 850})
+            pg.goto(f'http://127.0.0.1:{port}/{path}?lang=zh'); pg.wait_for_timeout(800)
+            if not (pg.locator('.e2h-fab .home').count() and pg.locator('.e2h-fab .lng').count()):
+                fail(f'{aid}: missing floating Home / Language buttons')
+            pg.close()
+        ok('floating buttons present on every article')
+        # old hub links (#id) redirect to the article
+        for aid, path in ART.items():
+            pg = b.new_page(viewport={'width': 1100, 'height': 850})
+            pg.goto(f'http://127.0.0.1:{port}/index.html?lang=en#{aid}'); pg.wait_for_timeout(1200)
+            if path not in pg.url: fail(f'#{aid} did not redirect to {path}')
+            pg.close()
+        ok('old #id links redirect')
         # deep links from concepts
         for m in re.finditer(r'a:\s*"([^"]+)",\s*anchor:\s*"([^"]+)"', csrc):
             a, anchor = m.groups()
             pg = b.new_page(viewport={'width': 1100, 'height': 850})
             pg.goto(f'http://127.0.0.1:{port}/index.html?lang=en#{a}/{anchor}'); pg.wait_for_timeout(2500)
-            fr = pg.frame_locator('iframe')
-            if not (fr.locator('.e2h-pop').count() and fr.locator('.e2h-pop').first.is_visible()):
+            if not (pg.locator('.e2h-pop').count() and pg.locator('.e2h-pop').first.is_visible()):
                 fail(f'deep link #{a}/{anchor} did not open a card')
             pg.close()
         ok('deep links checked')
