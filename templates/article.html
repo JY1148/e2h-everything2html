@@ -72,6 +72,16 @@ const HERE=L('this page','本页');
 const ORIG=[LK('Original: TITLE','原文：TITLE'),'https://example.com','example.com'];
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
 const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);return ro;};
+/* Label helpers (see SKILL.md 3.4b). lines(): wrap by words (English) or characters (Chinese). */
+function lines(s,n){const cjk=/[\u3400-\u9fff]/.test(s);const parts=cjk?[...s]:s.split(' ');const out=[];let cur='';
+ for(const p of parts){const nx=cur?(cjk?cur+p:cur+' '+p):p;if((cjk?nx.length*1.8:nx.length)>n&&cur){out.push(cur);cur=p;}else cur=nx;}if(cur)out.push(cur);return out;}
+function txt(sel,s,n,lh=14){sel.text(null);lines(s,n).forEach((l,i)=>sel.append('tspan').attr('x',sel.attr('x')).attr('dy',i?lh:0).text(l));}
+/* halo(): a background-coloured stroke under text, so lines and bars don't cut through it */
+const halo=t=>t.style('paint-order','stroke').style('stroke','var(--bg)').style('stroke-width',4).style('stroke-linejoin','round');
+/* rowLabels(): bar/Gantt row labels. Wide: right-aligned in a column of width lw. Narrow (lw=0): above the bar, so start bars at y≈40 and use rows ≈70px tall. */
+function rowLabels(g,nar,w,lw,by,bh,fs=13.5){const t=halo(g.append('text').attr('font-size',nar?12.5:fs));
+ if(nar){t.attr('x',4).attr('y',14).each(function(d){txt(d3.select(this),T(d.n),Math.floor((w-8)/7.2),15);});}
+ else{t.attr('x',lw-10).attr('text-anchor','end').each(function(d){const s=d3.select(this);txt(s,T(d.n),Math.floor((lw-20)/7.4),15);const n=s.selectAll('tspan').size();s.attr('y',by+bh/2+4-(n-1)*7.5);});}}
 
 /* Logic keys are English and never shown; labels are LK pairs. Never branch on label text. */
 const DATA=[{k:'a',n:LK('Part A','部分 A'),v:60},{k:'b',n:LK('Part B','部分 B'),v:40}];

@@ -43,7 +43,7 @@ The full process is in [the skill](.claude/skills/e2h-add-article/SKILL.md). In 
    - Lay the page out for phones as well as desktop.
 4. **Ship:**
    - Copy `templates/article.html` and register the article in `articles.js`.
-   - Run `python3 tools/check.py --browser`, then push.
+   - Run `python3 tools/check.py --browser`, look at the page with `python3 tools/shots.py <id>`, then push.
 
 ## Three levels of information
 

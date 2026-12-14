@@ -43,7 +43,7 @@ AGENTS.md                   给各类编程 agent 的入口，指向上面的 sk
    - 手机和电脑都要排好版。
 4. **发布**：
    - 复制 `templates/article.html`，在 `articles.js` 里登记。
-   - 运行 `python3 tools/check.py --browser`，通过后推送。
+   - 运行 `python3 tools/check.py --browser`，再用 `python3 tools/shots.py <id>` 截图检查页面，然后推送。
 
 ## 信息分层
 

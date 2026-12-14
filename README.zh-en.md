@@ -53,8 +53,8 @@ The full process is in [the skill](.claude/skills/e2h-add-article/SKILL.md).
 4. **Ship · 发布**:
    - Start from the template and register the article in `articles.js`.
      从模板开始，在 `articles.js` 里登记。
-   - Run `python3 tools/check.py --browser`, then push.
-     运行 `python3 tools/check.py --browser`，通过后推送。
+   - Run `python3 tools/check.py --browser`, look at the page with `python3 tools/shots.py <id>`, then push.
+     运行 `python3 tools/check.py --browser`，再用 `python3 tools/shots.py <id>` 截图检查页面，然后推送。
 
 ## Three levels of information · 信息分层
 

@@ -24,6 +24,18 @@ tools/check.py             run before every push
 tools/shots.py             section screenshots for the visual check
 ```
 
+Tools you will need, and what each is for:
+
+| Step | Tool |
+|---|---|
+| Read a web article | Fetch the page; if it needs JavaScript or a sign-in, open it in a real browser and read the page text |
+| Read a video or podcast | A full transcript (see 1.1a), read out of a browser |
+| Look things up | Web search: one search per claim or figure, and separate searches for each side of a contested question |
+| Keep the source | Save the full transcript or text somewhere the user can see it (for example their Notion), not only in a scratch file |
+| Build | Python or Node for any arithmetic you show; D3 (vendored) for charts |
+| Check | `tools/check.py --browser` (Playwright), then `tools/shots.py` to look at the result |
+| Ship | git; `push.negotiate=true` when pushing from a shallow clone |
+
 Shared code you use but normally don't change: `lib/e2h-layers.js` (layers, cards, modes, language switch), `lib/d3-*.min.js`, `index.html` (the hub).
 
 ---
@@ -49,6 +61,12 @@ How to get the transcript:
     3. Replace the body with the rest: `document.body.innerHTML='<main><article></article></main>'; document.querySelector('article').innerText = window.__t.slice(N)`.
     4. Call `get_page_text` again.
     5. Reload the page afterwards.
+- **Bilibili, official subtitles first.** `/x/web-interface/view?bvid=…` gives the `cid`; `/x/player/v2?aid=…&cid=…` (or the WBI-signed `/x/player/wbi/v2`) lists subtitle tracks. AI subtitles are usually shown only to signed-in users, so call these with `fetch(…, {credentials:'include'})` from a tab on bilibili.com, where the user's own sign-in applies. Never ask for a password. Many videos have no track at all.
+- **No subtitles: a transcription service the user already uses, in the browser.** BibiGPT (bibigpt.co) worked for a Bilibili video: paste the link, wait for the summary, open the 字幕脚本 (subtitle script) tab. Its list is virtualised, so only the rows on screen exist in the page. Scroll the list's scroll container step by step in a script, collect every `mm:ss text` row into a Map, sort by time, store it on `window`, and read it back in slices small enough for the tool's output limit. Running it uses the user's quota on that service, so say so.
+- **Check that the transcript is complete.** The last timestamp should be close to the video's length, with no gap over 20 seconds that isn't music or silence. Count the lines.
+- **Label machine transcripts.** Say on the page (Sources note) that it is AI speech-to-text and which tool made it. These transcripts break numbers (`4 1 2 3. / 3亿` is 4123.3亿) and split English words; fix them only where the meaning is certain.
+- If the sandbox can't reach the site and no browser is connected, say so; don't write the page from the description.
+- The `en` byline must contain no Chinese characters (`check.py` flags them). Translate the channel or author name and keep the original in the `zh` span.
 - Also note the episode page (the canonical URL) and the chapter timestamps. On the page they become an "episode at a glance" fold, and card links jump into the video with `&t=<seconds>s`. An `AT(seconds, LK(…))` helper builds these links.
 
 Conversations with more than one speaker need extra care:
@@ -86,6 +104,15 @@ For each term or reference the author assumes the reader knows (a protocol, a pa
 - **Look up anything about the current world** (who runs what, versions, prices, figures, dates) with a search, even when you think you know it.
 - Prefer primary sources: official docs, the paper itself, the company's own post.
 - **Label every number.** Each figure is either *data* (from a named source, with a link) or *illustrative* (made up to show a mechanism). Write which in the chart's note line. Never pass off illustrative values as data.
+- **Check the source's own numbers and citations.** Search for each figure the author gives. If the author cites a study, find the paper and read its abstract, so you can say what it actually covers. A figure you could not confirm stays attributed to the author ("as stated in the video").
+- **Watch for revisions and slips.** If a figure was revised after publication, show both values and say which one the author used. If the author gets a date or fact wrong, keep their account in the commentary and note the correction in the chart note or the term card. Don't silently fix it, and don't silently repeat it.
+
+### 1.4b Contested topics: show the other side
+If the source argues one side of a political, economic or otherwise contested question, add a final section titled as a finding about the disagreement. Make its first sentence say it is ours, not the author's.
+- Search separately for each opposing position; one neutral query tends to return one side.
+- Prefer named, primary voices: research institutes, central banks, published papers, named economists.
+- Use a comparison table (question · the source's view · other views), written in your own words, with every voice in Sources.
+- Note where critics partly agree with the source; it isn't a debate to win.
 
 ### 1.5 Pick the 4–7 insights the page will be built on
 - From the units, choose the ones that carry the argument. Each becomes a section.
@@ -96,7 +123,7 @@ For each term or reference the author assumes the reader knows (a protocol, a pa
 
 ## Stage 2 · Connect: link it to the site
 
-Read `concepts.js` and skim the other articles' term cards. For each concept in the new article that another article also covers, decide whether they are genuinely about the same thing.
+Read `concepts.js` and skim the other articles' term cards. A quick way to list a page's cards: `sed -n '/E2H.init/,$p' articles/<id>/index.html | grep -oE "^\s*[a-z0-9_]+:\{t:LK\('[^']*'"`. If articles were pushed while you worked (see Stage 4), do this again for them. For each concept in the new article that another article also covers, decide whether they are genuinely about the same thing.
 
 Kinds of relation (use one as `rel`):
 - the same phenomenon, two angles
@@ -196,6 +223,12 @@ Each article gets its own palette and type pairing, suited to its subject. Keep 
 - **Arrowhead marker ids must be unique** per chart and per variant (`a2w`, `a2n`, …), because several SVGs share one document.
 - **A legend built from bilingual data** goes in with `insertAdjacentHTML` and `TB()`, so bi mode shows both languages.
 - **Mobile table labels** come from the visible `<th>` text at runtime, not from hard-coded `data-h="English"`. Otherwise the Chinese view shows English labels.
+- **Row labels on bar and Gantt charts** get clipped on the left when long. The template's `rowLabels(g, nar, w, lw, by, bh)` wraps them: right-aligned in a label column of `Math.min(400, w*.4)` on wide screens, above the bar on narrow ones (then rows of about 70 px with bars starting at y≈40). It uses the template's `lines()`/`txt()` wrap helpers.
+- **Halo text that crosses a line or bar.** The template's `halo(selection)` paints a background-coloured stroke under the text, so a zero line or axis doesn't cut through a label.
+- **Box-and-arrow diagrams can be HTML** instead of SVG: a flex row of boxes and arrow cells that becomes a column under 760 px needs no layout maths. Bind them with `E2H.bind(d3.selectAll(…))` like any chart (`articles/rmb-exports`, section 4).
+- **Simulators** draw from a preset first, so level 1 is complete without touching anything. Show a line above the chart saying "Preset: …" or "Your numbers: …", put the sliders in a fold, and add a reset button.
+- **Fills with `light-dark()` colours:** use `style('fill','var(--x)')`, not `attr('fill', css('--x'))`; the computed value is not a colour an SVG attribute accepts.
+- **Regexes for Chinese in scripts** must use escapes (`/[\u3400-\u9fff]/`). Some editing tools write the literal characters instead, and `check.py` then flags the line; grep for `u3400` after editing.
 - **Toggles** (`#m2 button[data-m]`) store a logic key (`'pm'`, `'pdi'`), redraw by calling the chart function with the current `clientWidth`, and sync the `.on` class.
 
 ---
@@ -251,12 +284,16 @@ Rules for script text:
    Fix everything until it prints `ALL CHECKS PASSED`.
 5. **Look at it.** Take screenshots in `en` and `bi` at 390 and 1100 px and open a few cards. The checks catch leaks and errors, not ugliness.
    ```
-   python3 tools/shots.py <id>          # one PNG per section, per language, per width, into /tmp/e2h-shots/<id>/
+   python3 tools/shots.py <id>                # one PNG per section, per language, per width, into /tmp/e2h-shots/<id>/
+   python3 tools/shots.py <id> --charts       # also one PNG per chart, the quickest way to spot clipped labels
+   python3 tools/shots.py <id> --card huang   # open a specific term card instead of the first one
    ```
+   It blocks Google Fonts (so a sandbox without internet renders quickly) and prints any JS errors.
    View every section's screenshots. Look for overlapping labels, labels that vanished from bars, clipped text at 390 px, and arrows crossing boxes. Expect to fix something; the first pass of this kind of chart almost always has a collision.
 6. **Update the READMEs** (`README.md`, `README.zh.md`, `README.zh-en.md`) if you changed a convention.
 7. **Commit and push.** If the user hasn't said otherwise, write the commit message in English. GitHub Pages updates in a minute or two.
    - Pull first (`git pull --ff-only`). Other sessions add articles to `articles.js` too, and you don't want to overwrite their entry.
+   - If the push is still rejected because main moved, fetch with a depth (`git fetch --depth=50 origin main`), rebase only your own commits (`git rebase --onto origin/main <base>`), and resolve `articles.js` by keeping **both** entries, newest date first. If someone changed the same guide or tool you changed, merge the two rather than adding a second version. Then repeat Stage 2 for any new article, rerun `check.py --browser` (it now renders theirs too), and push.
    - From a cloud session the GitHub Pages API may be blocked. To confirm the deploy, open the live article URL in a browser a minute after pushing, rather than polling the API.
 8. **Tell the user the links:**
    - `https://<user>.github.io/<repo>/?lang=en#<id>`
@@ -269,5 +306,9 @@ Rules for script text:
 - [ ] Every current-world fact was looked up, not recalled.
 - [ ] Nothing is attributed to the author that the source doesn't say.
 - [ ] Every cross-article link was checked by an agent that didn't write it.
+- [ ] For a video or audio source: the transcript is complete (last timestamp near the end, no unexplained gaps) and labelled with how it was made.
+- [ ] The source's own figures and citations were checked; revisions and slips are noted, not silently fixed.
+- [ ] A contested argument has a "where others disagree" section, marked as ours.
 - [ ] `tools/check.py --browser` passes.
+- [ ] You looked at every `tools/shots.py` image at both widths.
 - [ ] English and Chinese are both written as commentary, not as a translation of the original.
