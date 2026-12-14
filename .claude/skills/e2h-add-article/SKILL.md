@@ -21,6 +21,7 @@ articles/<id>/index.html   the page (start from templates/article.html)
 articles.js                register the page (bilingual title and note)
 concepts.js                cross-article links, if any
 tools/check.py             run before every push
+tools/shots.py             section screenshots for the visual check
 ```
 
 Shared code you use but normally don't change: `lib/e2h-layers.js` (layers, cards, modes, language switch), `lib/d3-*.min.js`, `index.html` (the hub).
@@ -33,6 +34,28 @@ Shared code you use but normally don't change: `lib/e2h-layers.js` (layers, card
 - Fetch the original and read all of it, not a summary.
 - If it can't be fetched, say so. Don't reconstruct it from memory or from secondary coverage.
 - Note the author, their role, the date and the canonical URL.
+
+### 1.1a Sources that are videos or podcasts
+A YouTube video or video podcast counts as a source only once you have its **full transcript**. A summary, the chapter list or press coverage is not enough.
+
+How to get the transcript:
+- **LongCut** (longcut.ai) is the quickest route. Paste the YouTube URL and wait for the analyze page to load; the full caption transcript then sits in its Transcript tab. Its highlight reels and Chat are handy for orientation, but don't build the page from them.
+- **Reading it out of the browser** (Claude in Chrome):
+  - `get_page_text` stops at about 50,000 characters, and a 90-minute talk runs to about 100,000.
+  - `javascript_tool` return values are cut off at about 1,000 characters, and `read_page` cuts each node to about 100.
+  - What works:
+    1. Run `window.__t = document.querySelector('main').innerText` and note the length.
+    2. Read the first half with `get_page_text`.
+    3. Replace the body with the rest: `document.body.innerHTML='<main><article></article></main>'; document.querySelector('article').innerText = window.__t.slice(N)`.
+    4. Call `get_page_text` again.
+    5. Reload the page afterwards.
+- Also note the episode page (the canonical URL) and the chapter timestamps. On the page they become an "episode at a glance" fold, and card links jump into the video with `&t=<seconds>s`. An `AT(seconds, LK(…))` helper builds these links.
+
+Conversations with more than one speaker need extra care:
+- Captions mark a speaker change with `>>` but don't say who is speaking. Work out the speaker from context. If you can't, write "in the conversation", not a name.
+- Keep the host's framing apart from the guests' claims. For example, "Senra relays Andreessen's point…" is the host passing on someone else's view.
+- A guest's anecdote about someone else is that guest's account. Write "as DHH tells it, Tobi answered…", not "Tobi said…".
+- Speakers quote numbers from memory. Look up the current figure and show both: what they said, and what the source says, with a link. Do this in the chart note or a term card, without scolding the speaker.
 
 ### 1.2 Write the argument in one sentence
 This sentence becomes the page's `<h1>`. It must be a claim someone could disagree with, not a topic.
@@ -126,6 +149,19 @@ Use the information type from 1.3. One main chart per section.
 
 Don't use a chart when a sentence will do. Don't use a pie for more than five parts, or for comparisons across scenarios. If a simulator exists, wire it to a chart so the reader sees their own data ("Your simulation" toggle).
 
+More forms that worked for talks and opinion pieces (`articles/dhh-tobi-ai-optimism`):
+
+| Information type | Form |
+|---|---|
+| Eras or phases across parallel tracks | Lane timeline: one lane per track, colour = phase; a dashed box for "not decided yet"; a "now" line |
+| Two ways of doing the same thing | Two-row flowchart with a toggle; the chosen row lit, the other dimmed. Narrow: only the chosen row, drawn vertically |
+| Values spanning orders of magnitude, from mixed sources | Log-scale dot plot. Encode source type in the dot: filled = data, teal = "a speaker says", dashed hollow = hypothetical. Add a legend |
+| An argument's structure (who pushes what, from where) | Box-and-arrow diagram with **lens buttons** that swap the labels, e.g. historical case vs the author's reading of today |
+| A "then vs now" analogy | Comparison table; on mobile each cell gets its column header as a label |
+| A claimed collapse or jump | Slope chart with two real examples, plus a note line saying the speaker's round number is their own recollection |
+
+For opinion pieces, a diagram of the argument is a fine chart. Its note line should say "a diagram of the argument, not data", and should say whose interpretation it is.
+
 ### 3.2 Structure: insight first
 - Each section's `<h2>` is a finding ("The longer the task, the more the newer model saves"), not a label ("Cost").
 - Under it: three or four sentences, then the chart, then a note line (illustrative or data + source).
@@ -151,7 +187,16 @@ Test at 390 px. Charts must redraw from `clientWidth` (use the `watch(el, fn)` h
 No horizontal scroll. Tap targets at least 44 px. Cards become bottom sheets automatically.
 
 ### 3.5 Visual identity
-Each article gets its own palette and type pairing, suited to its subject. Keep the CSS variables the shared layer reads: `--acc-l2`, `--fold-bg`, `--hl-l2`, `--mode-on-ink`, `--line`.
+Each article gets its own palette and type pairing, suited to its subject. Keep the CSS variables the shared layer reads: `--acc-l2`, `--fold-bg`, `--hl-l2`, `--mode-on-ink`, `--line`. On a dark page, also set the card colours (`--pop-acc`, `--pop-link`, `--pop-mute`, `--pop-line`, `--pop-x-bg`). Cards stay white, so those colours must read on white.
+
+### 3.6 Implementation notes (bugs we have hit)
+- **Apostrophes break single-quoted JS strings.** `LK('DHH's point', …)` is a syntax error, and it kills the whole page. Use the typographic ’ in script text. After writing a page, extract the last `<script>` and run `node --check` on it; it catches this before the browser check does.
+- **Wrap SVG text yourself.** A `wrap(sel, width)` helper should split English on spaces and Chinese on characters (`[...text]`), then centre the block vertically. Copy it from `dhh-tobi-ai-optimism`.
+- **When a label doesn't fit its bar,** measure it with `getComputedTextLength()`. Then move it outside the bar (to the left, end-anchored, in the bar's colour) or shorten the label. Don't let it silently disappear: check the screenshots for empty bars.
+- **Arrowhead marker ids must be unique** per chart and per variant (`a2w`, `a2n`, …), because several SVGs share one document.
+- **A legend built from bilingual data** goes in with `insertAdjacentHTML` and `TB()`, so bi mode shows both languages.
+- **Mobile table labels** come from the visible `<th>` text at runtime, not from hard-coded `data-h="English"`. Otherwise the Chinese view shows English labels.
+- **Toggles** (`#m2 button[data-m]`) store a logic key (`'pm'`, `'pdi'`), redraw by calling the chart function with the current `clientWidth`, and sync the `.on` class.
 
 ---
 
@@ -205,8 +250,14 @@ Rules for script text:
    ```
    Fix everything until it prints `ALL CHECKS PASSED`.
 5. **Look at it.** Take screenshots in `en` and `bi` at 390 and 1100 px and open a few cards. The checks catch leaks and errors, not ugliness.
+   ```
+   python3 tools/shots.py <id>          # one PNG per section, per language, per width, into /tmp/e2h-shots/<id>/
+   ```
+   View every section's screenshots. Look for overlapping labels, labels that vanished from bars, clipped text at 390 px, and arrows crossing boxes. Expect to fix something; the first pass of this kind of chart almost always has a collision.
 6. **Update the READMEs** (`README.md`, `README.zh.md`, `README.zh-en.md`) if you changed a convention.
 7. **Commit and push.** If the user hasn't said otherwise, write the commit message in English. GitHub Pages updates in a minute or two.
+   - Pull first (`git pull --ff-only`). Other sessions add articles to `articles.js` too, and you don't want to overwrite their entry.
+   - From a cloud session the GitHub Pages API may be blocked. To confirm the deploy, open the live article URL in a browser a minute after pushing, rather than polling the API.
 8. **Tell the user the links:**
    - `https://<user>.github.io/<repo>/?lang=en#<id>`
    - `…?lang=zh#<id>`
