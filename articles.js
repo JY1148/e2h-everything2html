@@ -6,6 +6,16 @@
 // note  : {en, zh} one-line summary
 window.ARTICLES = [
   {
+    id: "rmb-exports",
+    title: { en: "A stronger yuan, still-rising exports", zh: "人民币升值，出口还在涨" },
+    path: "articles/rmb-exports/index.html",
+    date: "2026-12-14",
+    note: {
+      en: "A Bilibili video's case that exchange rates follow economic strength: dollar-priced inputs, intermediate goods, two studies, and who moved the factories",
+      zh: "解读 B站视频：汇率是实力的结果——美元计价的原料、中间品、两项研究，以及工厂是谁搬走的"
+    }
+  },
+  {
     id: "dhh-tobi-ai-optimism",
     title: { en: "The case for AI optimism", zh: "AI 乐观的理由" },
     path: "articles/dhh-tobi-ai-optimism/index.html",

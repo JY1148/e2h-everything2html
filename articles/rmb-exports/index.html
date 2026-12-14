@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A stronger yuan, still-rising exports · 人民币升值，出口还在涨</title>
+<script>(function(){var ok=['en','zh','bi'],q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('e2h-lang')}catch(e){}
+var l=ok.indexOf(q)>-1?q:(ok.indexOf(s)>-1?s:'zh');var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='zh'?'zh-CN':'en';window.LANG=l;
+window.L=function(en,zh){return l==='zh'?zh:en};
+window.LB=function(en,zh){return l==='en'?en:l==='zh'?zh:'<span lang="en">'+en+'</span><span lang="zh">'+zh+'</span>'};
+window.T=function(o){return o==null?'':typeof o==='string'?o:window.L(o.en,o.zh)};
+window.TB=function(o){return o==null?'':typeof o==='string'?o:window.LB(o.en,o.zh)};})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;600&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Paper, ink and cinnabar: a ledger for an argument about money and factories. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#faf6ef,#15120e);--bg2:light-dark(#f1e9dc,#211c16);--bg3:light-dark(#e3d7c3,#2e271f);
+ --ink:light-dark(#1d1a16,#f2ece2);--mute:light-dark(#6a6054,#a99e8e);--line:light-dark(#dacdb8,#3b3229);
+ --red:light-dark(#b3322a,#ff7d6e);--gold:light-dark(#9a6a10,#e2b458);--teal:light-dark(#1e6a62,#62c4b5);
+ --acc:var(--red);--acc-l2:var(--red);--fold-bg:var(--bg2);--hl-l2:rgba(179,50,42,.12);--mode-on-ink:light-dark(#fff,#15120e);
+ --pop-acc:#b3322a;--pop-link:#8f261f;--pop-mute:#6a6054;--pop-line:#ecdfcc;--pop-x-bg:rgba(179,50,42,.07)}
+html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
+html[data-lang=bi] [lang=zh]{display:block;opacity:.8;font-size:.92em;margin-top:.2em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.16;margin:0;font-weight:700}
+h2{font-size:clamp(24px,4.2vw,36px);max-width:26ch}h3{font-size:18px;margin:18px 0 6px}
+p{margin:10px 0;max-width:68ch}a{color:var(--red)}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kick{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:8px}
+.small{font-size:13px;color:var(--mute)}.note{font-size:12px;color:var(--mute);margin-top:6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--red)}button.on{background:var(--red);color:var(--mode-on-ink);border-color:var(--red)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.chart{margin-top:18px}.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--ink);font-family:Inter,"Noto Sans SC",sans-serif}
+.chart .ax text{fill:var(--mute);font-size:11px}.chart .ax line,.chart .ax path{stroke:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 22px}
+.ctl label{font-size:14px;display:block}.ctl b{font-variant-numeric:tabular-nums}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:16px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--mute);font-weight:600;font-size:13px}
+.tbl td:first-child{font-weight:600}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td::before{content:attr(data-l);display:block;color:var(--mute);font-size:12px;font-weight:600}}
+/* header */
+.mast{padding:40px 0 30px;border-bottom:3px double var(--ink)}
+.mast .by{font-size:13px;color:var(--mute);margin-bottom:14px}
+.mast h1{font-size:clamp(30px,5.6vw,54px);max-width:20ch}
+.mast h1 .r{color:var(--red)}
+.mast p{font-size:17px}
+/* structure map (section 4) */
+.map{display:flex;align-items:stretch;gap:0;margin-top:18px}
+.map .nd{flex:1 1 0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.map .nd b{display:block;font-family:"Source Serif 4","Noto Serif SC",serif;font-size:16px;line-height:1.3}
+.map .nd small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin-top:4px}
+.map .ed{flex:0 0 120px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 6px;cursor:pointer}
+.map .ed .lb{font-size:12.5px;line-height:1.35;color:var(--mute)}
+.map .ed .ar{width:100%;height:2px;background:var(--mute);position:relative;margin:8px 0}
+.map .ed .ar::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--mute);border-right:0}
+.map .ed.down .lb{color:var(--teal);font-weight:600}.map .ed.down .ar,.map .ed.down .ar::after{background:var(--teal);border-left-color:var(--teal)}
+.map .ed.up .lb{color:var(--red);font-weight:600}.map .ed.up .ar,.map .ed.up .ar::after{background:var(--red);border-left-color:var(--red)}
+.map .ed.down .ar::after,.map .ed.up .ar::after{background:none}
+.bypass{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer}
+.bypass .lb{font-weight:600}.bypass.mid .lb{color:var(--gold)}
+@media(max-width:760px){.map{flex-direction:column}.map .ed{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 0 8px 22px;text-align:left}
+ .map .ed .ar{width:2px;height:34px;margin:0;flex:none}.map .ed .ar::after{right:-5px;top:auto;bottom:-1px;border:6px solid transparent;border-top:9px solid var(--mute);border-bottom:0}
+ .map .ed.down .ar::after{border-top-color:var(--teal);border-left-color:transparent}.map .ed.up .ar::after{border-top-color:var(--red);border-left-color:transparent}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="w">
+  <div class="by"><span lang="en">A close reading of the Bilibili video “The RMB is appreciating, so why are China's exports still rising?” by the channel Inside Look at America · 2026-12-06 · 13 min</span><span lang="zh">解读 · B站「内部看美国」《人民币升值，中国出口为什么还在涨？》· 2026-12-06 · 13 分钟</span></div>
+  <h1><span lang="en">The yuan got stronger and exports grew faster: <span class="r">the exchange rate follows a country's strength, it doesn't set it</span></span><span lang="zh">人民币升值了，出口反而涨得更快：<span class="r">汇率是实力的结果，不是原因</span></span></h1>
+  <p><span lang="en">The video sets out to knock down a familiar idea: that China's trade surplus exists because the yuan is too cheap, and that pushing it up, perhaps through a <span class="t" data-k="plaza2">“Plaza Accord 2.0”</span>, would fix the imbalance. Its answer has three steps. China imports dollar-priced raw materials and exports mostly <span class="t" data-k="intermediate">intermediate goods</span>, so a stronger yuan lowers its own costs and pushes costs onto the foreign factories that depend on its parts. Studies find exchange rates move trade balances only mildly and briefly. And the West's factories left because their owners chose to move them.</span><span lang="zh">这期视频要推翻一个常见说法：中国贸易顺差大，是因为人民币太便宜，只要逼它升值，比如签一个<span class="t" data-k="plaza2">“广场协议 2.0”</span>，失衡就能纠正。它的回答分三步。中国进口美元计价的原材料，出口的大多是<span class="t" data-k="intermediate">中间品</span>，所以人民币升值反而降低自己的成本，把成本压力推给依赖中国零部件的外国工厂。研究显示汇率对贸易差额的影响温和而短暂。西方的工厂之所以离开，是工厂主自己决定搬走的。</span></p>
+  <div id="modebar"></div>
+</div></header>
+
+<section id="s1"><div class="w">
+  <div class="kick"><span lang="en">The puzzle</span><span lang="zh">反常的现象</span></div>
+  <h2><span lang="en">The yuan rose about 6% while exports grew more than 20%</span><span lang="zh">人民币涨了约 6%，出口却涨了 20% 以上</span></h2>
+  <p><span lang="en">The textbook says a stronger currency makes a country's goods dearer abroad, so exports should shrink. The video puts this year's numbers side by side: the <span class="t" data-k="rmb">yuan rose more than 6% against the dollar</span>, to a four-year high, yet exports in the first ten months were up 22.7%, October alone was up 35.2%, and the surplus kept growing.</span><span lang="zh">教科书说，本币升值会让本国商品在国外变贵，出口就该萎缩。视频把今年的数字摆在一起：<span class="t" data-k="rmb">人民币兑美元涨了 6% 以上</span>，创 4 年新高；可前 10 个月出口增长 22.7%，单是 10 月就增长 35.2%，顺差还在扩大。</span></p>
+  <p><span lang="en">The video's first, quick answer is that exporters <span class="t" data-k="hedge">hedge their currency risk</span> anyway. Its real answer is that the textbook rests on a hidden assumption: that most of a product's cost is paid at home.</span><span lang="zh">视频先给了一个简单的解释：外贸企业本来就会<span class="t" data-k="hedge">对冲汇率风险</span>。但它真正的答案是，教科书的说法藏着一个前提：产品的大部分成本发生在国内。</span></p>
+  <div class="chart" id="chart1"></div>
+  <p class="note"><span lang="en">Data: China's customs figures as cited in the video (October exports confirmed by customs reports); the yuan's change is the video's figure, consistent with market data (about +6% over 12 months). The dashed “textbook” bar is illustrative and has no value.</span><span lang="zh">数据：视频引用的海关数据（10 月出口与海关公布一致）；人民币涨幅为视频数字，与市场数据一致（12 个月约 +6%）。虚线的“教科书预期”是示意，不代表具体数值。</span></p>
+  <details class="fold" id="s1-more"><summary><span lang="en">Detail: the assumption the video goes after</span><span lang="zh">细节：视频要拆掉的那个前提</span></summary>
+    <p><span lang="en">The claim that appreciation “sacrifices export profits” only holds if a rising currency raises most of the costs of making the product. The video argues that today almost no single product is made in one country: it sits on a supply network that depends on intermediate steps and on imported raw materials. So whether a stronger currency makes a product dearer depends on where the producer sits in that chain.</span><span lang="zh">“升值会牺牲出口利润”这个说法，只有在本币升值会抬高产品大部分成本时才成立。视频认为，今天几乎没有哪件商品是在一个国家里做完的：它背后是一张依赖中间环节和进口原材料的供应网络。所以本币升值会不会让商品变贵，取决于生产者在这条产业链上的位置。</span></p>
+  </details>
+</div></section>
+
+<section id="s2"><div class="w">
+  <div class="kick"><span lang="en">Where China sits</span><span lang="zh">中国在链条上的位置</span></div>
+  <h2><span lang="en">China buys raw materials in dollars and mostly sells parts, not finished goods</span><span lang="zh">中国用美元买原料，卖出去的多是零部件而不是成品</span></h2>
+  <p><span lang="en">On the buying side, China is one of the world's largest buyers of crude oil, iron ore, copper, soybeans and gas, all <span class="t" data-k="usdpricing">priced in dollars</span>. The video says oil, metal ores and farm products alone made up almost 30% of its 2025 imports. On the selling side, close to half of what China exports are <span class="t" data-k="intermediate">intermediate goods</span> that other countries' factories turn into finished products, and that share keeps rising.</span><span lang="zh">在买的一边，中国是原油、铁矿石、铜、大豆、天然气的头号买家之一，这些都<span class="t" data-k="usdpricing">以美元计价</span>。视频说，仅原油、金属矿砂和农产品就占了 2025 年进口的近 30%。在卖的一边，中国出口里将近一半是<span class="t" data-k="intermediate">中间品</span>，由别国工厂接着做成成品，而且这个比例还在上升。</span></p>
+  <p><span lang="en">The video's example is the <span class="t" data-k="catl">battery</span>: most of its cost is in components whose raw materials are imported or priced on world markets. When the yuan rises, those inputs get cheaper in yuan, not dearer.</span><span lang="zh">视频举的例子是<span class="t" data-k="catl">电池</span>：成本大头在组件上，而组件的原材料要么靠进口，要么按全球价格定价。人民币升值时，这些投入按人民币算是变便宜了，而不是变贵了。</span></p>
+  <div class="chart" id="chart2"></div>
+  <p class="note"><span lang="en">Imports: shares as stated in the video; the 18.48 trillion yuan total is confirmed by China's customs. Exports: China Daily (Nov 2025), citing official data; capital goods for 2025 Q1–Q3 is the remainder after the two published shares. Customs reported the intermediate share went above half in 2026 Q1–Q3.</span><span lang="zh">进口：比例为视频数字；进口总额 18.48 万亿元与海关数据一致。出口：《中国日报》2025 年 11 月引用的官方数据；2025 年前三季度的资本品是两项公布比例之外的剩余部分。海关称 2026 年前三季度中间品占出口比重已超过一半。</span></p>
+  <details class="fold" id="s2-more"><summary><span lang="en">Detail: why the world before 1939 was different</span><span lang="zh">细节：二战前的世界为什么不一样</span></summary>
+    <p><span lang="en">The video contrasts today with the industrial economies before the Second World War, when each country mined its own ore, made its own steel and owned its own machines and plants. In that world, a stronger currency lifted the cost of the whole chain at once, and exports really did get dearer. Today's production is split across a dozen or more countries, especially in advanced manufacturing, so a currency move hits different links in opposite directions.</span><span lang="zh">视频拿今天和二战前的工业国对比：那时各国自己开矿、自己炼钢，机器和工厂都是自己的。在那样的结构下，本币升值会把整条产业链的成本一起抬高，出口确实会变贵。今天的生产拆散在十几个国家，高端制造业尤其如此，所以汇率变动对不同环节的影响方向是相反的。</span></p>
+    <p><span lang="en">For batteries, the video says components such as the cathode, anode, separator and electrolyte usually make up more than half of material costs, and the lithium, nickel, copper and graphite behind them are imported or globally priced.</span><span lang="zh">以电池为例，视频说阴极、阳极、隔膜、电解液等组件通常占电池材料总成本的一半以上，而它们背后的锂、镍、铜、石墨都依赖进口或者全球定价。</span></p>
+  </details>
+</div></section>
+
+<section id="s3"><div class="w">
+  <div class="kick"><span lang="en">The mechanism</span><span lang="zh">机制</span></div>
+  <h2><span lang="en">The more of a product's cost is imported, the less a stronger yuan raises its price</span><span lang="zh">成本里进口的部分越多，人民币升值对售价的推高就越小</span></h2>
+  <p><span lang="en">Here is the video's logic as a small model. If the yuan rises, the home-made part of a product's cost gets dearer in dollars, but the imported part does not change in dollars and actually gets cheaper in yuan. So the dollar price of a product with many imported inputs rises much less than the textbook suggests. A foreign factory that buys Chinese parts, by contrast, takes on part of the increase.</span><span lang="zh">把视频的逻辑做成一个小模型：人民币升值后，产品成本里国内的部分按美元算变贵了，进口的部分按美元算没变，按人民币算反而变便宜。所以进口投入多的产品，美元售价涨得比教科书说的少得多。而买中国零部件的外国工厂，会承担一部分涨价。</span></p>
+  <p class="small" id="s3mode"></p>
+  <div class="chart" id="chart3"></div>
+  <p class="note"><span lang="en">Illustrative model, ours, not the video's: it assumes costs are passed through in full and nothing else changes. The video argues the direction of these effects, not their size.</span><span lang="zh">示意模型，是我们做的，不是视频给的：假设成本全部转嫁、其他条件不变。视频论证的是这些影响的方向，不是大小。</span></p>
+  <details class="fold" id="sim"><summary><span lang="en">Try it: change the numbers and redraw the chart</span><span lang="zh">动手试试：改数字，重画上面的图</span></summary>
+    <div class="ctl">
+      <label for="ra"><span lang="en">Yuan appreciation against the dollar</span><span lang="zh">人民币兑美元升值幅度</span> <b id="va"></b><input type="range" id="ra" min="0" max="15" step="1" value="6"></label>
+      <label for="rm"><span lang="en">Share of the product's cost that is imported</span><span lang="zh">产品成本中进口的比例</span> <b id="vm"></b><input type="range" id="rm" min="0" max="80" step="5" value="40"></label>
+      <label for="rs"><span lang="en">Share of a Western factory's costs that are Chinese parts</span><span lang="zh">西方工厂成本中中国零部件的比例</span> <b id="vs"></b><input type="range" id="rs" min="0" max="60" step="5" value="30"></label>
+    </div>
+    <div class="row"><button id="reset"><span lang="en">Back to the preset</span><span lang="zh">恢复预设</span></button></div>
+  </details>
+</div></section>
+
+<section id="s4"><div class="w">
+  <div class="kick"><span lang="en">The asymmetry</span><span lang="zh">不对称</span></div>
+  <h2><span lang="en">Western factories depend on Chinese parts far more than China depends on theirs</span><span lang="zh">西方工厂对中国零部件的依赖，远大于中国对它们的依赖</span></h2>
+  <p><span lang="en">The video's key point is that the dependence runs one way. China's supply chain is integrated at home, so its costs are driven by domestic prices and imported raw materials. Western manufacturers buy Chinese intermediate goods, so their costs move with Chinese prices. A stronger yuan therefore cheapens China's inputs, and the saving spreads through its chain, while foreign factories using Chinese parts face higher costs.</span><span lang="zh">视频的关键论点是：依赖是单向的。中国的供应链在国内是一体化的，所以成本主要受国内价格和进口原材料影响；西方制造商买中国的中间品，成本就跟着中国的价格走。于是人民币升值让中国的投入变便宜，这种节省会沿着国内产业链传导；而用中国零部件的外国工厂，成本反而上升。</span></p>
+  <p><span lang="en">To back this up, the video plays a clip of <span class="t" data-k="huang">Jensen Huang testifying in Congress</span> a few days earlier: in his view, <span class="t" data-k="decouple">decoupling</span> from China would hand it a huge share of the world market for good.</span><span lang="zh">为了佐证，视频播放了几天前<span class="t" data-k="huang">黄仁勋在国会作证</span>的片段：在他看来，与中国<span class="t" data-k="decouple">脱钩</span>等于把很大一块世界市场永久让给中国。</span></p>
+  <div class="row" role="group" aria-label="Lens"><button class="on" data-lens="flow"><span lang="en">What flows</span><span lang="zh">流动的是什么</span></button><button data-lens="cost"><span lang="en">When the yuan rises</span><span lang="zh">人民币升值时</span></button></div>
+  <div id="map"></div>
+  <p class="note"><span lang="en">A diagram of the video's argument, not measured trade flows. Tap any box or arrow for details.</span><span lang="zh">这是视频论点的示意图，不是实测的贸易流量。点任意方框或箭头看细节。</span></p>
+  <details class="fold" id="s4-more"><summary><span lang="en">Detail: what Huang said, and what the video takes from it</span><span lang="zh">细节：黄仁勋说了什么，视频从中引出什么</span></summary>
+    <p><span lang="en">In the clip, asked to weigh the benefits and costs in twenty seconds, Huang says the US benefits when the world builds its industry on the American technology stack. Decoupling, he says, would immediately “concede 40, 50, 60% of the world to China”, and you would never win it back.</span><span lang="zh">在片段里，有人请他用二十秒讲清利弊。黄仁勋说，全世界都在美国的技术栈上发展产业，对美国有利；而脱钩会立刻把世界上 40%、50% 甚至 60% 的市场让给中国，而且再也夺不回来。</span></p>
+    <p><span lang="en">The video draws a broader lesson from this: control over global supply chains decides outcomes, which is why great powers keep competing over resources, energy and production networks.</span><span lang="zh">视频由此引出一个更大的结论：对全球产业链的掌控力决定结果，这就是为什么大国之间对资源、能源和产业链的争夺从未停止。</span></p>
+  </details>
+</div></section>
+
+<section id="s5"><div class="w">
+  <div class="kick"><span lang="en">The evidence</span><span lang="zh">证据</span></div>
+  <h2><span lang="en">Studies find exchange-rate gaps move trade balances only mildly and briefly</span><span lang="zh">研究发现：汇率偏离对贸易差额的影响温和而短暂</span></h2>
+  <p><span lang="en">Setting China's special position aside, the video argues that history doesn't support blaming long-run imbalances on exchange rates. It cites two studies. <span class="t" data-k="nasirj">Nasir and Jackson (2019)</span> looked at major surplus and deficit economies from 2000 to 2016 and found that when exchange rates drifted from equilibrium, the effect on the <span class="t" data-k="ca">current account</span> was mild and temporary.</span><span lang="zh">即便不看中国在产业链上的特殊位置，视频认为历史数据也不支持把长期失衡归咎于汇率。它引了两项研究。<span class="t" data-k="nasirj">Nasir 和 Jackson（2019）</span>研究了 2000—2016 年几个主要的顺差和逆差经济体，发现汇率偏离均衡时，对<span class="t" data-k="ca">经常账户</span>的影响温和而且是暂时的。</span></p>
+  <p><span lang="en"><span class="t" data-k="nasirl">Nasir and Leung (2021)</span> studied the US from 1994 to 2018 and found an <span class="t" data-k="jcurve">asymmetric J-curve</span>: the dollar's effect on the trade balance is unstable in direction. What drives the US balance, they found, is saving, the fiscal deficit and productivity. The video's summary: if you can't make things, no exchange rate will save you.</span><span lang="zh"><span class="t" data-k="nasirl">Nasir 和 Leung（2021）</span>研究了 1994—2018 年的美国，发现了<span class="t" data-k="jcurve">不对称的 J 曲线</span>：美元汇率对贸易差额的影响，方向并不稳定。真正决定美国贸易差额的是储蓄、财政赤字和生产率。视频的总结是：自己没有生产能力，汇率帮不了你。</span></p>
+  <div class="chart" id="chart5"></div>
+  <p class="note"><span lang="en">Illustrative shape only, drawn from the video's description (“improves for a while, then keeps worsening”) and the paper's abstract. These are not the paper's estimates.</span><span lang="zh">仅为示意形状，依据视频的描述（“先改善一段时间，然后持续恶化”）和论文摘要画出，不是论文的估计值。</span></p>
+  <details class="fold" id="s5-more"><summary><span lang="en">Detail: what each study looked at</span><span lang="zh">细节：两项研究各看了什么</span></summary>
+    <table class="tbl stack" id="studies">
+      <thead><tr><th><span lang="en">Study</span><span lang="zh">研究</span></th><th><span lang="en">Data</span><span lang="zh">数据</span></th><th><span lang="en">Finding</span><span lang="zh">发现</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Nasir and Jackson, Journal of Economic Studies, 2019</span><span lang="zh">Nasir 与 Jackson，《经济学研究杂志》，2019</span></td><td><span lang="en">Major surplus and deficit economies, Q1 2000 to Q1 2016; structural VAR model. The video says ten economies.</span><span lang="zh">主要顺差和逆差经济体，2000 年一季度至 2016 年一季度；结构 VAR 模型。视频说是 10 个经济体。</span></td><td><span lang="en">Misalignment has some effect on the current account, but it is very mild and transitory, and it varies by country. Productivity, non-price competitiveness, saving and investment matter for the long run.</span><span lang="zh">汇率偏离对经常账户有一定影响，但很温和、很短暂，各国情况不同。长期失衡还要看生产率、非价格竞争力、储蓄和投资。</span></td></tr>
+        <tr><td><span lang="en">Nasir and Leung, The World Economy, 2021</span><span lang="zh">Nasir 与 Leung，《世界经济》（The World Economy），2021</span></td><td><span lang="en">United States, Q1 1994 to Q1 2018; nonlinear ARDL model of the real effective exchange rate.</span><span lang="zh">美国，1994 年一季度至 2018 年一季度；实际有效汇率的非线性 ARDL 模型。</span></td><td><span lang="en">Short- and long-run asymmetries and an asymmetric J-curve. Price stability, productivity, domestic saving and the fiscal deficit matter for the trade balance.</span><span lang="zh">短期和长期都存在不对称，呈不对称 J 曲线。物价稳定、生产率、国内储蓄和财政赤字对贸易差额很关键。</span></td></tr>
+      </tbody>
+    </table>
+  </details>
+</div></section>
+
+<section id="s6"><div class="w">
+  <div class="kick"><span lang="en">Who moved the factories</span><span lang="zh">工厂是谁搬走的</span></div>
+  <h2><span lang="en">Factories didn't walk off on their own: their owners moved them, and capital moved into finance</span><span lang="zh">工厂不会自己长腿：是所有者把它们搬走的，资本也转向了金融</span></h2>
+  <p><span lang="en">Why do people keep blaming the exchange rate? The video thinks the <span class="t" data-k="plaza">Plaza Accord</span> story is too memorable: it blames Japan's decline entirely on a stronger yen and ignores Japan's own structural problems. It then sees the same pattern three times. A Western manufacturing crisis in the 1970s, the “Japan threat” of the 1980s and today's <span class="t" data-k="chinashock">“China shock 2.0”</span> are all, in its view, domestic problems pinned on an outsider.</span><span lang="zh">为什么大家总盯着汇率？视频认为是<span class="t" data-k="plaza">广场协议</span>的故事太深入人心：它把日本的衰落全归于日元升值，忽略了日本自身的结构性问题。视频说同样的套路出现了三次：1970 年代的西方制造业危机、1980 年代的“日本威胁”、今天的<span class="t" data-k="chinashock">“中国冲击 2.0”</span>，在它看来都是把国内的问题推给外人。</span></p>
+  <p><span lang="en">Its central question: did factories grow legs and walk from Detroit to Dongguan? The decision to move was made by boards and shareholders. As industrial profit rates fell, capital moved production to cheaper places and moved into <span class="t" data-k="finz">finance</span>. Sociologists described this in 1987 as <span class="t" data-k="orgcap">the end of organized capitalism</span>.</span><span lang="zh">它的核心问题是：工厂难道自己长了腿，从底特律走到了东莞？搬厂是跨国公司董事会和股东拍板的。工业利润率下降，资本就把生产搬到成本更低的地方，并转向<span class="t" data-k="finz">金融</span>。1987 年就有社会学家把这个过程称为<span class="t" data-k="orgcap">有组织资本主义的终结</span>。</span></p>
+  <div class="chart" id="chart6"></div>
+  <div class="legend" id="leg6"></div>
+  <p class="note"><span lang="en">Eras are approximate and follow the video's narrative, apart from the Plaza Accord (1985) and the book (1987). The video dates the Plaza story to the 1990s, the decade of Japan's slowdown.</span><span lang="zh">各时期为大致年代，按视频的叙述排列；广场协议（1985 年）和那本书（1987 年）的年份是确切的。视频把广场协议的故事放在 90 年代，那是日本经济放缓的年代。</span></p>
+  <details class="fold" id="s6-more"><summary><span lang="en">Detail: “organized” versus “disorganized” capitalism</span><span lang="zh">细节：“有组织”与“无组织”的资本主义</span></summary>
+    <table class="tbl stack" id="orgtbl">
+      <thead><tr><th><span lang="en">Who</span><span lang="zh">谁</span></th><th><span lang="en">Organized (before)</span><span lang="zh">有组织（以前）</span></th><th><span lang="en">Disorganized (after)</span><span lang="zh">无组织（后来）</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Firms</span><span lang="zh">企业</span></td><td><span lang="en">Large firms organize production at home</span><span lang="zh">大企业在国内组织生产</span></td><td><span lang="en">Production can move to other countries</span><span lang="zh">生产可以转到别的国家</span></td></tr>
+        <tr><td><span lang="en">Banks and capital</span><span lang="zh">银行与资本</span></td><td><span lang="en">Banks finance industry</span><span lang="zh">银行为工业融资</span></td><td><span lang="en">Money flows to global markets; ownership shifts to shareholders and institutions focused on short-term returns</span><span lang="zh">资金流向全球市场；所有权转向关注短期回报的股东和金融机构</span></td></tr>
+        <tr><td><span lang="en">Workers</span><span lang="zh">劳动者</span></td><td><span lang="en">Unions bargain for wages and security</span><span lang="zh">通过工会争取工资和保障</span></td><td><span lang="en">Domestic jobs and the industrial base get less weight</span><span lang="zh">本国就业和工业配套不再受重视</span></td></tr>
+        <tr><td><span lang="en">The state</span><span lang="zh">国家</span></td><td><span lang="en">Coordinates the whole national system</span><span lang="zh">在国内体系中参与协调</span></td><td><span lang="en">Lifts limits on capital flows; finance gains weight</span><span lang="zh">拆除资本流动限制，金融地位上升</span></td></tr>
+      </tbody>
+    </table>
+    <p><span lang="en">The video's conclusion: to bring manufacturing back, the West would have to reorganize the relationship between capital, production and labour. Politicians understand this but won't admit it, it says, because governments could have restrained capital and didn't; blaming an outsider is cheaper, and “Plaza Accord 2.0” is political theatre.</span><span lang="zh">视频的结论：西方要恢复制造业，就得重新组织资本、生产和劳动力之间的关系。它说政客们懂这个道理却不能承认，因为政府本可以约束资本却什么都没做；找外人背锅成本最低，所谓“广场协议 2.0”就是一场政治表演。</span></p>
+  </details>
+</div></section>
+
+<section id="s7"><div class="w">
+  <div class="kick"><span lang="en">A test case</span><span lang="zh">对照案例</span></div>
+  <h2><span lang="en">A much weaker yen did not bring Japan an export boom</span><span lang="zh">日元大幅贬值，也没给日本带来出口繁荣</span></h2>
+  <p><span lang="en">If cheap currencies won trade, Japan should be booming: the yen has fallen a long way. Instead, the video notes, <span class="t" data-k="japanq3">Japan's third-quarter GDP shrank</span>, exports fell, imports rose and foreign demand subtracted from growth. The revised figures, released after the video was made, show exports fell even more.</span><span lang="zh">如果货币便宜就能赢得贸易，日本早该繁荣了，日元已经跌了很多。视频指出，<span class="t" data-k="japanq3">日本三季度 GDP 却是负增长</span>：出口下降，进口上升，外需拖累了增长。视频发布后公布的修正值显示，出口跌得更多。</span></p>
+  <p><span lang="en">The video ends where it began. The yuan is rising because of what the economy can do: it held up through energy shocks and tariff wars, and its manufacturing base and capacity to innovate gave it an edge as supply chains were reorganized. An exchange rate shows a country's competitiveness; it doesn't create it. In the video's last words, what decides a country's strength is “productivity, always productivity”.</span><span lang="zh">视频最后回到开头：人民币升值，是因为经济的实力。中国经济扛住了几轮能源冲击和关税战，制造业基础和科技创新能力又让它在产业链重组中占了优势。汇率体现一个国家的竞争力，而不是决定它的竞争力。用视频最后的话说，决定国家实力的“从来都是生产力”。</span></p>
+  <div class="chart" id="chart7"></div>
+  <div class="legend" id="leg7"></div>
+  <p class="note"><span lang="en">Data: Japan Cabinet Office, quarter-on-quarter, real, seasonally adjusted; preliminary estimate of 16 Nov 2026 (the figures the video uses) and revised estimate of 8 Dec 2026, as reported by Kyodo and Monex. External demand's contribution is in percentage points and was reported for the preliminary estimate only.</span><span lang="zh">数据：日本内阁府，实际、季调、环比；2026 年 11 月 16 日的初值（视频用的数字）和 12 月 8 日的修正值，据共同社和 Monex 报道。外需贡献单位为百分点，只有初值有报道。</span></p>
+</div></section>
+
+<section id="s8"><div class="w">
+  <div class="kick"><span lang="en">Where others disagree</span><span lang="zh">不同的看法</span></div>
+  <h2><span lang="en">Critics say the yuan is still cheap once inflation and other currencies are counted</span><span lang="zh">批评者认为：算上通胀和其他货币，人民币仍然偏便宜</span></h2>
+  <p><span lang="en">This section is ours, not the video's. The video measures the yuan against the dollar. Many economists look at the <span class="t" data-k="reer">real effective exchange rate</span> instead, and on that measure <span class="t" data-k="piie">some estimate the yuan is undervalued by about 20%</span>. Others agree with the video that the currency is not the main driver, but point to weak demand and high saving at home rather than to productive strength.</span><span lang="zh">这一节是我们补充的，不是视频的内容。视频看的是人民币兑美元。很多经济学家看的是<span class="t" data-k="reer">实际有效汇率</span>，按这个口径，<span class="t" data-k="piie">有人估计人民币低估了约 20%</span>。也有人同意视频说的汇率不是主因，但他们指向的是国内需求疲弱、储蓄过高，而不是生产实力。</span></p>
+  <table class="tbl stack" id="views">
+    <thead><tr><th><span lang="en">Question</span><span lang="zh">问题</span></th><th><span lang="en">The video</span><span lang="zh">视频的看法</span></th><th><span lang="en">Other views</span><span lang="zh">其他看法</span></th></tr></thead>
+    <tbody>
+      <tr><td><span lang="en">Is the yuan undervalued?</span><span lang="zh">人民币被低估了吗？</span></td><td><span lang="en">No: its rise reflects China's strength.</span><span lang="zh">没有：它的升值反映了中国的实力。</span></td><td><span lang="en">PIIE (Nov 2026) estimates about 20% undervaluation in real, trade-weighted terms. CFR's Brad Setser argues a weak yuan directly drove the latest export boom.</span><span lang="zh">彼得森国际经济研究所（2026 年 11 月）估计，按实际、贸易加权口径低估约 20%。美国外交关系委员会的 Brad Setser 认为，弱势人民币直接带来了这轮出口繁荣。</span></td></tr>
+      <tr><td><span lang="en">What drives the surplus?</span><span lang="zh">顺差的根源是什么？</span></td><td><span lang="en">Position in the supply chain, manufacturing capacity, productivity.</span><span lang="zh">产业链位置、制造能力、生产率。</span></td><td><span lang="en">Weak household demand after the property slump (an op-ed in The Korea Times); high saving, capital controls and exchange-rate management (a VoxEU column); private firms that can't borrow and so save their profits (Stanford research).</span><span lang="zh">房地产调整后家庭需求疲弱（《韩国时报》的评论文章）；高储蓄、资本管制和汇率管理（VoxEU 的专栏文章）；借不到钱、只能留存利润的民营企业（斯坦福的研究）。</span></td></tr>
+      <tr><td><span lang="en">Would a stronger yuan help rebalance?</span><span lang="zh">人民币更强会帮助再平衡吗？</span></td><td><span lang="en">Only mildly and briefly.</span><span lang="zh">作用温和而且短暂。</span></td><td><span lang="en">Goldman Sachs economists argue gradual appreciation would help restore external balance and ease protectionist pressure, alongside a fiscal boost. The Stanford research, like the video, doubts that the currency is the main lever.</span><span lang="zh">高盛的经济学家认为，逐步升值再加上财政刺激，有助于恢复外部平衡、缓解保护主义压力。斯坦福的研究则和视频一样，怀疑汇率是主要的抓手。</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note"><span lang="en">Summaries in our own words; see the sources below.</span><span lang="zh">均为我们的概括，出处见下方来源。</span></p>
+</div></section>
+
+<section id="src"><div class="w">
+  <h2 style="font-size:24px"><span lang="en">Sources</span><span lang="zh">来源</span></h2>
+  <ol style="font-size:14px;padding-left:20px">
+    <li><a href="https://www.bilibili.com/video/BV1BECMz5EsQ/">Inside Look at America (Bilibili), video BV1BECMz5EsQ, 2026-12-06</a></li>
+    <li><a href="https://www.yicaiglobal.com/news/chinese-yuan-strengthens-against-us-dollar-to-hit-45-year-high">Yicai Global: yuan at a 4.5-year high (Dec 2026)</a></li>
+    <li><a href="https://www.gov.cn/lianbo/202601/content_7054764.htm">Xinhua via gov.cn: China's 2025 trade figures (imports 18.48 trillion yuan)</a></li>
+    <li><a href="https://www.chinadaily.com.cn/a/202511/24/WS6923b3e2a310d6866eb2b00f.html">China Daily: composition of China's exports, 2017–2025 (Nov 2025)</a></li>
+    <li><a href="https://www.chinanews.com.cn/cj/2026/10-15/10715042.shtml">China News Service: trade in Q1–Q3 2026, intermediate goods above half of exports</a></li>
+    <li><a href="https://eprints.leedsbeckett.ac.uk/id/eprint/5268">Nasir and Jackson (2019), Journal of Economic Studies 46(4)</a></li>
+    <li><a href="https://eprints.leedsbeckett.ac.uk/id/eprint/6778">Nasir and Leung (2021), The World Economy 44(3)</a></li>
+    <li><a href="https://hothardware.com/news/what-nvidia-ceo-huang-told-congress-about-china-chips-and-spy-claims">HotHardware: Jensen Huang's congressional testimony (Dec 2026)</a></li>
+    <li><a href="https://muse.jhu.edu/article/590762">Soundings: on Lash and Urry, The End of Organized Capitalism (1987)</a></li>
+    <li><a href="https://kumanichi.com/articles/2066252">Kyodo via Kumamoto Nichinichi: Japan Q3 2026 GDP revised (Dec 2026)</a></li>
+    <li><a href="https://media.monex.co.jp/articles/-/30519">Monex: Japan Q3 2026 GDP preliminary estimate (Nov 2026)</a></li>
+    <li><a href="https://www.piie.com/blogs/realtime-economics/2026/chinas-undervalued-currency-driving-its-trade-surplus-higher">PIIE: China's undervalued currency is driving its trade surplus higher (Nov 2026)</a></li>
+    <li><a href="https://www.cfr.org/articles/the-world-should-not-ignore-chinas-obviously-undervalued-currency">CFR: The world should not ignore China's undervalued currency</a></li>
+    <li><a href="https://www.scmp.com/economy/china-economy/article/3363139/china-needs-stronger-yuan-and-fiscal-boost-boost-near-term-growth-goldman-sachs">SCMP: Goldman Sachs on a stronger yuan and fiscal boost (2026)</a></li>
+    <li><a href="https://cepr.org/voxeu/columns/global-imbalances-and-china-challenge">VoxEU: Global imbalances and the China challenge</a></li>
+    <li><a href="https://www.koreatimes.co.kr/opinion/20261018/a-stronger-renminbi-is-not-quick-fix-for-global-imbalances">The Korea Times: A stronger renminbi is not a quick fix for global imbalances (Oct 2026)</a></li>
+    <li><a href="https://sccei.fsi.stanford.edu/node/39460">Stanford SCCEI: Excess men and credit-starved firms</a></li>
+  </ol>
+  <p class="small"><span lang="en">This page is our commentary, not a translation of the video. We worked from a full AI speech-to-text transcript of the video (made with BibiGPT), because the video has no subtitles. Charts marked “illustrative” use made-up values. Figures attributed to the video are the video's own; where we checked them, the note under the chart says so.</span><span lang="zh">本页为解读，不是视频的翻译。视频本身没有字幕，我们依据的是用 BibiGPT 生成的完整 AI 语音转写稿。标“示意”的图为演示数据。标注来自视频的数字是视频自己的说法，我们核对过的会在图下注明。</span></p>
+</div></section>
+
+<script src="../../lib/d3-7.9.0.min.js"></script>
+<script src="../../articles.js"></script>
+<script src="../../concepts.js"></script>
+<script src="../../lib/e2h-layers.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LK=(en,zh)=>({en,zh});
+const HERE=L('this page','本页');
+const ORIG=[LK('Original video (Bilibili)','原视频（B站）'),'https://www.bilibili.com/video/BV1BECMz5EsQ/','bilibili.com'];
+const IN=(o,h)=>[o,h,HERE];
+const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);return ro;};
+const fmt=(v,u='%')=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('en',{maximumFractionDigits:2})+u;
+/* split a label into lines of at most n "units" (words for English, characters for Chinese) */
+function lines(s,n){const cjk=/[\u3400-\u9fff]/.test(s);const parts=cjk?[...s]:s.split(' ');const out=[];let cur='';
+ for(const p of parts){const nx=cur?(cjk?cur+p:cur+' '+p):p;if((cjk?nx.length*1.8:nx.length)>n&&cur){out.push(cur);cur=p;}else cur=nx;}if(cur)out.push(cur);return out;}
+function txt(sel,s,n,lh=14){sel.text(null);lines(s,n).forEach((l,i)=>sel.append('tspan').attr('x',sel.attr('x')).attr('dy',i?lh:0).text(l));}
+const halo=t=>t.style('paint-order','stroke').style('stroke','var(--bg)').style('stroke-width',4).style('stroke-linejoin','round');
+/* row labels: above the bar on narrow screens, right-aligned in a column on wide ones; both wrap */
+function rowLabels(g,nar,w,lw,by,bh,fs=13.5){const t=halo(g.append('text').attr('font-size',nar?12.5:fs));
+ if(nar){t.attr('x',4).attr('y',14).each(function(d){txt(d3.select(this),T(d.n),Math.floor((w-8)/7.2),15);});}
+ else{t.attr('x',lw-10).attr('text-anchor','end').each(function(d){const s=d3.select(this);txt(s,T(d.n),Math.floor((lw-20)/7.4),15);const n=s.selectAll('tspan').size();s.attr('y',by+bh/2+4-(n-1)*7.5);});}}
+
+/* ---------- 1. the puzzle ---------- */
+const S1=[
+ {k:'rmb',g:'fx',v:6,n:LK('Yuan vs US dollar, past 12 months','人民币兑美元，近 12 个月'),d:LK('The video says the yuan rose more than 6%, to a four-year high. Market data: about +6% over the 12 months to October, and nearly +5% in 2026 up to early December.','视频说人民币涨了 6% 以上，创 4 年新高。市场数据：截至 10 月的 12 个月约涨 6%，2026 年初到 12 月初涨了近 5%。')},
+ {k:'ytd',g:'ex',v:22.7,n:LK('Exports, Jan–Oct 2026 (in dollars)','出口，2026 年 1–10 月（美元计）'),d:LK('Year-on-year growth in the first ten months, as cited in the video.','前 10 个月的同比增速，视频引用的数字。')},
+ {k:'oct',g:'ex',v:35.2,n:LK('Exports, October 2026','出口，2026 年 10 月'),d:LK('US$412.3 billion, up 35.2% on a year earlier; the second month in a row above 35%.','4123.3 亿美元，同比增长 35.2%，连续两个月增速在 35% 以上。')},
+ {k:'sur',g:'su',v:8.1,n:LK('Trade surplus, Jan–Oct','贸易顺差，1–10 月'),d:LK('US$1.04 trillion, 8.1% more than a year earlier.','1.04 万亿美元，比去年同期多 8.1%。')},
+ {k:'txt',g:'tx',v:-8,n:LK('What the textbook expects for exports','教科书预期的出口'),d:LK('Illustrative: the standard argument says a stronger currency makes exports dearer, so they shrink. The bar has no value.','示意：标准说法是本币升值让出口变贵，所以出口会萎缩。这根柱子不代表具体数值。')}];
+const COL={fx:'var(--gold)',ex:'var(--red)',su:'var(--teal)',tx:'transparent'};
+function chart1(w){if(!w)return;const el=$('chart1');el.innerHTML='';const nar=w<640,lw=nar?0:290,rh=nar?72:42,h=S1.length*rh+26;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([-12,40],[lw+4,w-56]);
+ svg.append('g').attr('class','ax').attr('transform',`translate(0,${h-22})`).call(d3.axisBottom(x).tickValues([0,10,20,30,40]).tickFormat(d=>d+'%').tickSizeOuter(0));
+ svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',0).attr('y2',h-22).style('stroke','var(--mute)');
+ const by=nar?40:10,bh=nar?18:20;
+ const g=svg.selectAll('g.r').data(S1).join('g').attr('class','r').attr('transform',(d,i)=>`translate(0,${i*rh})`);
+ E2H.bind(g.append('rect').attr('x',d=>x(Math.min(0,d.v))).attr('y',by).attr('height',bh).attr('width',d=>Math.abs(x(d.v)-x(0))).attr('rx',3)
+   .style('fill',d=>COL[d.g]).style('stroke',d=>d.g==='tx'?'var(--mute)':'none').style('stroke-dasharray','4 3'),
+  d=>`<b>${TB(d.n)}</b><br>${d.g==='tx'?LB('Expected: down','预期：下降'):fmt(d.v)}<br>${TB(d.d)}`,{links:d=>d.k==='rmb'?[ORIG,[LK('Yicai: yuan at a 4.5-year high','第一财经：人民币创 4 年半新高'),'https://www.yicaiglobal.com/news/chinese-yuan-strengthens-against-us-dollar-to-hit-45-year-high','yicaiglobal.com']]:[ORIG,IN(LK('This page: the hidden assumption','本页：那个隐藏前提'),'#s1-more')]});
+ rowLabels(g,nar,w,lw,by,bh);
+ halo(g.append('text')).attr('x',d=>d.v<0?x(d.v)-6:x(d.v)+6).attr('y',by+bh/2+4).attr('text-anchor',d=>d.v<0?'end':'start').attr('font-size',13).attr('font-weight',600)
+  .text(d=>d.g==='tx'?L('down?','下降？'):fmt(d.v));}
+watch($('chart1'),chart1);
+
+/* ---------- 2. what China buys and sells ---------- */
+const IMP=[{k:'oil',v:11.5,c:'var(--ink)',n:LK('Crude oil','原油'),d:LK('About 2.12 trillion yuan in 2025, per the video.','视频说 2025 年约 2.12 万亿元。')},
+ {k:'ore',v:10.5,c:'var(--gold)',n:LK('Metal ores (iron, copper…)','金属矿砂（铁、铜等）'),d:LK('About 2 trillion yuan in 2025, per the video.','视频说 2025 年约 2 万亿元。')},
+ {k:'agr',v:8,c:'var(--teal)',n:LK('Farm products','农产品'),d:LK('About 8% of imports, per the video.','视频说约占进口的 8%。')},
+ {k:'oth',v:70,c:'var(--bg3)',n:LK('Everything else','其他'),d:LK('The rest of 2025 imports, which totalled 18.48 trillion yuan.','2025 年其余的进口，进口总额为 18.48 万亿元。')}];
+const EXK=[{k:'int',c:'var(--red)',n:LK('Intermediate goods','中间品')},{k:'cap',c:'var(--gold)',n:LK('Capital goods','资本品')},{k:'con',c:'var(--teal)',n:LK('Consumer goods','消费品')}];
+const EXP=[{y:LK('2017','2017'),p:[41.7,21.2,37.2]},{y:LK('2024','2024'),p:[45.4,20,34.6]},{y:LK('2025 Q1–Q3','2025 前三季度'),p:[47.4,20.1,32.5]}];
+function chart2(w){if(!w)return;const el=$('chart2');el.innerHTML='';const nar=w<640,lw=nar?0:150,bh=24,gap=nar?40:12;
+ const rows=[{t:'imp',y:LK('2025 imports','2025 年进口'),segs:IMP.map(s=>({...s,row:'imp'}))},...EXP.map((r,i)=>({t:'exp',y:r.y,segs:EXK.map((s,j)=>({...s,v:r.p[j],row:T(r.y)}))}))];
+ const head=26,h=head+bh+gap+30+rows.length*(bh+gap)+4;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([0,100],[lw,w-2]);
+ const title=(y,s)=>svg.append('text').attr('x',0).attr('y',y).attr('font-size',14).attr('font-weight',700).text(s);
+ title(16,L('What China buys: share of 2025 imports','中国买什么：2025 年进口构成'));
+ title(head+bh+gap+20,L('What China sells: share of exports','中国卖什么：出口构成'));
+ rows.forEach((r,i)=>{const y0=i===0?head+(nar?20:0):head+bh+gap+30+(i-1)*(bh+gap)+(nar?20:0)+ (i>0?0:0);
+  const yy=i===0?head+(nar?18:4):head+bh+gap+30+(i-1)*(bh+gap)+(nar?18:4);
+  svg.append('text').attr('x',nar?0:lw-10).attr('y',nar?yy-6:yy+bh/2+4).attr('text-anchor',nar?'start':'end').attr('font-size',13).text(T(r.y));
+  let acc=0;const segs=r.segs.map(s=>{const o={...s,x0:acc};acc+=s.v;return o;});
+  const g=svg.append('g');
+  E2H.bind(g.selectAll('rect').data(segs).join('rect').attr('x',d=>x(d.x0)).attr('y',yy).attr('height',bh).attr('width',d=>Math.max(0,x(d.x0+d.v)-x(d.x0)-1)).style('fill',d=>d.c),
+   d=>`<b>${TB(d.n)}</b> · ${d.row==='imp'?L('2025 imports','2025 年进口'):d.row}<br>${d.v}%${d.d?'<br>'+TB(d.d):''}`,{links:d=>d.row==='imp'?[ORIG,[LK('Xinhua: 2025 trade figures','新华社：2025 年外贸数据'),'https://www.gov.cn/lianbo/202601/content_7054764.htm','gov.cn']]:[[LK('China Daily: export composition','《中国日报》：出口构成'),'https://www.chinadaily.com.cn/a/202511/24/WS6923b3e2a310d6866eb2b00f.html','chinadaily.com.cn'],ORIG]});
+  g.selectAll('text').data(segs.filter(d=>x(d.x0+d.v)-x(d.x0)>38)).join('text').attr('x',d=>x(d.x0)+6).attr('y',yy+bh/2+4).attr('font-size',12).attr('font-weight',600)
+   .style('fill',d=>d.k==='oth'?'var(--ink)':'var(--bg)').style('pointer-events','none').text(d=>d.v+'%');});
+ const lg=document.createElement('div');lg.className='legend';
+ lg.innerHTML=[...IMP,...EXK].map(s=>`<span><i style="background:${s.c}"></i>${T(s.n)}</span>`).join('');el.appendChild(lg);}
+watch($('chart2'),chart2);
+
+/* ---------- 3. the mechanism, with a simulator ---------- */
+const P0={a:6,m:40,s:30};const P={...P0};let mine=false;
+function vals(){const a=P.a/100,m=P.m/100,s=P.s/100;return [
+ {k:'home',c:'var(--mute)',v:P.a,n:LK('Product made only from home inputs: dollar price','全部用国内投入的产品：美元售价'),d:LK('The textbook case: every cost rises with the yuan, so the dollar price rises by the full appreciation.','教科书的情形：所有成本都随人民币上涨，美元售价涨幅等于升值幅度。')},
+ {k:'mix',c:'var(--red)',v:(1-m)*P.a,n:LK(`Product with ${P.m}% imported inputs: dollar price`,`进口投入占 ${P.m}% 的产品：美元售价`),d:LK('Only the home-made share of the cost rises in dollars; imported inputs are already priced in dollars.','只有国内成本那部分按美元算变贵了；进口投入本来就按美元计价。')},
+ {k:'inp',c:'var(--teal)',v:-(a/(1+a))*100,n:LK('Imported inputs, counted in yuan','进口投入：按人民币计'),d:LK('The same dollar price now costs fewer yuan, so the inputs get cheaper for Chinese producers.','同样的美元价格，现在花的人民币更少，中国生产者的投入就变便宜了。')},
+ {k:'west',c:'var(--gold)',v:s*(1-m)*P.a,n:LK(`Western factory, ${P.s}% Chinese parts: costs`,`中国零部件占 ${P.s}% 的西方工厂：成本`),d:LK('The Chinese parts it buys get dearer in dollars, so part of the increase lands on it.','它买的中国零部件按美元算变贵了，一部分涨价落到它头上。')}];}
+function chart3(w){if(!w)return;const el=$('chart3');el.innerHTML='';const V=vals(),nar=w<640,lw=nar?0:Math.min(400,w*.4),rh=nar?72:44,h=V.length*rh+26;
+ $('s3mode').innerHTML=mine?LB(`Your numbers: yuan +${P.a}%, ${P.m}% imported, ${P.s}% Chinese parts`,`你的数值：人民币升值 ${P.a}%，进口占 ${P.m}%，中国零部件占 ${P.s}%`):LB(`Preset: yuan +${P.a}%, ${P.m}% of costs imported, Western factory ${P.s}% Chinese parts. Change them in the fold below.`,`预设：人民币升值 ${P.a}%，成本中进口占 ${P.m}%，西方工厂中国零部件占 ${P.s}%。可以在下方折叠区里修改。`);
+ const lim=Math.max(8,P.a+1);const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([-lim,lim],[lw+40,w-50]);
+ svg.append('g').attr('class','ax').attr('transform',`translate(0,${h-22})`).call(d3.axisBottom(x).ticks(nar?5:9).tickFormat(d=>d+'%').tickSizeOuter(0));
+ svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',0).attr('y2',h-22).style('stroke','var(--mute)');
+ const by=nar?40:11,bh=nar?18:20;
+ const g=svg.selectAll('g.r').data(V).join('g').attr('transform',(d,i)=>`translate(0,${i*rh})`);
+ E2H.bind(g.append('rect').attr('x',d=>x(Math.min(0,d.v))).attr('y',by).attr('height',bh).attr('width',d=>Math.abs(x(d.v)-x(0))).attr('rx',3).style('fill',d=>d.c),
+  d=>`<b>${TB(d.n)}</b><br>${fmt(Math.round(d.v*10)/10)}<br>${TB(d.d)}`,{links:()=>[IN(LK('This page: change the numbers','本页：改数字'),'#sim'),ORIG]});
+ rowLabels(g,nar,w,lw,by,bh);
+ halo(g.append('text')).attr('x',d=>d.v<0?x(d.v)-6:x(d.v)+6).attr('y',by+bh/2+4).attr('text-anchor',d=>d.v<0?'end':'start').attr('font-size',13).attr('font-weight',600).text(d=>fmt(Math.round(d.v*10)/10));}
+const ro3=watch($('chart3'),chart3);
+function syncCtl(){$('va').textContent=P.a+'%';$('vm').textContent=P.m+'%';$('vs').textContent=P.s+'%';$('ra').value=P.a;$('rm').value=P.m;$('rs').value=P.s;}
+[['ra','a'],['rm','m'],['rs','s']].forEach(([id,k])=>$(id).addEventListener('input',e=>{P[k]=+e.target.value;mine=true;syncCtl();chart3($('chart3').clientWidth);}));
+$('reset').addEventListener('click',()=>{Object.assign(P,P0);mine=false;syncCtl();chart3($('chart3').clientWidth);});
+syncCtl();
+
+/* ---------- 4. the structure map ---------- */
+const NODES=[
+ {k:'raw',n:LK('World commodity markets','全球大宗商品市场'),s:LK('Oil, ore, copper, soybeans, gas, priced in dollars','原油、矿石、铜、大豆、天然气，以美元计价'),d:LK('China is one of the largest buyers of each. When the yuan rises, the same dollar price costs fewer yuan.','这些商品中国都是头号买家之一。人民币升值后，同样的美元价格花的人民币更少。')},
+ {k:'cn',n:LK("China's integrated supply chain",'中国一体化的供应链'),s:LK('Raw materials bought in, parts made at home','买进原料，零部件在国内配齐'),d:LK('The video says China’s domestic chain is integrated, so its costs depend mainly on domestic prices and imported raw materials.','视频说中国国内供应链是一体化的，成本主要取决于国内价格和进口原材料。')},
+ {k:'west',n:LK('Western manufacturers','西方制造商'),s:LK('Rely heavily on Chinese parts and components','严重依赖中国的零部件'),d:LK('Their costs move with the price of Chinese intermediate goods, so a stronger yuan raises them.','它们的成本跟着中国中间品的价格走，所以人民币升值会推高它们的成本。')},
+ {k:'buy',n:LK('Final buyers','最终买家'),s:LK('Households and firms everywhere','各地的家庭和企业'),d:LK('Where the finished goods end up.','成品的最终去处。')}];
+const EDGES=[
+ {f:'raw',t:'cn',flow:LK('raw materials','原材料'),cost:LK('cheaper in yuan','按人民币算更便宜'),e:'down'},
+ {f:'cn',t:'west',flow:LK('parts, semi-finished goods','零部件、半成品'),cost:LK('dearer in their currency','按对方货币算更贵'),e:'up'},
+ {f:'west',t:'buy',flow:LK('finished goods','成品'),cost:LK('cost pressure passed on','成本压力往下传'),e:'up'}];
+const BYPASS={flow:LK('China also sells consumer goods straight to final buyers, about a third of its exports.','中国也直接向最终买家卖消费品，约占出口的三分之一。'),cost:LK('For these, only the home-made share of the cost gets dearer in dollars.','这部分商品，只有国内成本那部分按美元算变贵。'),e:'mid'};
+let lens='flow';
+function drawMap(){const el=$('map');el.innerHTML='';const wrap=d3.select(el).append('div').attr('class','map');
+ const items=[];NODES.forEach((n,i)=>{items.push({type:'n',...n});if(EDGES[i])items.push({type:'e',...EDGES[i]});});
+ const sel=wrap.selectAll('div.it').data(items).join('div').attr('class',d=>d.type==='n'?'nd':'ed'+(lens==='cost'?' '+d.e:''))
+  .html(d=>d.type==='n'?`<b>${T(d.n)}</b><small>${T(d.s)}</small>`:`<div class="lb">${T(lens==='flow'?d.flow:d.cost)}</div><div class="ar"></div>`);
+ E2H.bind(sel,d=>d.type==='n'?`<b>${TB(d.n)}</b><br>${TB(d.d)}`:`<b>${TB(d.flow)}</b><br>${LB('When the yuan rises: ','人民币升值时：')}${TB(d.cost)}`,{links:()=>[IN(LK('This page: the mechanism','本页：机制'),'#s3'),ORIG]});
+ const bp=d3.select(el).append('div').attr('class','bypass'+(lens==='cost'?' mid':'')).datum(BYPASS).html(`<span class="lb">${T(lens==='flow'?BYPASS.flow:BYPASS.cost)}</span>`);
+ E2H.bind(bp,d=>`${TB(d.flow)}<br>${TB(d.cost)}`,{links:()=>[[LK('China Daily: export composition','《中国日报》：出口构成'),'https://www.chinadaily.com.cn/a/202511/24/WS6923b3e2a310d6866eb2b00f.html','chinadaily.com.cn']]});}
+document.querySelectorAll('[data-lens]').forEach(b=>b.addEventListener('click',()=>{lens=b.dataset.lens;document.querySelectorAll('[data-lens]').forEach(x=>x.classList.toggle('on',x===b));drawMap();}));
+drawMap();
+
+/* ---------- 5. an asymmetric J-curve (illustrative) ---------- */
+const JC=[0,.25,.4,.3,.05,-.2,-.4,-.55,-.7,-.8,-.9,-.95,-1];
+function chart5(w){if(!w)return;const el=$('chart5');el.innerHTML='';const nar=w<640,h=nar?230:260,ml=nar?8:40,mb=40;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([0,12],[ml,w-10]),y=d3.scaleLinear([-1.15,.6],[h-mb,10]);
+ svg.append('g').attr('class','ax').attr('transform',`translate(0,${h-mb})`).call(d3.axisBottom(x).ticks(nar?6:12).tickSizeOuter(0));
+ svg.append('text').attr('x',w-10).attr('y',h-6).attr('text-anchor','end').attr('font-size',12).style('fill','var(--mute)').text(L('quarters after the dollar rises 1%','美元升值 1% 之后的季度数'));
+ svg.append('line').attr('x1',ml).attr('x2',w-10).attr('y1',y(0)).attr('y2',y(0)).style('stroke','var(--mute)').style('stroke-dasharray','3 3');
+ halo(svg.append('text').attr('x',w-12).attr('y',y(0)-6).attr('text-anchor','end').attr('font-size',12).style('fill','var(--mute)')).text(L('trade balance unchanged','贸易差额不变'));
+ svg.append('path').datum(JC).attr('d',d3.line((d,i)=>x(i),d=>y(d)).curve(d3.curveMonotoneX)).style('fill','none').style('stroke','var(--red)').style('stroke-width',3);
+ E2H.bind(svg.selectAll('circle').data(JC.map((v,i)=>({i,v}))).join('circle').attr('cx',d=>x(d.i)).attr('cy',d=>y(d.v)).attr('r',nar?7:6).style('fill','var(--bg)').style('stroke','var(--red)').style('stroke-width',2),
+  d=>`<b>${LB(`Quarter ${d.i}`,`第 ${d.i} 个季度`)}</b><br>${d.v>0?LB('Briefly better than before','暂时比之前好'):d.v<0?LB('Worse than before, and still worsening','比之前差，而且还在变差'):LB('Back where it started','回到起点')}<br>${LB('Illustrative shape, not an estimate.','示意形状，不是估计值。')}`,
+  {links:()=>[[LK('Nasir and Leung (2021)','Nasir 与 Leung（2021）'),'https://eprints.leedsbeckett.ac.uk/id/eprint/6778','leedsbeckett.ac.uk'],IN(LK('This page: the two studies','本页：两项研究'),'#s5-more')]});
+ svg.append('text').attr('x',x(2)).attr('y',y(.4)-12).attr('text-anchor','middle').attr('font-size',12.5).attr('font-weight',600).text(L('improves for a while','先改善一阵'));
+ svg.append('text').attr('x',x(nar?8.5:9)).attr('y',y(-.8)+(nar?30:28)).attr('text-anchor','middle').attr('font-size',12.5).attr('font-weight',600).text(L('then keeps worsening','然后持续恶化'));}
+watch($('chart5'),chart5);
+
+/* ---------- 6. the scapegoat timeline ---------- */
+const LANES={home:{c:'var(--ink)',n:LK('Inside Western economies','西方经济内部')},out:{c:'var(--red)',n:LK('Blamed on an outsider (as the video tells it)','推给外部（按视频的说法）')}};
+const TL=[
+ {l:'home',a:1970,b:1980,n:LK('Western manufacturing crisis','西方制造业危机'),d:LK('The video dates the first wave of trouble to the 1970s.','视频把第一波困境放在 1970 年代。')},
+ {l:'out',a:1980,b:1990,n:LK('The “Japan threat”','“日本威胁”'),d:LK('In the 1980s the outsider was Japan.','1980 年代的外部替罪羊是日本。')},
+ {l:'out',a:1985,b:1985,n:LK('Plaza Accord: the dollar is pushed down, the yen up','广场协议：压低美元，推高日元'),d:LK('Signed in September 1985. The video tells the story as one about the 1990s, when Japan slowed.','1985 年 9 月签署。视频把这个故事讲成 90 年代的事，那时日本经济放缓。'),k:'plaza'},
+ {l:'home',a:1987,b:1987,n:LK('Lash and Urry: The End of Organized Capitalism','Lash 与 Urry：《有组织资本主义的终结》'),d:LK('The book the video cites for its diagnosis.','视频用来支撑其诊断的那本书。'),k:'orgcap'},
+ {l:'home',a:1980,b:2026,n:LK('Profits fall: production moves abroad, capital into finance','利润率下降：生产外迁，资本转向金融'),d:LK('The video’s root cause: an internal drive of capital, which governments could have limited but didn’t.','视频认为的根本原因：资本的内生动力，政府本可以限制却没有。'),k:'finz'},
+ {l:'out',a:2000,b:2016,n:LK('The “China shock”','“中国冲击”'),d:LK('Approximate years: the wave of import competition from China studied by economists.','大致年份：经济学家研究过的那一波来自中国的进口竞争。'),k:'chinashock'},
+ {l:'out',a:2023,b:2026,n:LK('“China shock 2.0”, calls for a “Plaza Accord 2.0”','“中国冲击 2.0”，喊着要“广场协议 2.0”'),d:LK('Today’s version, in the video’s telling.','视频所说的今天的版本。'),k:'plaza2'}];
+function chart6(w){if(!w)return;const el=$('chart6');el.innerHTML='';const nar=w<700,lw=nar?0:Math.min(420,w*.42),rh=nar?66:38,h=TL.length*rh+28;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([1965,2030],[lw+4,w-8]);
+ svg.append('g').attr('class','ax').attr('transform',`translate(0,${h-22})`).call(d3.axisBottom(x).tickValues(nar?[1970,1990,2010,2026]:[1970,1980,1990,2000,2010,2020,2026]).tickFormat(d3.format('d')).tickSizeOuter(0));
+ const by=nar?38:10,bh=nar?14:18;
+ const g=svg.selectAll('g.r').data(TL).join('g').attr('transform',(d,i)=>`translate(0,${i*rh})`);
+ const mk=g.filter(d=>d.a!==d.b).append('rect').attr('x',d=>x(d.a)).attr('width',d=>x(d.b)-x(d.a)).attr('y',by).attr('height',bh).attr('rx',3).style('fill',d=>LANES[d.l].c).style('opacity',d=>d.l==='home'?.85:1);
+ const pt=g.filter(d=>d.a===d.b).append('path').attr('d',d=>d3.symbol(d3.symbolDiamond,nar?170:150)()).attr('transform',d=>`translate(${x(d.a)},${by+bh/2})`).style('fill',d=>LANES[d.l].c);
+ const card=d=>`<b>${TB(d.n)}</b><br>${d.a===d.b?d.a:d.a+'–'+d.b} · ${TB(LANES[d.l].n)}<br>${TB(d.d)}`;
+ const lk=d=>[ORIG,IN(LK('This page: organized vs disorganized','本页：有组织与无组织'),'#s6-more')];
+ E2H.bind(mk,card,{links:lk});E2H.bind(pt,card,{links:lk});
+ rowLabels(g,nar,w,lw,by,bh,13);
+ $('leg6').innerHTML=Object.values(LANES).map(s=>`<span><i style="background:${s.c}"></i>${T(s.n)}</span>`).join('');}
+watch($('chart6'),chart6);
+
+/* ---------- 7. Japan, Q3 2026 ---------- */
+const JP=[
+ {k:'exp',n:LK('Exports','出口'),p:-0.2,r:-0.9,u:'%'},
+ {k:'imp',n:LK('Imports','进口'),p:2.5,r:2.5,u:'%'},
+ {k:'gdp',n:LK('Real GDP','实际 GDP'),p:-0.02,r:-0.2,u:'%'},
+ {k:'ext',n:LK('Contribution of external demand','外需贡献'),p:-0.6,r:null,u:' pp'}];
+const VER={p:{c:'var(--gold)',n:LK('Preliminary, 16 Nov (used in the video)','初值，11 月 16 日（视频所用）')},r:{c:'var(--red)',n:LK('Revised, 8 Dec','修正值，12 月 8 日')}};
+function chart7(w){if(!w)return;const el=$('chart7');el.innerHTML='';const nar=w<640,lw=nar?0:230,rh=nar?66:52,h=JP.length*rh+26;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([-1.2,3],[lw+40,w-60]);
+ svg.append('g').attr('class','ax').attr('transform',`translate(0,${h-22})`).call(d3.axisBottom(x).tickValues([-1,0,1,2,3]).tickFormat(d=>d+'%').tickSizeOuter(0));
+ svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',0).attr('y2',h-22).style('stroke','var(--mute)');
+ const g=svg.selectAll('g.r').data(JP).join('g').attr('transform',(d,i)=>`translate(0,${i*rh})`);
+ halo(g.append('text').attr('x',nar?4:lw-10).attr('y',nar?16:24).attr('text-anchor',nar?'start':'end').attr('font-size',13.5)).text(d=>T(d.n));
+ const bars=JP.flatMap((d,i)=>['p','r'].filter(v=>d[v]!=null).map((v,j)=>({...d,ver:v,val:d[v],i,j})));
+ const y0=nar?24:8,bh=nar?14:16;
+ E2H.bind(svg.selectAll('rect.b').data(bars).join('rect').attr('class','b').attr('x',d=>x(Math.min(0,d.val))).attr('y',d=>d.i*rh+y0+d.j*(bh+3)).attr('height',bh).attr('width',d=>Math.max(2,Math.abs(x(d.val)-x(0)))).attr('rx',2).style('fill',d=>VER[d.ver].c),
+  d=>`<b>${TB(d.n)}</b> · ${TB(VER[d.ver].n)}<br>${fmt(d.val,d.u)} ${LB('quarter on quarter','环比')}`,{links:d=>d.ver==='r'?[[LK('Kyodo: GDP revised to −0.8% annualized','共同社：GDP 修正为年率 −0.8%'),'https://kumanichi.com/articles/2066252','kumanichi.com']]:[[LK('Monex: preliminary GDP','Monex：GDP 初值'),'https://media.monex.co.jp/articles/-/30519','monex.co.jp'],ORIG]});
+ halo(svg.selectAll('text.v').data(bars).join('text')).attr('class','v').attr('x',d=>d.val<0?x(d.val)-5:x(d.val)+5).attr('y',d=>d.i*rh+y0+d.j*(bh+3)+bh-3).attr('text-anchor',d=>d.val<0?'end':'start').attr('font-size',12).text(d=>fmt(d.val,d.u));
+ $('leg7').innerHTML=Object.values(VER).map(s=>`<span><i style="background:${s.c}"></i>${T(s.n)}</span>`).join('');}
+watch($('chart7'),chart7);
+
+/* mobile table labels */
+const COLS={studies:[L('Study','研究'),L('Data','数据'),L('Finding','发现')],orgtbl:[L('Who','谁'),L('Organized (before)','有组织（以前）'),L('Disorganized (after)','无组织（后来）')],views:[L('Question','问题'),L('The video','视频的看法'),L('Other views','其他看法')]};
+Object.entries(COLS).forEach(([id,c])=>document.querySelectorAll(`#${id} tbody tr`).forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=c[i])));
+
+E2H.init({article:'rmb-exports',gloss:{
+ plaza2:{t:LK('“Plaza Accord 2.0”','“广场协议 2.0”'),b:LK('Shorthand for a hoped-for coordinated deal to push the dollar down and other currencies, above all the yuan, up, modelled on the 1985 Plaza Accord. The video says some Western politicians and academics have floated forcing such a deal on China, and calls the idea political theatre.','指仿照 1985 年广场协议、协调压低美元并推高其他货币（首先是人民币）的设想。视频说一些西方政客和学者提出要逼中国签这样的协议，并称之为政治表演。'),l:[ORIG,[LK('This page: the 1985 original','本页：1985 年的原版'),'#s6',HERE]]},
+ rmb:{t:LK('How much the yuan rose','人民币涨了多少'),b:LK('The video puts it as one yuan going from about 0.14 to about 0.15 US dollars, a gain of more than 6% and a four-year high. Market reports agree on the direction: nearly 5% in 2026 to early December, the strongest in about four and a half years, and a little over 6% in the twelve months to October.','视频的说法是 1 元人民币从约 0.14 美元涨到约 0.15 美元，涨幅超过 6%，创 4 年新高。市场报道方向一致：2026 年初到 12 月初涨了近 5%，为约 4 年半以来最强；截至 10 月的 12 个月涨了 6% 多一点。'),l:[[LK('Yicai: yuan at a 4.5-year high','第一财经：人民币创 4 年半新高'),'https://www.yicaiglobal.com/news/chinese-yuan-strengthens-against-us-dollar-to-hit-45-year-high','yicaiglobal.com'],[LK('Trading Economics: yuan news','Trading Economics：人民币动态'),'https://tradingeconomics.com/china/currency/news/591001','tradingeconomics.com'],ORIG]},
+ hedge:{t:LK('Currency hedging','外汇套保'),b:LK('Exporters lock in future exchange rates with forwards or options, so a currency move doesn’t wipe out a contract’s margin. The video mentions that this is routine for Chinese exporters, then sets it aside to make a deeper argument.','出口商用远期或期权锁定未来的汇率，这样汇率波动不会吃掉合同的利润。视频提到这是中国外贸企业的常规操作，然后把它放在一边，去讲更深一层的道理。'),l:[ORIG,[LK('This page: the hidden assumption','本页：那个隐藏前提'),'#s1-more',HERE]]},
+ intermediate:{t:LK('Intermediate goods','中间品'),b:LK('Goods used as inputs by other producers, such as parts, components and semi-finished materials, rather than sold to consumers. Their share of China’s exports rose from 41.7% in 2017 to 45.4% in 2024 and 47.4% in the first three quarters of 2025; customs said it passed half in the first three quarters of 2026.','作为其他生产者投入品的商品，比如零部件、组件和半成品，而不是直接卖给消费者的东西。中间品占中国出口的比重从 2017 年的 41.7% 升到 2024 年的 45.4%，2025 年前三季度达到 47.4%；海关说 2026 年前三季度已超过一半。'),l:[[LK('China Daily: export composition','《中国日报》：出口构成'),'https://www.chinadaily.com.cn/a/202511/24/WS6923b3e2a310d6866eb2b00f.html','chinadaily.com.cn'],[LK('China News: Q1–Q3 2026','中新网：2026 年前三季度'),'https://www.chinanews.com.cn/cj/2026/10-15/10715042.shtml','chinanews.com.cn'],ORIG]},
+ catl:{t:LK('The battery example','电池的例子'),b:LK('The video says components such as the cathode, anode, separator and electrolyte usually make up more than half of a battery’s material costs, and that the lithium, nickel, copper and graphite behind them are imported or priced globally. That, it says, is why even CATL complains about raw-material prices.','视频说，阴极、阳极、隔膜、电解液等组件通常占电池材料成本的一半以上，而它们背后的锂、镍、铜、石墨要么进口，要么全球定价。视频说这就是连宁德时代都抱怨原材料涨价的原因。'),l:[ORIG,[LK('This page: battery detail','本页：电池的细节'),'#s2-more',HERE]]},
+ usdpricing:{t:LK('Dollar-priced commodities','美元计价的大宗商品'),b:LK('Crude oil, iron ore, copper, soybeans and gas trade internationally in dollars. When the yuan rises, the same dollar price costs fewer yuan. China’s goods imports in 2025 totalled 18.48 trillion yuan, a record, according to customs.','原油、铁矿石、铜、大豆和天然气在国际上都以美元交易。人民币升值时，同样的美元价格花的人民币更少。据海关数据，2025 年中国货物进口 18.48 万亿元，创历史新高。'),l:[[LK('Xinhua: 2025 trade figures','新华社：2025 年外贸数据'),'https://www.gov.cn/lianbo/202601/content_7054764.htm','gov.cn'],ORIG]},
+ huang:{t:LK('Jensen Huang in Congress','黄仁勋在国会'),b:LK('Nvidia’s chief executive spent a long closed-door session with House committees and then testified publicly before the Senate Banking Committee on 3 December 2026, on export controls among other things. Coverage of the hearings reports that he talked about decoupling from China; the video says its English clip comes from his congressional testimony.','英伟达首席执行官先在众议院委员会接受了长时间的闭门问询，随后于 2026 年 12 月 3 日在参议院银行委员会公开作证，内容包括出口管制等。报道称他在听证中谈到与中国脱钩；视频说它播放的英文片段出自他在国会的作证。'),l:[[LK('HotHardware: what Huang told Congress','HotHardware：黄仁勋对国会说了什么'),'https://hothardware.com/news/what-nvidia-ceo-huang-told-congress-about-china-chips-and-spy-claims','hothardware.com'],[LK('Wccftech: hearing coverage','Wccftech：听证会报道'),'https://wccftech.com/elizabeth-warren-says-its-time-to-break-up-nvidia-if-it-thinks-it-has-become-too-big-as-jensen-huang-says-he-believes-megaspeed-did-not-divert-gpus-to-china/','wccftech.com'],[LK('This page: the clip','本页：片段内容'),'#s4-more',HERE]]},
+ decouple:{t:LK('Decoupling','脱钩'),b:LK('Cutting the economic ties between the US and China, in supply chains, investment and technology. The video uses Huang’s warning to argue that whoever controls supply chains holds the leverage.','切断中美之间在供应链、投资和技术上的经济联系。视频用黄仁勋的警告来说明：谁掌控产业链，谁就有筹码。'),l:[ORIG,[LK('This page: the clip','本页：片段内容'),'#s4-more',HERE]]},
+ jcurve:{t:LK('J-curve','J 曲线'),b:LK('The textbook pattern after a currency falls: the trade balance first gets worse, because import bills rise before volumes adjust, and then gets better, tracing a J. Nasir and Leung find the US version is asymmetric, and the video reads it as showing that the exchange rate’s effect is unstable in direction.','货币贬值后的教科书模式：贸易差额先变差（进口账单先涨，数量还来不及调整），然后变好，画出一个 J 字。Nasir 和 Leung 发现美国的情况是不对称的，视频据此认为汇率的影响方向并不稳定。'),l:[[LK('Nasir and Leung (2021)','Nasir 与 Leung（2021）'),'https://eprints.leedsbeckett.ac.uk/id/eprint/6778','leedsbeckett.ac.uk'],[LK('This page: the two studies','本页：两项研究'),'#s5-more',HERE]]},
+ ca:{t:LK('Current account','经常账户'),b:LK('A country’s running account with the rest of the world: trade in goods and services plus income flows. By definition it equals national saving minus domestic investment, which is why many economists look at saving and investment, not just the exchange rate.','一个国家和世界其他地方之间的往来账：货物和服务贸易，加上收入往来。按定义它等于国民储蓄减去国内投资，所以很多经济学家看储蓄和投资，而不只看汇率。'),l:[[LK('VoxEU: global imbalances','VoxEU：全球失衡'),'https://cepr.org/voxeu/columns/global-imbalances-and-china-challenge','cepr.org'],ORIG]},
+ nasirj:{t:LK('Nasir and Jackson (2019)','Nasir 与 Jackson（2019）'),b:LK('“An inquiry into exchange rate misalignments as a cause of major global trade imbalances”, Journal of Economic Studies 46(4). A structural VAR on Q1 2000 to Q1 2016 data for major surplus and deficit economies found misalignment effects on the current account very mild and transitory, and different from country to country.','《汇率偏离是否是全球主要贸易失衡的原因》，发表于《经济学研究杂志》第 46 卷第 4 期。用 2000 年一季度到 2016 年一季度主要顺差和逆差经济体的数据做结构 VAR，发现汇率偏离对经常账户的影响很温和、很短暂，各国情况不同。'),l:[[LK('Author manuscript (Leeds Beckett)','作者手稿（利兹贝克特大学）'),'https://eprints.leedsbeckett.ac.uk/id/eprint/5268','leedsbeckett.ac.uk'],[LK('Journal page','期刊页面'),'https://emerald.com/insight/content/doi/10.1108/JES-03-2018-0102/full/html','emerald.com']]},
+ nasirl:{t:LK('Nasir and Leung (2021)','Nasir 与 Leung（2021）'),b:LK('“US trade deficit, a reality check”, The World Economy 44(3). A nonlinear ARDL model of US data from Q1 1994 to Q1 2018 found asymmetries in both the short and long run, an asymmetric J-curve, and that price stability, productivity, domestic saving and the fiscal deficit matter for the trade balance.','《美国贸易逆差：一次现实检验》，发表于 The World Economy 第 44 卷第 3 期。用 1994 年一季度到 2018 年一季度的美国数据做非线性 ARDL，发现短期和长期都不对称，呈不对称 J 曲线；物价稳定、生产率、国内储蓄和财政赤字对贸易差额很关键。'),l:[[LK('Author manuscript (Leeds Beckett)','作者手稿（利兹贝克特大学）'),'https://eprints.leedsbeckett.ac.uk/id/eprint/6778','leedsbeckett.ac.uk'],[LK('This page: the two studies','本页：两项研究'),'#s5-more',HERE]]},
+ plaza:{t:LK('Plaza Accord','广场协议'),b:LK('In September 1985 the finance ministers of five large economies, meeting at New York’s Plaza Hotel, agreed to push the dollar down. The yen rose sharply over the following years. The video places the story in the 1990s, the decade of Japan’s long slowdown; the accord itself dates from 1985.','1985 年 9 月，五个大经济体的财长在纽约广场饭店开会，同意压低美元。此后几年日元大幅升值。视频把这个故事放在 90 年代，那是日本长期放缓的十年；协议本身是 1985 年签的。'),l:[[LK('Wikipedia: Plaza Accord','维基百科：广场协议'),'https://en.wikipedia.org/wiki/Plaza_Accord','wikipedia.org'],ORIG]},
+ chinashock:{t:LK('The “China shock”','“中国冲击”'),b:LK('A term from research by David Autor, David Dorn and Gordon Hanson on US manufacturing job losses in places most exposed to Chinese import competition after China’s rise in world trade. “China shock 2.0” is the video’s name for the current wave of complaints.','出自 David Autor、David Dorn 和 Gordon Hanson 的研究，指中国在世界贸易中崛起后，受中国进口竞争冲击最大的美国地区制造业就业的流失。“中国冲击 2.0”是视频对当下这一波指责的说法。'),l:[[LK('NBER: The China Shock (2016)','NBER：《中国冲击》（2016）'),'https://www.nber.org/papers/w21906','nber.org'],ORIG]},
+ finz:{t:LK('Financialization','金融化'),b:LK('A shift of profits and investment away from making things and toward financial activity, with capital allocated mainly by expected financial return. The video uses it, with falling industrial profit rates, to explain why Western firms moved production abroad.','利润和投资从制造业转向金融活动，资本主要按预期的财务回报来配置。视频用它和工业利润率下降一起，解释西方企业为什么把生产搬到国外。'),l:[ORIG,[LK('This page: organized vs disorganized','本页：有组织与无组织'),'#s6-more',HERE]]},
+ orgcap:{t:LK('The End of Organized Capitalism','《有组织资本主义的终结》'),b:LK('A 1987 book by the sociologists Scott Lash and John Urry. Comparing Britain, the United States, France, West Germany and Sweden, it argued that the national system tying together big firms, banks, unions and the state was coming apart as production and capital went global.','社会学家 Scott Lash 和 John Urry 1987 年的著作。它比较了英国、美国、法国、西德和瑞典，认为随着生产和资本走向全球，把大企业、银行、工会和国家连在一起的国内体系正在瓦解。'),l:[[LK('Soundings: a review','Soundings：书评'),'https://muse.jhu.edu/article/590762','muse.jhu.edu'],[LK('This page: the table','本页：对照表'),'#s6-more',HERE]]},
+ japanq3:{t:LK('Japan’s third quarter of 2026','日本 2026 年三季度'),b:LK('The preliminary estimate (16 November) showed real GDP down 0.02% on the quarter, the first fall in four quarters, with exports down 0.2% and imports up 2.5% as Japan bought more US crude. The revision (8 December) cut GDP to −0.2%, or −0.8% annualized, with exports down 0.9%. The video uses the preliminary figures.','初值（11 月 16 日）显示实际 GDP 环比下降 0.02%，为 4 个季度以来首次负增长；出口下降 0.2%，进口因采购更多美国原油增长 2.5%。修正值（12 月 8 日）把 GDP 下调到环比 −0.2%，年率 −0.8%，出口下降 0.9%。视频用的是初值。'),l:[[LK('Kyodo: revised figures','共同社：修正值'),'https://kumanichi.com/articles/2066252','kumanichi.com'],[LK('Monex: preliminary figures','Monex：初值'),'https://media.monex.co.jp/articles/-/30519','monex.co.jp']]},
+ reer:{t:LK('Real effective exchange rate','实际有效汇率'),b:LK('The yuan’s value against a trade-weighted basket of partners’ currencies, adjusted for inflation. It can fall while the yuan rises against the dollar, if partners’ currencies rise faster or China’s prices rise more slowly. In 2025, for example, the yuan gained about 4% on the dollar but weakened against several key partners’ currencies.','人民币对按贸易加权的一篮子伙伴货币的价值，再扣除通胀影响。如果伙伴货币涨得更快，或者中国物价涨得更慢，即使人民币对美元升值，它也可能下降。比如 2025 年，人民币对美元涨了约 4%，对好几个主要伙伴的货币却走弱了。'),l:[[LK('PIIE: undervaluation estimate','PIIE：低估估计'),'https://www.piie.com/blogs/realtime-economics/2026/chinas-undervalued-currency-driving-its-trade-surplus-higher','piie.com'],[LK('Trading Economics: 2025 move','Trading Economics：2025 年走势'),'https://tradingeconomics.com/china/currency/news/513408','tradingeconomics.com']]},
+ piie:{t:LK('The undervaluation case','人民币低估的说法'),b:LK('A November 2026 post from the Peterson Institute for International Economics argues the yuan is undervalued by around 20% and that this is driving the surplus higher, and that the dollar rate alone hides the gap. CFR’s Brad Setser makes a similar case; other economists argue the currency matters less than saving and demand.','彼得森国际经济研究所 2026 年 11 月的文章认为人民币低估了约 20%，正在推高顺差，而只看对美元汇率会掩盖这个差距。美国外交关系委员会的 Brad Setser 也持类似观点；另一些经济学家则认为，汇率不如储蓄和需求重要。'),l:[[LK('PIIE: China’s undervalued currency','PIIE：人民币低估'),'https://www.piie.com/blogs/realtime-economics/2026/chinas-undervalued-currency-driving-its-trade-surplus-higher','piie.com'],[LK('CFR: Brad Setser','CFR：Brad Setser'),'https://www.cfr.org/articles/the-world-should-not-ignore-chinas-obviously-undervalued-currency','cfr.org'],[LK('Stanford SCCEI: other drivers','斯坦福 SCCEI：其他驱动因素'),'https://sccei.fsi.stanford.edu/node/39460','stanford.edu']]}
+}});
+}
+</script>
+</body>
+</html>
