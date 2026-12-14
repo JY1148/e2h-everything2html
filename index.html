@@ -19,139 +19,70 @@ window.__e2hRouted=go();addEventListener('hashchange',go);})();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0d0c11;--bg2:#15141b;--bg3:#1d1c25;--ink:#f4f1ea;--mute:#a29fae;--dim:#6f6c7b;--line:rgba(255,255,255,.09);--hot:#ffd21f;
+:root{color-scheme:dark;--bg:#0d0c11;--bg2:#15141b;--bg3:#1d1c25;--ink:#f4f1ea;--mute:#a29fae;--line:rgba(255,255,255,.09);--hot:#ffd21f;
  --acc-l2:#ffd21f;--fold-bg:#15141b;--hl-l2:rgba(255,210,31,.16);--mode-on-ink:#0d0c11}
 *{box-sizing:border-box;min-width:0}
 html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
-html[data-lang=bi] [lang=zh]{display:block;opacity:.78;font-size:.9em;margin-top:.2em}
-html[data-lang=bi] .chip [lang=zh],html[data-lang=bi] .kind [lang=zh],html[data-lang=bi] .go [lang=zh]{display:inline;margin:0 0 0 .4em;font-size:1em}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+html[data-lang=bi] [lang=zh]{display:block;opacity:.75;font-size:.9em;margin-top:.15em}
+html[data-lang=bi] .go [lang=zh],html[data-lang=bi] .lab [lang=zh]{display:inline;margin:0 0 0 .4em;font-size:1em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.w{max-width:1160px;margin:0 auto;padding:0 20px}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+.fx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 380px at 10% -8%,rgba(142,162,255,.16),transparent 70%),radial-gradient(520px 360px at 95% 0%,rgba(255,210,31,.10),transparent 70%)}
 
-/* backdrop: three soft glows and a faint grid */
-.fx{position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(600px 420px at 12% -6%,rgba(142,162,255,.20),transparent 70%),radial-gradient(520px 400px at 92% 8%,rgba(255,210,31,.13),transparent 70%),radial-gradient(700px 500px at 60% 110%,rgba(255,122,89,.12),transparent 70%)}
-.fx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;
- -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.6}
+.top{display:flex;align-items:center;gap:12px;height:68px;padding-right:110px}
+.logo{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#8ea2ff,#ffd21f 55%,#ff7a59);color:#0d0c11;font:700 14px/1 Inter,sans-serif;flex:none}
+.word{font-weight:600}.word small{color:var(--mute);font-weight:400;font-size:14px}
+h1{font-family:"Instrument Serif","Noto Serif SC",serif;font-weight:400;font-size:clamp(28px,4.2vw,44px);line-height:1.1;margin:10px 0 4px;letter-spacing:-.01em}
+html[data-lang=zh] h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(24px,3.6vw,38px)}
+.lead{color:var(--mute);margin:0;font-size:15.5px;max-width:64ch}
 
-.top{display:flex;align-items:center;gap:12px;height:68px}
-.logo{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#8ea2ff,#ffd21f 55%,#ff7a59);color:#0d0c11;font:700 15px/1 Inter,sans-serif;letter-spacing:-.02em}
-.word{font-weight:600;letter-spacing:.01em}.word span{color:var(--mute);font-weight:400}
+/* overview: one tile per topic, the count is the first thing you see */
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:22px 0 8px}
+.tile{--tc:#ffd21f;position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 16px;text-align:left;padding:18px 20px;border-radius:18px;
+ background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc)}
+.tile:hover,.tile:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--tc) 55%,transparent)}
+.tile:focus-visible{outline:2px solid var(--tc);outline-offset:2px}
+.tile .n{grid-row:span 2;font:400 64px/.85 "Instrument Serif",serif;color:var(--tc)}
+.tile .nm{font-size:17px;font-weight:700;line-height:1.25}
+.tile .u{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.ov{grid-template-columns:1fr;gap:8px;margin-top:16px}.tile{padding:12px 16px;gap:0 14px}.tile .n{font-size:44px}.tile .nm{font-size:15.5px}}
 
-.hero{padding:56px 20px 30px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:6px 12px;background:rgba(255,255,255,.03)}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--hot);box-shadow:0 0 12px var(--hot)}
-h1{font-family:"Instrument Serif","Noto Serif SC",serif;font-weight:400;font-size:clamp(46px,8.4vw,104px);line-height:.98;letter-spacing:-.02em;margin:22px 0 0}
-html[data-lang=zh] h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(40px,7.4vw,88px);line-height:1.1;letter-spacing:0}
-h1 em{font-style:italic;background:linear-gradient(90deg,#8ea2ff,#ffd21f 50%,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-lang=zh] h1 em{font-style:normal}
-.sub{font-size:clamp(16px,2vw,19px);color:var(--mute);max-width:62ch;margin:22px 0 0}
-.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:34px}
-.stat b{display:block;font:400 44px/1 "Instrument Serif",serif;color:var(--ink)}
-.stat span{font-size:13px;color:var(--mute)}
-.feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);font-size:14px;color:var(--ink)}
-.chip svg{width:16px;height:16px;color:var(--hot);flex:none}
+/* sections: a plain list of rows */
+.topic{--tc:#ffd21f;padding-top:40px;scroll-margin-top:12px}
+.th{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.th i{width:10px;height:10px;border-radius:50%;background:var(--tc);flex:none;align-self:center}
+.th h2{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.2}
+.th .ct{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.th + p{margin:8px 0 6px;color:var(--mute);font-size:14.5px;max-width:70ch}
+.row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:4px 16px;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .2s}
+.row:hover,.row:focus-visible{background:rgba(255,255,255,.03)}
+.row:focus-visible{outline:2px solid var(--tc);outline-offset:-2px;border-radius:8px}
+.ic{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--tc)}
+.ic svg{width:20px;height:20px}
+.row h3{margin:0;font-size:17.5px;line-height:1.3}
+.row p{margin:3px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+.lab{display:inline-block;font-size:12px;color:var(--mute);margin-top:4px}
+.go{font-size:14px;font-weight:600;color:var(--tc);white-space:nowrap}
+.go b{display:inline-block;transition:transform .2s}.row:hover .go b{transform:translateX(4px)}
+@media(max-width:600px){.row{grid-template-columns:36px 1fr;padding:14px 2px}.ic{width:36px;height:36px}.go{display:none}.row h3{font-size:16.5px}}
 
-.label{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:56px 0 16px}
-.label::after{content:"";flex:1;height:1px;background:var(--line)}
-
-/* cards */
-.card{--tc:#ffd21f;position:relative;display:flex;flex-direction:column;border-radius:20px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:color-mix(in srgb,var(--tc) 60%,transparent);box-shadow:0 18px 50px -12px color-mix(in srgb,var(--tc) 35%,transparent)}
-.card:focus-visible{outline:2px solid var(--tc);outline-offset:3px}
-.art{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111016}
-.art>svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s ease}
-.card:hover .art>svg{transform:scale(1.04)}
-.kind{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:14px;background:rgba(13,12,17,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12.5px;font-weight:600}
-.kind svg{width:14px;height:14px;color:var(--tc)}
-.num{position:absolute;right:14px;bottom:6px;font:400 54px/1 "Instrument Serif",serif;color:rgba(255,255,255,.85);text-shadow:0 2px 20px rgba(0,0,0,.5)}
-.body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1}
-.meta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
-.meta i{width:8px;height:8px;border-radius:50%;background:var(--tc)}
-.card h3{margin:0;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
-.card p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.6}
-.go{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--tc)}
-.go b{display:inline-block;transition:transform .2s}.card:hover .go b{transform:translateX(4px)}
-
-.feature{display:grid;grid-template-columns:1.25fr 1fr}
-.feature .art{aspect-ratio:auto;min-height:320px}
-.feature .body{padding:30px 32px;justify-content:center}
-.feature h3{font-size:clamp(26px,3.2vw,38px);line-height:1.12}
-.feature p{font-size:16px}
-.feature .num{font-size:90px}
-@media(max-width:780px){.feature{grid-template-columns:1fr}.feature .art{min-height:0;aspect-ratio:16/9}.feature .body{padding:20px}}
-
-.jump{display:flex;gap:8px;flex-wrap:wrap}
-.jump button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 14.5px/1 Inter,"Noto Sans SC",sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
-.jump button:hover{border-color:var(--tc);background:var(--bg3)}
-.jump button i{width:9px;height:9px;border-radius:50%;background:var(--tc)}
-.jump button small{color:var(--mute);font-size:12.5px}
-
-.topic{--tc:#ffd21f;padding-top:56px;scroll-margin-top:16px}
-.th{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:6px 18px;padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid var(--line)}
-.th .ix{font:400 64px/.8 "Instrument Serif",serif;color:var(--tc)}
-.th h2{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.15;letter-spacing:-.01em}
-.th p{margin:6px 0 0;color:var(--mute);font-size:15px;max-width:60ch}
-.th .ct{font-size:13px;color:var(--mute);white-space:nowrap;padding-bottom:4px}
-@media(max-width:560px){.th{grid-template-columns:auto 1fr}.th .ct{grid-column:1/-1}.th .ix{font-size:48px}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px}
-
-.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:860px){.how{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.how{grid-template-columns:1fr}}
-.step{padding:20px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
-.step b{display:block;font:400 36px/1 "Instrument Serif",serif;color:var(--hot);margin-bottom:10px}
-.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;font-size:14px;color:var(--mute)}
-
-footer{margin-top:80px;padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
-footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer{margin-top:64px;padding:26px 0 44px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-
-@media(prefers-reduced-motion:no-preference){.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="fx"></div>
-
-<header class="w top" id="home">
-  <span class="logo">e2h</span><span class="word">e2h <span>· everything2html</span></span>
+<header class="w">
+  <div class="top"><span class="logo">e2h</span><span class="word">e2h <small>· everything2html</small></span></div>
+  <h1><span lang="en">Read it closely, then play with it.</span><span lang="zh">细读一遍，再动手玩一遍。</span></h1>
+  <p class="lead"><span lang="en">Articles, podcasts and videos taken apart into interactive pages. Pick a topic.</span><span lang="zh">把值得细读的文章、播客和视频拆开，做成交互式页面。选一个主题开始。</span></p>
+  <nav class="ov" id="ov" aria-label="Topics"></nav>
 </header>
-
-<section class="w hero">
-  <div class="eyebrow rise"><i></i><span lang="en">Interactive close reading, in English and Chinese</span><span lang="zh">交互式细读 · 中英双语</span></div>
-  <h1 class="rise" style="animation-delay:.05s"><span lang="en">Read it closely. <em>Then play with it.</em></span><span lang="zh">细读一遍，<em>再动手玩一遍。</em></span></h1>
-  <p class="sub rise" style="animation-delay:.12s"><span lang="en">Articles, podcasts and videos worth a close read, taken apart into interactive pages: the argument up front, background on hover, charts you can poke, and links between pieces that talk about the same thing.</span><span lang="zh">把值得细读的文章、播客和视频拆开，做成交互式页面：论点放在最前面，背景知识悬停即见，图表可以动手点，讲同一件事的文章彼此相连。</span></p>
-  <div class="stats rise" id="stats" style="animation-delay:.18s"></div>
-  <div class="feats rise" style="animation-delay:.24s">
-    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span lang="en">Argument first</span><span lang="zh">论点先行</span></span>
-    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19h16" stroke-dasharray="2 3"/><path d="M8 15V5h8v10"/></svg><span lang="en">Background on hover</span><span lang="zh">悬停看背景</span></span>
-    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span lang="en">Charts you can play with</span><span lang="zh">可交互图表</span></span>
-    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6 15.4 7.4M8.6 13.4l6.8 3.2"/></svg><span lang="en">Links across articles</span><span lang="zh">跨文章关联</span></span>
-  </div>
-</section>
-
-<div class="w">
-  <div class="label"><span lang="en">Latest</span><span lang="zh">最新一篇</span></div>
-  <div id="featured"></div>
-
-  <div class="label"><span lang="en">Browse by topic</span><span lang="zh">按主题浏览</span></div>
-  <nav class="jump" id="jump"></nav>
-</div>
-
-<div id="topics"></div>
-
-<div class="w">
-  <div class="label"><span lang="en">How each page is made</span><span lang="zh">每一页是怎么做的</span></div>
-  <div class="how">
-    <div class="step"><b>01</b><h3><span lang="en">Digest</span><span lang="zh">读懂</span></h3><p><span lang="en">Read the whole source, not a summary, and state its argument as one claim.</span><span lang="zh">读完整的原文而不是摘要，把论点压成一句可以反驳的话。</span></p></div>
-    <div class="step"><b>02</b><h3><span lang="en">Connect</span><span lang="zh">关联</span></h3><p><span lang="en">Link it to other pages only where both really discuss the same thing.</span><span lang="zh">只有两篇真的在讲同一件事时，才把它们连起来。</span></p></div>
-    <div class="step"><b>03</b><h3><span lang="en">Present</span><span lang="zh">呈现</span></h3><p><span lang="en">Pick a form for each insight: a timeline, a flow, a simulator, or just a sentence.</span><span lang="zh">为每个洞见挑一种形式：时间线、流向图、模拟器，或者一句话就够。</span></p></div>
-    <div class="step"><b>04</b><h3><span lang="en">Check</span><span lang="zh">核对</span></h3><p><span lang="en">Current facts looked up, every number labelled, both languages and phone layouts tested.</span><span lang="zh">时效性事实都查过，每个数字都标了来源，双语和手机排版都测过。</span></p></div>
-  </div>
-</div>
-
+<main id="topics"></main>
 <footer><div class="w">
   <span>e2h · everything2html</span>
   <span><a href="https://github.com/JY1148/e2h-everything2html" target="_blank" rel="noopener"><span lang="en">Source on GitHub ↗</span><span lang="zh">GitHub 源码 ↗</span></a></span>
@@ -164,7 +95,6 @@ const A = window.ARTICLES || [], TOP = window.TOPICS || [];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tb = o => o == null ? '' : typeof o === 'string' ? esc(o) : LB(esc(o.en), esc(o.zh));
 const LK = (en, zh) => ({en, zh});
-const href = a => `${a.path}?lang=${LANG}`;
 const KIND = {
   essay:   {n: LK('Essay', '长文'),   i: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/>'},
   podcast: {n: LK('Podcast', '播客'), i: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'},
@@ -174,55 +104,23 @@ const KIND = {
 };
 const OTHER = {key: '_other', name: LK('More', '其他'), blurb: LK('Pages that don’t belong to a section yet.', '还没归入分区的页面。'), color: '#c7c3d1'};
 const topicOf = a => TOP.find(t => t.key === a.topic) || OTHER;
-
-/* deterministic cover art per article: colour from its topic, pattern from its kind */
-function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296;};}
-function art(a, color){
-  const r = rng(a.id), W = 400, H = 225, id = 'g' + a.id.replace(/[^a-z0-9]/g, '');
-  const cx = 60 + r() * 280, cy = 40 + r() * 140;
-  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-    <radialGradient id="${id}a" cx="${cx/W}" cy="${cy/H}" r=".9"><stop offset="0" stop-color="${color}" stop-opacity=".95"/><stop offset=".55" stop-color="${color}" stop-opacity=".25"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1a22"/><stop offset="1" stop-color="#0d0c11"/></linearGradient></defs>
-    <rect width="${W}" height="${H}" fill="url(#${id}b)"/><rect width="${W}" height="${H}" fill="url(#${id}a)"/>`;
-  for (let k = 0; k < 3; k++) s += `<circle cx="${cx}" cy="${cy}" r="${60 + k * 46 + r() * 10}" fill="none" stroke="rgba(255,255,255,${.16 - k * .04})" stroke-width="1"/>`;
-  const kind = a.kind || 'essay';
-  if (kind === 'podcast') {
-    const n = 40, bw = (W - 80) / n;
-    for (let i = 0; i < n; i++) { const amp = (Math.sin(i / n * Math.PI) * .75 + .25) * (0.35 + r() * .65) * 70;
-      s += `<rect x="${40 + i * bw}" y="${H/2 + 18 - amp}" width="${bw * .55}" height="${amp * 2}" rx="${bw * .27}" fill="rgba(255,255,255,${.55 + r() * .35})"/>`; }
-  } else if (kind === 'video') {
-    for (let i = 0; i < 4; i++) { const x = 36 + i * 86; s += `<rect x="${x}" y="${H - 86}" width="74" height="46" rx="6" fill="rgba(255,255,255,${.08 + r() * .12})" stroke="rgba(255,255,255,.35)"/>`; }
-    s += `<circle cx="${W/2}" cy="${H/2 - 26}" r="30" fill="rgba(13,12,17,.55)" stroke="rgba(255,255,255,.8)" stroke-width="2"/><path d="M${W/2 - 9} ${H/2 - 41}l24 15-24 15z" fill="#fff"/>`;
-  } else {
-    for (let i = 0; i < 7; i++) { const w = (i % 3 === 2 ? 120 : 220) + r() * 90;
-      s += `<rect x="40" y="${50 + i * 20}" width="${w}" height="7" rx="3.5" fill="rgba(255,255,255,${i === 0 ? .9 : .32 + r() * .25})"/>`; }
-    s += `<text x="${W - 70}" y="120" font-family="Instrument Serif,serif" font-size="140" fill="rgba(255,255,255,.18)">”</text>`;
-  }
-  return s + '</svg>';
-}
-function card(a, n, feature){
-  const t = topicOf(a), k = KIND[a.kind] || KIND.essay;
-  return `<a class="card${feature ? ' feature' : ''}" href="${esc(href(a))}" style="--tc:${t.color}">
-    <div class="art">${art(a, t.color)}<span class="kind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${k.i}</svg>${tb(k.n)}</span><span class="num">${String(n).padStart(2, '0')}</span></div>
-    <div class="body"><div class="meta"><i></i>${esc(T(t.name))} · ${esc(a.date)}</div><h3>${tb(a.title)}</h3><p>${tb(a.note)}</p><span class="go">${tb(LK('Read', '阅读'))} <b>→</b></span></div></a>`;
-}
+const unit = n => LK(n === 1 ? 'page to read' : 'pages to read', '篇可读');
 
 if (!window.__e2hRouted) {
-  const num = new Map(A.map((a, i) => [a.id, A.length - i]));  // oldest = 01
   const groups = [...TOP, OTHER].map(t => ({t, items: A.filter(a => topicOf(a) === t)})).filter(g => g.items.length);
-  document.getElementById('stats').innerHTML = [
-    [A.length, LK('pages', '篇解读')], [groups.length, LK('topics', '个主题')], [3, LK('ways to read: English, Chinese, both', '种读法：中文、英文、双语')]
-  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${tb(l)}</span></div>`).join('');
-  if (A.length) document.getElementById('featured').innerHTML = card(A[0], num.get(A[0].id), true);
-  document.getElementById('jump').innerHTML = groups.map(g =>
-    `<button data-k="${esc(g.t.key)}" style="--tc:${g.t.color}"><i></i>${esc(T(g.t.name))} <small>${g.items.length}</small></button>`).join('');
-  document.getElementById('jump').addEventListener('click', e => { const b = e.target.closest('button[data-k]');
+  const ov = document.getElementById('ov');
+  ov.setAttribute('aria-label', L('Topics', '主题'));
+  ov.innerHTML = groups.map(g => `<button class="tile" data-k="${esc(g.t.key)}" style="--tc:${g.t.color}"><span class="n">${g.items.length}</span><span class="nm">${tb(g.t.name)}</span><span class="u">${tb(unit(g.items.length))}</span></button>`).join('');
+  ov.addEventListener('click', e => { const b = e.target.closest('button[data-k]');
     if (b) document.getElementById('t-' + b.dataset.k).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
-  document.getElementById('topics').innerHTML = groups.map((g, i) => `
+  document.getElementById('topics').innerHTML = groups.map(g => `
     <section class="w topic" id="t-${esc(g.t.key)}" style="--tc:${g.t.color}">
-      <div class="th"><span class="ix">${String(i + 1).padStart(2, '0')}</span><div><h2>${tb(g.t.name)}</h2><p>${tb(g.t.blurb)}</p></div>
-        <span class="ct">${tb(LK(`${g.items.length} ${g.items.length === 1 ? 'page' : 'pages'}`, `${g.items.length} 篇`))}</span></div>
-      <div class="grid">${g.items.map(a => card(a, num.get(a.id))).join('')}</div>
+      <div class="th"><i></i><h2>${tb(g.t.name)}</h2><span class="ct">${g.items.length} ${tb(unit(g.items.length))}</span></div>
+      <p>${tb(g.t.blurb)}</p>
+      ${g.items.map(a => { const k = KIND[a.kind] || KIND.essay; return `<a class="row" data-article="${esc(a.id)}" href="${esc(a.path)}?lang=${LANG}">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${k.i}</svg></span>
+        <span><h3>${tb(a.title)}</h3><p>${tb(a.note)}</p><span class="lab">${tb(k.n)} · ${esc(a.date)}</span></span>
+        <span class="go">${tb(LK('Read', '阅读'))} <b>→</b></span></a>`; }).join('')}
     </section>`).join('');
   window.E2H && E2H.fab({});
 }

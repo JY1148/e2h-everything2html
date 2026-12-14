@@ -280,7 +280,7 @@ Rules for script text:
    ```
    - `topic` decides which section of the home page the card sits in. Use an existing key from `TOPICS` at the bottom of `articles.js` when one fits. Add a new topic only when none does. A topic has a `key` (not `id`), a bilingual `name` and `blurb`, and a `color` that reads on a dark background. Ask the user before adding one if they are around.
    - `kind` picks the card's cover art (lines for an essay, a waveform for a podcast, a play button for a video) and its badge.
-   - The newest entry is also featured at the top of the home page. Look at the home page at 390 and 1100 px after adding.
+   - The home page opens with one tile per topic showing how many pages it has. The minimum requirement is that every tile is visible without scrolling, on a phone too; `check.py --browser` fails if not. If topics multiply to the point where that breaks, merge topics or make the tiles smaller, and don't drop the counts.
 3. **Add cross-article links** to `concepts.js` (Stage 2), with the independent check done.
 4. **Run the checks:**
    ```

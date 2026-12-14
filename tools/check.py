@@ -145,7 +145,10 @@ if '--browser' in sys.argv:
                 pg.goto(f'http://127.0.0.1:{port}/index.html?lang={lang}'); pg.wait_for_timeout(1200)
                 if errs: fail(f'home {lang} {w}: JS errors {errs[:2]}')
                 if pg.evaluate('document.documentElement.scrollWidth') > w + 1: fail(f'home {lang} {w}: page scrolls sideways')
-                if pg.locator('a.card').count() < len(ART): fail(f'home {lang} {w}: not every article has a card')
+                if pg.locator('a[data-article]').count() < len(ART): fail(f'home {lang} {w}: not every article is listed')
+                # minimum requirement: every topic tile (with its count) is fully visible without scrolling
+                below = pg.evaluate("[...document.querySelectorAll('.ov .tile')].filter(t=>t.getBoundingClientRect().bottom>innerHeight).map(t=>t.innerText.split('\\n').join(' '))")
+                if not pg.locator('.ov .tile').count() or below: fail(f'home {lang} {w}: topic counts not all above the fold {below}')
                 if lang == 'en':
                     leak = pg.evaluate(LEAK)
                     if leak: fail(f'home en {w}: visible Chinese {leak}')
