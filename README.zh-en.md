@@ -15,7 +15,7 @@ index.html                  home page by topic · 首页：按主题分区
 articles.js                 article list · 文章清单（双语标题和简介）
 concepts.js                 cross-article concepts · 跨文章概念库
 articles/<id>/index.html    one folder per article · 每篇一个文件夹
-lib/e2h-layers.js           shared layer · 共享层：卡片、折叠、速读/全部展开、悬浮按钮（首页、语言）
+lib/e2h-layers.js           shared layer · 共享层：卡片、折叠、速读/全部展开、悬浮按钮（首页、语言）、动态示意图
 lib/d3-*.min.js             D3 + d3-sankey, vendored · 本地副本
 templates/article.html      starting template · 新文章模板
 tools/check.py              pre-push checks · 推送前检查

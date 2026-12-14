@@ -159,6 +159,24 @@ Rules:
 
 ## Stage 3 · Present: form follows the information
 
+### 3.0 Two animated diagrams every page gets
+Readers grasp an argument faster when they can see it move. Every page has:
+
+1. **An argument map at the top** (`E2H.chain`). It has one box per section: a two-to-four-word label, a one-sentence takeaway (the section's finding), and a link to the section. It plays itself while on screen, and tapping a box jumps to that section. Write the takeaways last, from the finished `<h2>`s, and keep them consistent with them. Put it in `<div class="w e2h-argwrap"><div id="argmap"></div></div>`, just before the first `<section>`.
+2. **At least one mechanism animation** (`E2H.anim`) in the section that explains how something works: cause → effect, a request's path through a system, money or goods flowing, a before/after process. Boxes light up step by step, dots flow along the active arrows, and a caption says what is happening in each step. Some spec fields:
+   - `swap` relabels a box for one step, e.g. "Dearer in dollars ↑".
+   - `bad` turns boxes or arrows red, for failure or attack.
+   - `off` greys boxes out, e.g. after a kill switch.
+
+   Guidelines:
+   - 4–7 steps, each caption one sentence a reader could repeat.
+   - Captions are commentary in our own words. They follow the same attribution rules as the text, so write "in Tobi's anecdote", not a bare claim.
+   - Every animation has a `note`: "Illustrative", "Simplified from the article's architecture", or which parts are made up.
+   - Give every node a narrow layout (`n:{x,y,w,h}`) and set `nh`. Check it at 390 px, where boxes in a row must not touch (leave ≥12 px between them).
+   - Box labels wrap automatically: Chinese by character (it never starts a line with closing punctuation, and never leaves one character alone on the last line), English by word. Keep labels under ~30 characters.
+
+   The engine respects reduced motion (no autoplay or moving dots), pauses when off screen, and has prev / play / next controls and step dots. See `templates/article.html` for a minimal example and the four existing articles for full ones.
+
 ### 3.1 Choose a form for each insight
 Use the information type from 1.3. One main chart per section.
 

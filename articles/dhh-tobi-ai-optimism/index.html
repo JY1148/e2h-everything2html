@@ -74,6 +74,8 @@ ul.tight{margin:8px 0;padding-left:20px}ul.tight li{margin:4px 0;max-width:68ch}
   <div id="modebar"></div>
 </div></header>
 
+<div class="w e2h-argwrap"><div id="argmap"></div></div>
+
 <section id="s1"><div class="w">
   <div class="kick"><span lang="en">1 · The reset</span><span lang="zh">1 · 洗牌</span></div>
   <h2><span lang="en">Web 2.0 was the bootloader; AI resets the board, and this time there's no rubble</span><span lang="zh">Web 2.0 是 AI 的引导程序；如今牌局重洗，而且这次没有废墟</span></h2>
@@ -93,6 +95,7 @@ ul.tight{margin:8px 0;padding-left:20px}ul.tight li{margin:4px 0;max-width:68ch}
   <h2><span lang="en">The best prompt is a hunch, not a spec</span><span lang="zh">最好的 prompt 是一个直觉，而不是一份需求文档</span></h2>
   <p><span lang="en">Tobi calls DHH the original prompt engineer. In the early Rails core team, when someone suggested something plausible, DHH would add his spin and write “please do investigate”, shortened to <span class="t" data-k="pdi">PDI</span>. DHH says that is exactly what working with agents feels like now, and the opposite of what he feared: AI first looked to him like late-stage project management.</span><span lang="zh">Tobi 说 DHH 是最早的 prompt 工程师。早年在 Rails 核心团队里，有人提出个听起来可行的建议，DHH 就加一句自己的看法，然后写上“please do investigate”（请去研究一下），简称 <span class="t" data-k="pdi">PDI</span>。DHH 说，现在和 agent 合作的感觉正是这样，恰恰不是他原先担心的那种：AI 起初在他看来像是晚期的项目管理。</span></p>
   <p><span lang="en">The difference is what comes back. A spec returns what you already imagined. A hunch returns something bigger than the seed. DHH says his own prompts have grown more childlike over time, and that the more “mission statement” they carry, the more often he learns something from the agent.</span><span lang="zh">区别在于带回来的东西。需求文档带回来的是你早就想好的东西；一个直觉带回来的，比种子大得多。DHH 说，他的 prompt 越写越像孩子说话，而 prompt 里“使命宣言”的成分越多，他越常从 agent 那里学到东西。</span></p>
+  <div id="anim2"></div>
   <div class="btns" id="m2"><button data-m="pm"><span lang="en">Project management</span><span lang="zh">项目管理</span></button><button data-m="pdi" class="on"><span lang="en">PDI</span><span lang="zh">PDI</span></button></div>
   <div class="chart" id="chart2"></div>
   <p class="note"><span lang="en">Diagram of the two delegation styles the speakers contrast. The example prompts are theirs; there are no measured values here.</span><span lang="zh">两种委派方式的示意图，对比来自节目。示例 prompt 是他们说的，图里没有测量数据。</span></p>
@@ -360,6 +363,32 @@ function chart7(w){if(!w)return;const el=$('chart7');el.innerHTML='';const nar=w
   g.append('text').attr('x',x1+12).attr('y',y(d.b)+(i?18:-8)).attr('font-size',12.5).attr('font-weight',600).text(`${d.n} $${d.bl}B`);});}
 watch($('chart7'),chart7);
 
+E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
+ {t:LK('Reset','洗牌'),link:'#s1',cap:LK('Web 2.0 paid for and trained the people behind AI; now the board is reset, without the rubble of 2001.','Web 2.0 为 AI 攒下了钱和人；如今牌局重洗，而且没有 2001 年那样的废墟。')},
+ {t:LK('Hunch','直觉'),link:'#s2',cap:LK('The best prompt hands over a hunch, not a spec, and gets back more than you asked for.','最好的 prompt 交出去的是直觉而不是需求，带回来的比你要的更多。')},
+ {t:LK('Veto','否决权'),link:'#s3',cap:LK('Engineers no longer hold a pocket veto: whoever has the idea can now build the prototype.','工程师不再握着否决权：出主意的人现在自己就能做出原型。')},
+ {t:LK('Pie','蛋糕'),link:'#s4',cap:LK('Teams could get smaller, but the pie is getting bigger, not staying fixed.','团队可以变小，但蛋糕在变大，不是固定不变的。')},
+ {t:LK('Fear','恐惧'),link:'#s5',cap:LK('In Tobi’s reading, AI doom has true believers in front and beneficiaries pushing from behind.','在 Tobi 看来，AI 末日论前面站着真信徒，后面有获益者在推。')},
+ {t:LK('Open','开放'),link:'#s6',cap:LK('Left alone, two companies win again; open-weight models are the counter-move.','放任不管又会是两家公司赢；开放权重模型是反制的一步。')},
+ {t:LK('Bet','押注'),link:'#s7',cap:LK('Even the smartest money couldn’t see five years out, so bet on 10,000 years of history.','连最聪明的钱都看不清五年后，所以押注一万年的历史。')}]});
+E2H.anim(document.getElementById('anim2'),{kick:LK('Animated: a spec vs a hunch','动画：需求 vs 直觉'),h:300,nh:470,dur:3800,
+ note:LK('Illustrative. The three directions the agent explores are made-up examples; the 6× is Tobi’s anecdote.','示意动画。agent 探索的三个方向是虚构的例子；6 倍是 Tobi 讲的经历。'),
+ nodes:[
+  {id:'you',t:LK('You','你'),x:.12,y:.5,w:160,h:64,n:{x:.5,y:.08,w:230,h:50}},
+  {id:'agent',t:LK('Agent','Agent'),x:.46,y:.5,w:160,h:64,n:{x:.5,y:.42,w:230,h:50}},
+  {id:'e1',t:LK('Caching','缓存'),x:.84,y:.16,w:170,h:48,n:{x:.17,y:.86,w:104,h:58}},
+  {id:'e2',t:LK('A better algorithm','更好的算法'),x:.84,y:.5,w:170,h:48,n:{x:.5,y:.86,w:104,h:58}},
+  {id:'e3',t:LK('Skip wasted work','砍掉无用功'),x:.84,y:.84,w:170,h:48,n:{x:.83,y:.86,w:104,h:58}}],
+ edges:[{id:'ya',a:'you',b:'agent',bend:22},{id:'ay',a:'agent',b:'you',bend:22},
+  {id:'a1',a:'agent',b:'e1',bend:10},{id:'a2',a:'agent',b:'e2',bend:10},{id:'a3',a:'agent',b:'e3',bend:10},
+  {id:'1a',a:'e1',b:'agent',bend:10},{id:'2a',a:'e2',b:'agent',bend:10}],
+ steps:[
+  {cap:LK('Project-management style: you hand over a spec, “look into caching on this layer”.','项目管理式：你交出一份需求，“去看看这一层能不能加缓存”。'),on:['you','agent'],go:['ya'],swap:{you:LK('“Look into caching”','“去看看缓存”')}},
+  {cap:LK('The agent does exactly that and nothing else.','agent 照单执行，别的都不碰。'),on:['agent','e1'],go:['a1'],swap:{agent:LK('Follows the spec','照单执行')}},
+  {cap:LK('You get back what you had already imagined. DHH’s complaint: why wait for that?','你拿回来的，正是你早就想好的。DHH 的抱怨是：那还等什么？'),on:['you','agent'],go:['1a','ay'],swap:{you:LK('Gets what was asked','拿到要的那些')}},
+  {cap:LK('PDI style: you hand over a hunch instead, “this should be faster”.','PDI 式：你改为交出一个直觉，“这个应该更快”。'),on:['you','agent'],go:['ya'],swap:{you:LK('“This should be faster”','“这个应该更快”')}},
+  {cap:LK('The agent explores the whole space, not just the path you would have picked.','agent 自己摸索整个空间，而不只是你会选的那条路。'),on:['agent','e1','e2','e3'],go:['a1','a2','a3'],swap:{agent:LK('Explores','自己摸索')}},
+  {cap:LK('It comes back with more than you asked for. Tobi’s “find the 10×” prompt came back with 6×.','带回来的比你要的更多。Tobi 那个“找出 10 倍”的 prompt，带回了 6 倍。'),on:['you','agent','e2'],go:['2a','ay'],swap:{you:LK('Gets 6× faster','拿到快 6 倍')}}]});
 E2H.init({article:'dhh-tobi-ai-optimism',gloss:{
  dhh:{t:LK('DHH (David Heinemeier Hansson)','DHH（David Heinemeier Hansson）'),b:LK('Danish programmer who created Ruby on Rails and co-owns 37signals, the maker of Basecamp and HEY. He also leads Omarchy, a Linux distribution.','丹麦程序员，Ruby on Rails 的作者，37signals（Basecamp、HEY 的出品方）的合伙人。他还主导了 Linux 发行版 Omarchy。'),l:[ORIG,[LK('37signals','37signals'),'https://37signals.com','37signals.com']]},
  tobi:{t:LK('Tobi Lütke','Tobi Lütke'),b:LK('German-born co-founder and CEO of Shopify, based in Canada. He started by building an online snowboard shop, Snowdevil, on Rails, and was part of the early Rails community.','德国出生、定居加拿大的 Shopify 联合创始人兼 CEO。他最早用 Rails 做了一个网上滑雪板店 Snowdevil，也是早期 Rails 社区的一员。'),l:[ORIG,[LK('Wikipedia: Tobias Lütke','维基百科：Tobias Lütke'),'https://en.wikipedia.org/wiki/Tobias_L%C3%BCtke','wikipedia.org']]},

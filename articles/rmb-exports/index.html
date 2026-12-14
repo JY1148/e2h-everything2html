@@ -82,6 +82,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   <div id="modebar"></div>
 </div></header>
 
+<div class="w e2h-argwrap"><div id="argmap"></div></div>
+
 <section id="s1"><div class="w">
   <div class="kick"><span lang="en">The puzzle</span><span lang="zh">反常的现象</span></div>
   <h2><span lang="en">The yuan rose about 6% while exports grew more than 20%</span><span lang="zh">人民币涨了约 6%，出口却涨了 20% 以上</span></h2>
@@ -111,6 +113,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   <div class="kick"><span lang="en">The mechanism</span><span lang="zh">机制</span></div>
   <h2><span lang="en">The more of a product's cost is imported, the less a stronger yuan raises its price</span><span lang="zh">成本里进口的部分越多，人民币升值对售价的推高就越小</span></h2>
   <p><span lang="en">Here is the video's logic as a small model. If the yuan rises, the home-made part of a product's cost gets dearer in dollars, but the imported part does not change in dollars and actually gets cheaper in yuan. So the dollar price of a product with many imported inputs rises much less than the textbook suggests. A foreign factory that buys Chinese parts, by contrast, takes on part of the increase.</span><span lang="zh">把视频的逻辑做成一个小模型：人民币升值后，产品成本里国内的部分按美元算变贵了，进口的部分按美元算没变，按人民币算反而变便宜。所以进口投入多的产品，美元售价涨得比教科书说的少得多。而买中国零部件的外国工厂，会承担一部分涨价。</span></p>
+  <div id="animfx"></div>
   <p class="small" id="s3mode"></p>
   <div class="chart" id="chart3"></div>
   <p class="note"><span lang="en">Illustrative model, ours, not the video's: it assumes costs are passed through in full and nothing else changes. The video argues the direction of these effects, not their size.</span><span lang="zh">示意模型，是我们做的，不是视频给的：假设成本全部转嫁、其他条件不变。视频论证的是这些影响的方向，不是大小。</span></p>
@@ -416,6 +419,32 @@ watch($('chart7'),chart7);
 const COLS={studies:[L('Study','研究'),L('Data','数据'),L('Finding','发现')],orgtbl:[L('Who','谁'),L('Organized (before)','有组织（以前）'),L('Disorganized (after)','无组织（后来）')],views:[L('Question','问题'),L('The video','视频的看法'),L('Other views','其他看法')]};
 Object.entries(COLS).forEach(([id,c])=>document.querySelectorAll(`#${id} tbody tr`).forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=c[i])));
 
+E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
+ {t:LK('Puzzle','反常'),link:'#s1',cap:LK('The yuan rose about 6% this year, yet exports grew more than 20%.','人民币今年涨了约 6%，出口却涨了 20% 以上。')},
+ {t:LK('Inputs','原料'),link:'#s2',cap:LK('China buys raw materials in dollars and mostly sells parts, not finished goods.','中国用美元买原料，卖出去的多是零部件而不是成品。')},
+ {t:LK('Cost mix','成本构成'),link:'#s3',cap:LK('The more of a product’s cost is imported, the less a stronger yuan raises its price.','成本里进口的部分越多，人民币升值对售价的推高就越小。')},
+ {t:LK('Dependence','依赖'),link:'#s4',cap:LK('Western factories depend on Chinese parts far more than the other way round.','西方工厂对中国零部件的依赖，远大于反过来。')},
+ {t:LK('Studies','研究'),link:'#s5',cap:LK('Studies find exchange-rate gaps move trade balances only mildly and briefly.','研究发现：汇率偏离对贸易差额的影响温和而短暂。')},
+ {t:LK('Owners','谁搬的'),link:'#s6',cap:LK('Factories didn’t walk off on their own; their owners moved them.','工厂不会自己长腿，是所有者把它们搬走的。')},
+ {t:LK('Japan','日本'),link:'#s7',cap:LK('A much weaker yen didn’t bring Japan an export boom.','日元大幅贬值，也没给日本带来出口繁荣。')},
+ {t:LK('Other view','另一面'),link:'#s8',cap:LK('Critics say the yuan is still cheap once inflation and other currencies are counted.','批评者认为，算上通胀和其他货币，人民币仍然偏便宜。')}]});
+E2H.anim(document.getElementById('animfx'),{kick:LK('Animated: how a stronger yuan reaches export prices','动画：人民币升值怎么传到出口价格'),h:350,nh:540,dur:3800,
+ note:LK('Simplified from the video’s argument; the model with numbers is just below.','根据视频的论证简化；带数字的模型就在下面。'),
+ nodes:[
+  {id:'cny',t:LK('Yuan rises against the dollar','人民币对美元升值'),x:.5,y:.09,w:240,h:46,n:{x:.5,y:.05,w:260,h:46}},
+  {id:'home',t:LK('Costs paid at home: wages, local parts','在国内付的成本：工资、本地零件'),x:.22,y:.4,w:210,h:64,n:{x:.25,y:.29,w:150,h:78}},
+  {id:'imp',t:LK('Raw materials bought in dollars','用美元买的原料'),x:.78,y:.4,w:210,h:64,n:{x:.75,y:.29,w:150,h:78}},
+  {id:'price',t:LK('Dollar price of the product','产品的美元售价'),x:.5,y:.66,w:220,h:54,n:{x:.5,y:.55,w:260,h:50}},
+  {id:'exp',t:LK('Chinese exports','中国出口'),x:.22,y:.9,w:200,h:50,n:{x:.25,y:.82,w:150,h:70}},
+  {id:'foreign',t:LK('Foreign factories using Chinese parts','用中国零部件的外国工厂'),x:.78,y:.9,w:220,h:50,n:{x:.75,y:.82,w:150,h:70}}],
+ edges:[{id:'ch',a:'cny',b:'home'},{id:'ci',a:'cny',b:'imp'},{id:'hp',a:'home',b:'price'},{id:'ip',a:'imp',b:'price'},{id:'pe',a:'price',b:'exp'},{id:'pf',a:'price',b:'foreign'}],
+ steps:[
+  {cap:LK('The yuan rises more than 6% against the dollar.','人民币对美元升值 6% 以上。'),on:['cny']},
+  {cap:LK('The textbook path: costs paid in yuan at home get dearer once converted into dollars.','教科书的路径：在国内用人民币付的成本，换算成美元就变贵了。'),on:['cny','home'],go:['ch'],swap:{home:LK('Dearer in dollars ↑','换成美元变贵 ↑')}},
+  {cap:LK('But raw materials are bought in dollars: their dollar cost doesn’t change, and in yuan they get cheaper.','但原料是用美元买的：美元成本不变，换成人民币反而更便宜。'),on:['cny','imp'],go:['ci'],swap:{imp:LK('Cheaper in yuan ↓','换成人民币更便宜 ↓')}},
+  {cap:LK('Both feed into the price. The more of the cost that is imported, the less the dollar price rises.','两条路径都汇到售价上。成本里进口的部分越多，美元售价涨得越少。'),on:['home','imp','price'],go:['hp','ip'],swap:{price:LK('Rises only a little','只小涨一点')}},
+  {cap:LK('So exports keep growing: up 22.7% in the first ten months, by the video’s figures.','所以出口照样增长：按视频的数字，前十个月增长 22.7%。'),on:['price','exp'],go:['pe'],swap:{exp:LK('Exports still grow','出口照样增长')}},
+  {cap:LK('Foreign factories that buy Chinese parts take on part of the increase in their own costs.','而买中国零部件的外国工厂，要在自己的成本里承担一部分涨价。'),on:['price','foreign'],go:['pf'],swap:{foreign:LK('Their costs rise ↑','它们的成本上升 ↑')}}]});
 E2H.init({article:'rmb-exports',gloss:{
  plaza2:{t:LK('“Plaza Accord 2.0”','“广场协议 2.0”'),b:LK('Shorthand for a hoped-for coordinated deal to push the dollar down and other currencies, above all the yuan, up, modelled on the 1985 Plaza Accord. The video says some Western politicians and academics have floated forcing such a deal on China, and calls the idea political theatre.','指仿照 1985 年广场协议、协调压低美元并推高其他货币（首先是人民币）的设想。视频说一些西方政客和学者提出要逼中国签这样的协议，并称之为政治表演。'),l:[ORIG,[LK('This page: the 1985 original','本页：1985 年的原版'),'#s6',HERE]]},
  rmb:{t:LK('How much the yuan rose','人民币涨了多少'),b:LK('The video puts it as one yuan going from about 0.14 to about 0.15 US dollars, a gain of more than 6% and a four-year high. Market reports agree on the direction: nearly 5% in 2026 to early December, the strongest in about four and a half years, and a little over 6% in the twelve months to October.','视频的说法是 1 元人民币从约 0.14 美元涨到约 0.15 美元，涨幅超过 6%，创 4 年新高。市场报道方向一致：2026 年初到 12 月初涨了近 5%，为约 4 年半以来最强；截至 10 月的 12 个月涨了 6% 多一点。'),l:[[LK('Yicai: yuan at a 4.5-year high','第一财经：人民币创 4 年半新高'),'https://www.yicaiglobal.com/news/chinese-yuan-strengthens-against-us-dollar-to-hit-45-year-high','yicaiglobal.com'],[LK('Trading Economics: yuan news','Trading Economics：人民币动态'),'https://tradingeconomics.com/china/currency/news/591001','tradingeconomics.com'],ORIG]},

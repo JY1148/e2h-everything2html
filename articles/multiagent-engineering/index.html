@@ -79,6 +79,8 @@ header.top h1{font-size:clamp(32px,6vw,56px);font-weight:300;max-width:20ch}
 .cnt div{background:var(--bg2);border-radius:12px;padding:12px}
 .cnt b{display:block;font-family:"Inter Tight";font-size:34px;font-weight:300;line-height:1}
 </style>
+<div class="w e2h-argwrap"><div id="argmap"></div></div>
+
 <section id="mat"><div class="w">
   <div class="mxtop">
     <div>
@@ -106,6 +108,7 @@ header.top h1{font-size:clamp(32px,6vw,56px);font-weight:300;max-width:20ch}
 <section id="lens"><div class="w">
   <div class="kick"><span lang="en">Where these problems come from</span><span lang="zh">这些问题从哪来</span></div>
   <h2><span lang="en">Agents grew from one-question chats into thousands working together</span><span lang="zh">agent 从一问一答，长成了上千个一起干活</span></h2>
+  <div id="animsys"></div>
   <div class="steps" id="steps"></div>
   <div id="stepbody"></div>
   <div class="g2" style="margin-top:34px">
@@ -485,6 +488,35 @@ $('unkill').onclick=()=>{$('killMsg').innerHTML=LB('Restored. (In a real system,
 
 /* ---------- glossary (level 2 cards, level 3 links) ---------- */
 const HERE=L('this page','本页');
+E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
+ {t:LK('Scale','规模'),link:'#lens',cap:LK('Agents grew from one-question chats into thousands working together, which opens four areas of engineering problems.','agent 从一问一答长成了上千个一起干活，由此打开了四个领域的工程问题。')},
+ {t:LK('Infrastructure','基础设施'),link:'#infra',cap:LK('Agents mostly wait, and their shape doesn’t match what Kubernetes is good at.','agent 大部分时间在等，形态也和 K8s 擅长的不一样。')},
+ {t:LK('Identity','身份权限'),link:'#iam',cap:LK('“Who did it” has building blocks; “what may it do” is wide open.','“是谁干的”有积木可用，“该让它干什么”还是空白。')},
+ {t:LK('Security','安全'),link:'#sec',cap:LK('Vulnerabilities are surfacing far faster than they get patched.','漏洞冒出来的速度，远远超过修补的速度。')},
+ {t:LK('Monitoring','监控熔断'),link:'#mon',cap:LK('Seeing and stopping are doable; knowing when to stop is the hard part.','看得见、停得下都做得到，最难的是知道什么时候该停。')},
+ {t:LK('Your turn','你的机会'),link:'#eng',cap:LK('This open ground is where engineers’ skills count.','这片空白，正是工程师的技能派上用场的地方。')}]});
+E2H.anim(document.getElementById('animsys'),{kick:LK('Animated: where a multi-agent system gets hard','动画：多智能体系统难在哪里'),h:370,nh:600,dur:4000,
+ note:LK('A simplified picture of the problems the author lists; the layout is ours.','作者列出的问题的简化图；布局是我们画的。'),
+ nodes:[
+  {id:'person',t:LK('A person','一个人'),x:.08,y:.5,w:110,h:54,n:{x:.5,y:.05,w:200,h:44}},
+  {id:'orch',t:LK('Lead agent, using the person’s credentials','主 agent（用这个人的凭证）'),x:.3,y:.5,w:170,h:72,n:{x:.5,y:.2,w:270,h:54}},
+  {id:'a1',t:LK('Agent','Agent'),x:.55,y:.16,w:110,h:46,n:{x:.17,y:.4,w:100,h:46}},
+  {id:'a2',t:LK('Agent','Agent'),x:.55,y:.5,w:110,h:46,n:{x:.5,y:.4,w:100,h:46}},
+  {id:'a3',t:LK('Agent','Agent'),x:.55,y:.84,w:110,h:46,n:{x:.83,y:.4,w:100,h:46}},
+  {id:'web',t:LK('Web pages, files, tools (untrusted)','网页、文件、工具（不可信）'),x:.83,y:.18,w:180,h:60,n:{x:.27,y:.62,w:160,h:60}},
+  {id:'trace',t:LK('Tracing no agent can edit','任何 agent 都改不了的追踪'),x:.83,y:.56,w:180,h:60,n:{x:.74,y:.62,w:160,h:60}},
+  {id:'kill',t:LK('Kill switch','熔断开关'),x:.83,y:.88,w:180,h:46,n:{x:.5,y:.88,w:220,h:48}}],
+ edges:[{id:'po',a:'person',b:'orch'},{id:'o1',a:'orch',b:'a1'},{id:'o2',a:'orch',b:'a2'},{id:'o3',a:'orch',b:'a3'},
+  {id:'a1w',a:'a1',b:'web'},{id:'a2w',a:'a2',b:'web',bend:12},{id:'w2',a:'web',b:'a2',bend:12},{id:'a23',a:'a2',b:'a3',bend:24,nbend:-24},
+  {id:'t1',a:'a1',b:'trace'},{id:'t2',a:'a2',b:'trace'},{id:'t3',a:'a3',b:'trace'},{id:'tk',a:'trace',b:'kill'}],
+ steps:[
+  {cap:LK('A person hands work to a lead agent, which usually acts with that person’s identity and credentials.','一个人把工作交给主 agent；它通常用的是这个人的身份和凭证。'),on:['person','orch'],go:['po']},
+  {cap:LK('The lead agent spawns many more. Each is isolated and stateful and spends much of its time waiting, unlike the services Kubernetes was built for.','主 agent 又派出很多 agent。它们彼此隔离、有状态，大部分时间在等，和 K8s 为之设计的服务很不一样。'),on:['orch','a1','a2','a3'],go:['o1','o2','o3']},
+  {cap:LK('Who did what? Logs can’t tell the agent apart from the person whose credentials it uses.','到底是谁干的？日志分不清是 agent 还是它借用凭证的那个人。'),on:['person','orch','a1','a2','a3'],go:['po']},
+  {cap:LK('Agents read untrusted content while running on unpatched software. One compromise…','agent 在没打补丁的软件上读取不可信的内容。一旦被攻破……'),on:['a1','a2','web'],go:['a1w','a2w']},
+  {cap:LK('…can spread through the whole system. And on what grounds should one agent trust another?','……就可能扩散到整个系统。而且，一个 agent 凭什么信任另一个？'),on:['web'],bad:['a2','a3','w2','a23'],go:['w2','a23']},
+  {cap:LK('Tracing across agents, which no agent can modify, shows what is going on.','跨 agent 的追踪，而且任何 agent 都改不了，让人看清发生了什么。'),on:['trace','a1'],bad:['a2','a3'],go:['t1','t2','t3']},
+  {cap:LK('A kill switch stops the whole system at once and cuts off its credentials. The hard part is knowing when to pull it.','熔断开关一次停下整个系统，并切断凭证。难的是知道什么时候该拉。'),on:['trace','kill'],go:['tk'],off:['orch','a1','a2','a3']}]});
 E2H.init({article:'multiagent-engineering',gloss:{
  wait:{t:LK('Mostly waiting','大部分时间在等'),b:LK('The author says agents can sit idle for arbitrary stretches between bits of work, spending much of their time waiting on tools, inference, other agents or people. The Gantt chart below is an illustrative hour. The author also notes some workloads must avoid wasting compute; a pod reserved the whole time is idle through all of that waiting.','作者说 agent 会在两段工作之间任意长时间闲置，大量时间花在等工具、等推理、等别的 agent、等人。下面的甘特图是一个示意的一小时。作者也提到，有的负载需要避免浪费算力；一个一直预留着的 Pod 在这些等待里就是闲着的。'),l:[[LK('This page: how many machines?','本页：一批 agent 要多少台机器'),'#sim-machines',HERE]]},
  k8s:{t:LK('Kubernetes assumptions agents don\'t meet','Kubernetes 的假设，agent 都不满足'),b:LK('Kubernetes assumes services are stateless and replaceable by replicas, or stateful in a fixed count. Agents are single instances carrying memory and files, and they idle for long stretches. Google\'s docs note that standard Kubernetes can\'t hibernate pods, so millions of idle agents would exhaust pod quotas and control-plane memory.','K8s 假设服务无状态、能多副本替换，或者有状态但数量固定。agent 是单实例，身上带着记忆和文件，还会长时间空闲。Google 的文档指出，标准 K8s 不支持让 Pod 休眠，几百万个空闲 agent 会耗尽 Pod 配额和控制面内存。'),l:[[LK('This passage in the original','原文这一段'),X,'x.com'],[LK('This page: how many machines?','本页：一批 agent 要多少台机器'),'#sim-machines',HERE],[LK('This page: services vs agents','本页：传统服务和 agent 差在哪'),'#infra-table',HERE]]},

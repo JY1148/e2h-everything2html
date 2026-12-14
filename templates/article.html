@@ -41,12 +41,17 @@ button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
   <div id="modebar"></div>
 </div></header>
 
+<!-- Animated argument map: one box per section, filled in by E2H.chain() below -->
+<div class="w e2h-argwrap"><div id="argmap"></div></div>
+
 <section id="s1"><div class="w">
   <div class="kick"><span lang="en">Section label</span><span lang="zh">小节标签</span></div>
   <!-- Level 1: insight-first heading + 3–4 sentences + one main chart -->
   <h2><span lang="en">An insight, not a topic</span><span lang="zh">一句洞察，而不是一个话题</span></h2>
   <p><span lang="en">What the chart shows and why it matters.</span><span lang="zh">这张图说明什么、为什么重要。</span></p>
   <div class="chart" id="chart1"></div>
+  <!-- Optional: an animated mechanism diagram for the section that explains how something works (E2H.anim below) -->
+  <div id="anim1"></div>
   <p class="note"><span lang="en">Illustrative data. / Data: SOURCE.</span><span lang="zh">示意数据。/ 数据：来源。</span></p>
   <!-- Level 2: details and simulators fold away -->
   <details class="fold" id="s1-more"><summary><span lang="en">Detail: …</span><span lang="zh">细节：……</span></summary>
@@ -95,6 +100,15 @@ function chart1(w){if(!w)return;const el=$('chart1');el.innerHTML='';const nar=w
  /* SVG text: L()/T() only (one language; bi shows English) */
  svg.selectAll('text').data(DATA).join('text').attr('x',d=>x(d.k)+x.bandwidth()/2).attr('y',h-6).attr('text-anchor','middle').attr('font-size',12).text(d=>T(d.n));}
 watch($('chart1'),chart1);
+
+/* Argument map: one item per section, short label + one-sentence takeaway + link */
+E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
+ {t:LK('Label','标签'),link:'#s1',cap:LK('The section’s finding in one sentence.','这一节的结论，一句话。')}]});
+/* Mechanism animation: boxes, arrows, dots flowing along arrows, one caption per step. Narrow layout via n:{…} and nh. */
+E2H.anim(document.getElementById('anim1'),{kick:LK('Animated: how X leads to Y','动画：X 怎么导致 Y'),h:300,nh:460,note:LK('Illustrative.','示意。'),
+ nodes:[{id:'a',t:LK('Cause','原因'),x:.2,y:.5,w:160,h:56,n:{x:.5,y:.15,w:240,h:50}},{id:'b',t:LK('Effect','结果'),x:.8,y:.5,w:160,h:56,n:{x:.5,y:.8,w:240,h:50}}],
+ edges:[{id:'ab',a:'a',b:'b'}],
+ steps:[{cap:LK('First, the cause.','先是原因。'),on:['a']},{cap:LK('Then it leads to the effect.','然后导致结果。'),on:['a','b'],go:['ab'],swap:{b:LK('Effect, now visible','结果出现')}}]});
 
 E2H.init({article:'ARTICLE-ID',gloss:{
  example:{t:LK('Example term','示例术语'),b:LK('Two to four sentences of background, in our own words.','两到四句背景知识，用自己的话写。'),l:[ORIG,[LK('This page: detail','本页：细节'),'#s1-more',HERE]]}
