@@ -17,6 +17,7 @@ lib/e2h-layers.js           共享层：术语卡片、图表卡片、折叠块�
 lib/d3-*.min.js             D3 与 d3-sankey（本地副本）
 templates/article.html      新文章的起点模板
 tools/check.py              每次推送前运行的检查
+tools/shots.py              截图，用来肉眼检查页面
 .claude/skills/e2h-add-article/SKILL.md   给 agent 的新增文章指南（从这里开始）
 AGENTS.md                   给各类编程 agent 的入口，指向上面的 skill
 ```

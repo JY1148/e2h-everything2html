@@ -17,6 +17,7 @@ lib/e2h-layers.js           shared layer: term cards, chart cards, folds, Skim /
 lib/d3-*.min.js             D3 and d3-sankey, vendored
 templates/article.html      starting point for a new article
 tools/check.py              checks to run before every push
+tools/shots.py              screenshots for reviewing a page by eye
 .claude/skills/e2h-add-article/SKILL.md   how an agent adds an article (start here)
 AGENTS.md                   pointer to the skill for any coding agent
 ```

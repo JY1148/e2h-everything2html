@@ -19,6 +19,7 @@ lib/e2h-layers.js           shared layer · 共享层：卡片、折叠、速读
 lib/d3-*.min.js             D3 + d3-sankey, vendored · 本地副本
 templates/article.html      starting template · 新文章模板
 tools/check.py              pre-push checks · 推送前检查
+tools/shots.py              screenshots for review · 截图人工检查
 .claude/skills/e2h-add-article/SKILL.md   how an agent adds an article · 给 agent 的新增文章指南
 AGENTS.md                   pointer to the skill · 指向 skill 的入口
 ```
