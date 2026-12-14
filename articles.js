@@ -6,6 +6,16 @@
 // note  : {en, zh} one-line summary
 window.ARTICLES = [
   {
+    id: "dhh-tobi-ai-optimism",
+    title: { en: "The case for AI optimism", zh: "AI 乐观的理由" },
+    path: "articles/dhh-tobi-ai-optimism/index.html",
+    date: "2026-12-13",
+    note: {
+      en: "DHH and Tobi Lütke on David Senra's Founders: the AI reset, PDI prompting, engineers' veto, AI doom, open weights",
+      zh: "解读 David Senra《Founders》DHH × Tobi Lütke：AI 洗牌、PDI 式 prompt、工程师的否决权、AI 末日论、开放权重"
+    }
+  },
+  {
     id: "always-on-agents",
     title: { en: "Building always-on agents", zh: "常驻 agent 怎么搭" },
     path: "articles/always-on-agents/index.html",

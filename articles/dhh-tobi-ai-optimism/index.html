@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The case for AI optimism · AI 乐观的理由</title>
+<script>(function(){var ok=['en','zh','bi'],q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('e2h-lang')}catch(e){}
+var l=ok.indexOf(q)>-1?q:(ok.indexOf(s)>-1?s:'zh');var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='zh'?'zh-CN':'en';window.LANG=l;
+window.L=function(en,zh){return l==='zh'?zh:en};
+window.LB=function(en,zh){return l==='en'?en:l==='zh'?zh:'<span lang="en">'+en+'</span><span lang="zh">'+zh+'</span>'};
+window.T=function(o){return o==null?'':typeof o==='string'?o:window.L(o.en,o.zh)};
+window.TB=function(o){return o==null?'':typeof o==='string'?o:window.LB(o.en,o.zh)};})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Race-track asphalt, pit-lane yellow, signal red. Recorded at a track while race cars went by. */
+:root{color-scheme:dark;--bg:#121316;--bg2:#1b1d22;--bg3:#262932;--ink:#f3f1ea;--mute:#a9a69c;--yel:#ffd21f;--red:#ff5a36;--teal:#4fd1c5;--grey:#5d6170;--line:#31343d;--acc:#ffd21f;
+ --acc-l2:#ffd21f;--fold-bg:#1b1d22;--hl-l2:rgba(255,210,31,.16);--mode-on-ink:#121316;--pop-acc:#b3261e;--pop-link:#7a4d00;--pop-mute:#6b6658;--pop-line:#ece4cf;--pop-x-bg:rgba(255,210,31,.14)}
+html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
+html[data-lang=bi] [lang=zh]{display:block;opacity:.8;font-size:.92em;margin-top:.2em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Noto Sans SC",sans-serif;line-height:1.12;margin:0}
+h1{font-size:clamp(30px,5.6vw,54px);font-weight:800;letter-spacing:-.01em;margin:10px 0 14px}
+h2{font-size:clamp(24px,4.2vw,36px);font-weight:800}
+p{margin:10px 0;max-width:68ch}a{color:var(--yel)}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.flag{height:10px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--bg) 0 50%) 0 0/10px 10px;opacity:.85}
+.kick{font-size:13px;color:var(--yel);font-weight:600;margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase}
+.small{font-size:13px;color:var(--mute)}.note{font-size:12px;color:var(--mute);margin-top:6px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+button.on{background:var(--yel);color:#121316;border-color:var(--yel);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.chart{margin-top:14px}.chart svg{display:block;width:100%;overflow:visible}.chart text{fill:var(--ink);font-family:Inter,"Noto Sans SC",sans-serif}
+.chart .axis text{fill:var(--mute);font-size:11px}.chart .axis line,.chart .axis path{stroke:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:14px}
+table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+table.cmp th{color:var(--yel);font-family:Archivo,"Noto Sans SC",sans-serif;font-weight:800}
+table.cmp td:first-child{color:var(--mute);width:24%}
+@media(max-width:560px){table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%!important}table.cmp thead{display:none}
+ table.cmp tr{border-bottom:1px solid var(--line);padding:8px 0}table.cmp td{border:0;padding:4px 0}
+ table.cmp td[data-h]::before{content:attr(data-h);display:block;font-size:11.5px;color:var(--yel);font-weight:600}}
+.ladder{display:grid;gap:10px;margin-top:10px}
+.ladder div{background:var(--bg3);border-radius:10px;padding:10px 14px;border-left:4px solid var(--grey)}
+.ladder div.hi{border-color:var(--yel)}
+.ladder b{display:block}
+ul.tight{margin:8px 0;padding-left:20px}ul.tight li{margin:4px 0;max-width:68ch}
+</style>
+</head>
+<body>
+
+<div class="flag"></div>
+<header><div class="w" style="padding-top:30px">
+  <div class="small"><span lang="en">A close reading of David Senra's Founders, “The Case for AI Optimism | DHH &amp; Tobi Lütke” · 2026-12-13</span><span lang="zh">解读 · David Senra《Founders》“The Case for AI Optimism | DHH &amp; Tobi Lütke” · 2026-12-13</span></div>
+  <h1><span lang="en">AI is the biggest reset since Web 2.0, and it comes without the rubble. The danger isn't doom; it's letting two companies own it again.</span><span lang="zh">AI 是 Web 2.0 以来最大的一次洗牌，而且没有废墟。真正的危险不是末日，而是再让两家公司把它占住。</span></h1>
+  <p><span lang="en">Two old friends who built the last era, <span class="t" data-k="dhh">DHH</span> and <span class="t" data-k="tobi">Tobi Lütke</span>, sat down with <span class="t" data-k="senra">David Senra</span> at a race track. Their case runs like this: Web 2.0 quietly paid for and trained the people behind AI. AI now resets the board, takes the veto away from engineers, and makes the pie bigger. The loudest fear in the room is being steered by people who gain from it, and the default ending, two winners, can still be avoided if the field stays open.</span><span lang="zh">两位上一个时代的建造者，<span class="t" data-k="dhh">DHH</span> 和 <span class="t" data-k="tobi">Tobi Lütke</span>，在赛车场边和 <span class="t" data-k="senra">David Senra</span> 聊了一个半小时。他们的论证是这样展开的：Web 2.0 不声不响地为 AI 攒下了钱、培养了人；如今 AI 重新洗牌，拿走了工程师的否决权，也把蛋糕做大。眼下最响亮的恐惧，背后有从中获益的人在推；而“最后只剩两家赢家”这个默认结局，只要赛场保持开放，就还能避开。</span></p>
+  <details class="fold" id="chapters"><summary><span lang="en">The episode at a glance: 11 chapters, 89 minutes</span><span lang="zh">节目一览：11 个章节，89 分钟</span></summary>
+    <ul class="tight">
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=0s" target="_blank" rel="noopener">0:00</a> Web 2.0 was the bootloader for AI</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=0s" target="_blank" rel="noopener">0:00</a> Web 2.0 是 AI 的引导程序</span></li>
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=778s" target="_blank" rel="noopener">12:58</a> DHH is working 20-hour days?</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=778s" target="_blank" rel="noopener">12:58</a> DHH 一天干 20 小时？</span></li>
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=992s" target="_blank" rel="noopener">16:32</a> How DHH was the original prompt engineer</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=992s" target="_blank" rel="noopener">16:32</a> DHH 怎么成了最早的 prompt 工程师</span></li>
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=1406s" target="_blank" rel="noopener">23:26</a> Could Shopify run on 300 people?</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=1406s" target="_blank" rel="noopener">23:26</a> Shopify 能只用 300 人吗？</span></li>
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=1846s" target="_blank" rel="noopener">30:46</a> Why DHH and Tobi would love to start over</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=1846s" target="_blank" rel="noopener">30:46</a> 为什么两人都乐意从头再来</span></li>
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=2000s" target="_blank" rel="noopener">33:20</a> The pie is exploding, not shrinking</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=2000s" target="_blank" rel="noopener">33:20</a> 蛋糕在爆炸式变大，不是在缩小</span></li>
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=2518s" target="_blank" rel="noopener">41:58</a> The history of the idea guy</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=2518s" target="_blank" rel="noopener">41:58</a> “点子王”简史</span></li>
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=3284s" target="_blank" rel="noopener">54:44</a> Why China makes great cars and terrible software</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=3284s" target="_blank" rel="noopener">54:44</a> 为什么中国造车很强、软件很差</span></li>
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=3634s" target="_blank" rel="noopener">1:00:34</a> Baptists, bootleggers, and AI doom</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=3634s" target="_blank" rel="noopener">1:00:34</a> 浸信会、私酒贩子与 AI 末日论</span></li>
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=4392s" target="_blank" rel="noopener">1:13:12</a> Open source survived. Will open-weight AI?</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=4392s" target="_blank" rel="noopener">1:13:12</a> 开源活下来了，开放权重 AI 呢？</span></li>
+      <li><span lang="en"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=5184s" target="_blank" rel="noopener">1:26:24</a> You're not smarter than 10,000 years of history</span><span lang="zh"><a href="https://www.youtube.com/watch?v=AabK-NTWK5s&amp;t=5184s" target="_blank" rel="noopener">1:26:24</a> 你不比一万年的历史更聪明</span></li>
+    </ul>
+  </details>
+  <div id="modebar"></div>
+</div></header>
+
+<section id="s1"><div class="w">
+  <div class="kick"><span lang="en">1 · The reset</span><span lang="zh">1 · 洗牌</span></div>
+  <h2><span lang="en">Web 2.0 was the bootloader; AI resets the board, and this time there's no rubble</span><span lang="zh">Web 2.0 是 AI 的引导程序；如今牌局重洗，而且这次没有废墟</span></h2>
+  <p><span lang="en">DHH remembers <span class="t" data-k="web2">Web 2.0</span> as something that grew out of the ruins of the <span class="t" data-k="dotcom">dot-com crash</span>, when programmers he knew left the trade entirely. Today's shift, he says, has no comparable rubble yet. Tobi's twist is that the whole era was a <span class="t" data-k="bootload">bootloader</span>: it piled up the capital, the people and the hand-written code that AI needed.</span><span lang="zh">在 DHH 的记忆里，<span class="t" data-k="web2">Web 2.0</span> 是从<span class="t" data-k="dotcom">互联网泡沫破裂</span>的废墟里长出来的，那时他认识的程序员有人干脆改了行。他说，眼下这场转变还没有那样的废墟。Tobi 补了一个视角：整个 Web 2.0 时代其实是一段<span class="t" data-k="bootload">引导程序</span>，为 AI 攒下了资本、人才和一行行手写的代码。</span></p>
+  <p><span lang="en">Why the reset matters: each paradigm starts as open ground and ends locked in. DHH counts the web ending with Google and Meta, and mobile with Apple and Google. The open phase is when one person can set the terms, the way <span class="t" data-k="rails">Ruby on Rails</span> did in its first nine months, or the way <span class="t" data-k="openclaw">OpenClaw</span> defined a category now. AI is back in that phase.</span><span lang="zh">洗牌为什么重要：每一轮新范式都从一片开放的空地开始，最后被锁定。DHH 数给你听：网页最后归了 Google 和 Meta，移动归了 Apple 和 Google。开放阶段，正是一个人就能定规则的时候，就像 <span class="t" data-k="rails">Ruby on Rails</span> 最初的九个月，或者如今 <span class="t" data-k="openclaw">OpenClaw</span> 定义了一个品类。AI 又回到了这个阶段。</span></p>
+  <div class="chart" id="chart1"></div>
+  <div class="legend" id="leg1"><span><i style="background:var(--grey)"></i><span lang="en">Rubble</span><span lang="zh">废墟</span></span><span><i style="background:var(--yel)"></i><span lang="en">Open frontier</span><span lang="zh">开放的新大陆</span></span><span><i style="background:var(--bg3);border:1px solid var(--mute)"></i><span lang="en">Locked in</span><span lang="zh">被锁定</span></span><span><i style="border:1.5px dashed var(--yel)"></i><span lang="en">Not decided yet</span><span lang="zh">尚未分晓</span></span></div>
+  <p class="note"><span lang="en">Illustrative. The phases and winners are DHH's account; the year boundaries are our approximations. Tap a bar for detail.</span><span lang="zh">示意图。各阶段和赢家是 DHH 的说法，年份分界是我们的大致估计。点一下色条看细节。</span></p>
+  <details class="fold" id="s1-more"><summary><span lang="en">Detail: from potato farming to 20-hour days</span><span lang="zh">细节：从想去种土豆，到一天干 20 小时</span></summary>
+    <p><span lang="en">DHH says that about a year and a half before the recording, AI looked to him like tab completion in an editor, and he half-seriously considered potato farming. Agents changed that: every idea can become a prompt that goes off, does the work and comes back, so he stays in what he calls an executive-function loop. He used to work about 40 hours a week; now he describes 16-hour days and some 20-hour ones, and says he is having more fun than at any point in 40 years with computers.</span><span lang="zh">DHH 说，录节目前大约一年半，AI 在他眼里还只是编辑器里的自动补全，他半开玩笑地考虑过去种土豆。agent 改变了这一切：每个想法都能变成一个 prompt，派出去干完活再回来，于是他一直处在他所说的“执行功能循环”里。他以前一周工作 40 小时左右，现在说的是一天 16 小时，有时 20 小时，而且玩电脑 40 年来从没这么开心过。</span></p>
+    <p><span lang="en">He also argues ideas are worth more now than in early Web 2.0, when people with ideas but no skills or capital went nowhere. Being first defines the terms, and being able to build alone makes being first possible.</span><span lang="zh">他还认为，现在的点子比 Web 2.0 早期值钱得多。那时有想法但没技能、没资本的人，最后哪儿也去不了。先到者定义术语，而一个人就能动手做，让“先到”成为可能。</span></p>
+  </details>
+</div></section>
+
+<section id="s2"><div class="w">
+  <div class="kick"><span lang="en">2 · How to work with it</span><span lang="zh">2 · 怎么和它合作</span></div>
+  <h2><span lang="en">The best prompt is a hunch, not a spec</span><span lang="zh">最好的 prompt 是一个直觉，而不是一份需求文档</span></h2>
+  <p><span lang="en">Tobi calls DHH the original prompt engineer. In the early Rails core team, when someone suggested something plausible, DHH would add his spin and write “please do investigate”, shortened to <span class="t" data-k="pdi">PDI</span>. DHH says that is exactly what working with agents feels like now, and the opposite of what he feared: AI first looked to him like late-stage project management.</span><span lang="zh">Tobi 说 DHH 是最早的 prompt 工程师。早年在 Rails 核心团队里，有人提出个听起来可行的建议，DHH 就加一句自己的看法，然后写上“please do investigate”（请去研究一下），简称 <span class="t" data-k="pdi">PDI</span>。DHH 说，现在和 agent 合作的感觉正是这样，恰恰不是他原先担心的那种：AI 起初在他看来像是晚期的项目管理。</span></p>
+  <p><span lang="en">The difference is what comes back. A spec returns what you already imagined. A hunch returns something bigger than the seed. DHH says his own prompts have grown more childlike over time, and that the more “mission statement” they carry, the more often he learns something from the agent.</span><span lang="zh">区别在于带回来的东西。需求文档带回来的是你早就想好的东西；一个直觉带回来的，比种子大得多。DHH 说，他的 prompt 越写越像孩子说话，而 prompt 里“使命宣言”的成分越多，他越常从 agent 那里学到东西。</span></p>
+  <div class="btns" id="m2"><button data-m="pm"><span lang="en">Project management</span><span lang="zh">项目管理</span></button><button data-m="pdi" class="on"><span lang="en">PDI</span><span lang="zh">PDI</span></button></div>
+  <div class="chart" id="chart2"></div>
+  <p class="note"><span lang="en">Diagram of the two delegation styles the speakers contrast. The example prompts are theirs; there are no measured values here.</span><span lang="zh">两种委派方式的示意图，对比来自节目。示例 prompt 是他们说的，图里没有测量数据。</span></p>
+  <details class="fold" id="s2-more"><summary><span lang="en">Three prompts, from project manager to PDI</span><span lang="zh">三个 prompt：从项目经理到 PDI</span></summary>
+    <div class="ladder">
+      <div><b><span lang="en">“Look into caching databases; if you do something on this layer…”</span><span lang="zh">“去看看缓存数据库，在这一层做点什么……”</span></b><span lang="en">DHH's example of himself project-managing: he names the tool and the layer, so the agent can only do what he already thought of.</span><span lang="zh">DHH 举的自己“当项目经理”的例子：工具和层都替 agent 选好了，它只能做他已经想到的事。</span></div>
+      <div class="hi"><b><span lang="en">“This should be faster.”</span><span lang="zh">“这个应该更快。”</span></b><span lang="en">The PDI version: a direction, with the search left to the agent.</span><span lang="zh">PDI 版本：只给方向，怎么找留给 agent。</span></div>
+      <div class="hi"><b><span lang="en">“A really cracked engineer friend says there's a 10× runtime speedup here, and I can't find it. Can you help?”</span><span lang="zh">“我一个特别厉害的工程师朋友说这里能快 10 倍，我找不到。你能帮忙吗？”</span></b><span lang="en">Tobi's favourite. He says the agent came back apologizing that it had only found 6×, in a codebase he thought was already highly optimized. His point: insufficiently ambitious prompting is now the common mistake.</span><span lang="zh">Tobi 最喜欢的一个。他说 agent 回来时一个劲道歉，说只找到了 6 倍，而那是一个他以为已经优化到头的代码库。他的意思是：如今常见的错误，是 prompt 不够有野心。</span></div>
+    </div>
+    <p><span lang="en">Tobi ties this to company building: tell people to do a particular thing and you will probably get it; give them a problem and room, and you may get something you could never have imagined. Those moments become company legends, and with AI, he says, you can have them at a clip.</span><span lang="zh">Tobi 把这一点和办公司联系起来：让人去做一件具体的事，你大概能拿到它；给人一个问题和空间，你可能拿到根本想象不到的东西。这样的时刻会成为公司传奇，而他说，有了 AI，这种时刻可以接连发生。</span></p>
+  </details>
+</div></section>
+
+<section id="s3"><div class="w">
+  <div class="kick"><span lang="en">3 · Who gets to build</span><span lang="zh">3 · 谁有资格动手</span></div>
+  <h2><span lang="en">Engineers held a pocket veto, and the world got worse software</span><span lang="zh">工程师握着一票否决权，世界于是用上了更烂的软件</span></h2>
+  <p><span lang="en">In Web 2.0, Tobi says, everyone pitied the <span class="t" data-k="ideaguy">idea guy</span>: he might be right about everything and it didn't matter, because only engineers could build. Tobi beat fourth-generation retailers at online retail with <span class="t" data-k="snowdevil">Snowdevil</span> simply because he could code. Engineers were an unacknowledged upper class with a <span class="t" data-k="veto">pocket veto</span>, and DHH admits he used his on his own business partner's ideas.</span><span lang="zh">Tobi 说，在 Web 2.0 时代大家都同情<span class="t" data-k="ideaguy">“点子王”</span>：他可能样样说得都对，但没用，因为只有工程师能把东西做出来。Tobi 做 <span class="t" data-k="snowdevil">Snowdevil</span> 时之所以能在网上零售赢过几代做零售的家族，只因为他会写代码。工程师是心照不宣的上层阶级，手里握着<span class="t" data-k="veto">搁置否决权</span>。DHH 也承认，他就曾这样搁置过自己合伙人的想法。</span></p>
+  <p><span lang="en">The cost shows up in everyday software. DHH points to travel booking and airport kiosks; his favourite non-AI software of the year is the self-checkout at his Copenhagen grocery store, because someone fought for every millisecond. Tobi says that kind of care needs a rare density of talent, and large companies grow antibodies against the person who shows it. Now a prototype built in secret can reach the CEO, and nobody has to wait for the next budget cycle.</span><span lang="zh">代价落在日常用的软件上。DHH 举了订机票和机场自助机的例子；他今年最喜欢的非 AI 软件，是哥本哈根家附近超市的自助结账，因为有人为每一毫秒较过真。Tobi 说，这种用心需要极高的人才密度，而大公司会对这样的人产生“抗体”。现在，一个悄悄做出来的原型就能递到 CEO 面前，不用再等下一个预算周期。</span></p>
+  <div class="chart" id="chart3"></div>
+  <p class="note"><span lang="en">Illustrative values, made up to show the mechanism the speakers describe. They gave no figures.</span><span lang="zh">示意数据，为展示节目里描述的机制而编造，两人没有给出任何数字。</span></p>
+  <details class="fold" id="s3-more"><summary><span lang="en">Detail: why China makes great cars and bad software, in their telling</span><span lang="zh">细节：在他们看来，为什么中国造车强、软件差</span></summary>
+    <p><span lang="en">DHH, back from China, says the country is amazing and its software is bad, while its cars are frighteningly good for an American industrialist. He says Japan's software is worse still. His explanation is the same talent drought: the people with the eye and patience for a checkout form clustered in North America. In the conversation, another explanation comes up too: manufacturing talent moved to China and compounded there, while software talent concentrated in Silicon Valley, a version of <span class="t" data-k="compadv">comparative advantage</span>.</span><span lang="zh">DHH 刚从中国回来。他说这个国家很了不起，软件却很差，而汽车好到会让美国制造商害怕。他说日本的软件更糟。他的解释还是人才稀缺：既有眼光、又有耐心把一个结账表单打磨好的人，都聚在北美。对话里还提到另一种解释：制造业人才转移到了中国并在那里不断积累，软件人才则集中在硅谷，这算是一种<span class="t" data-k="compadv">比较优势</span>。</span></p>
+    <table class="cmp"><thead><tr><th><span lang="en">Region</span><span lang="zh">地区</span></th><th><span lang="en">Hardware, as they describe it</span><span lang="zh">他们说的硬件</span></th><th><span lang="en">Software, as they describe it</span><span lang="zh">他们说的软件</span></th></tr></thead><tbody>
+      <tr><td><span lang="en">China</span><span lang="zh">中国</span></td><td data-h="Hardware"><span lang="en">“Amazing cars”</span><span lang="zh">“汽车很棒”</span></td><td data-h="Software"><span lang="en">Not very nice; even a major company's checkout is clumsy</span><span lang="zh">不太好用；连大公司的结账流程都很笨拙</span></td></tr>
+      <tr><td><span lang="en">Japan</span><span lang="zh">日本</span></td><td data-h="Hardware"><span lang="en">Not discussed</span><span lang="zh">没谈</span></td><td data-h="Software"><span lang="en">Worse than China; taxi navigation and ATMs feel like the 1980s</span><span lang="zh">比中国还差；出租车导航和 ATM 像回到 80 年代</span></td></tr>
+      <tr><td><span lang="en">North America</span><span lang="zh">北美</span></td><td data-h="Hardware"><span lang="en">American cars compare poorly with Chinese ones</span><span lang="zh">美国车比不上中国车</span></td><td data-h="Software"><span lang="en">Where nearly all the good software talent sits, concentrated in a small part of Silicon Valley</span><span lang="zh">几乎所有好的软件人才都在这里，而且集中在硅谷一小块地方</span></td></tr>
+    </tbody></table>
+    <p class="note"><span lang="en">The speakers' impressions, not a measurement. DHH's hope is that AI spreads the sensibility so that locality matters less, which he calls bullish for world GDP.</span><span lang="zh">这是两人的印象，不是测量结果。DHH 希望 AI 把这种审美和能力扩散出去，让地域不再那么重要；他说这对全球 GDP 是利好。</span></p>
+  </details>
+</div></section>
+
+<section id="s4"><div class="w">
+  <div class="kick"><span lang="en">4 · Size</span><span lang="zh">4 · 规模</span></div>
+  <h2><span lang="en">AI could shrink the team, but the pie is growing faster</span><span lang="zh">AI 能把团队变小，但蛋糕长得更快</span></h2>
+  <p><span lang="en">DHH is addicted to efficiency: <span class="t" data-k="s37">37signals</span> has about 60 people and did its foundational work with seven to nine. He has asked Tobi whether Shopify could run on 300. As DHH tells it, Tobi's answer was <q>maybe, but why would you?</q> Working on a mission with other people is part of the point, and DHH concedes that a small team caps the impact you can have, at least until now.</span><span lang="zh">DHH 对效率上瘾：<span class="t" data-k="s37">37signals</span> 大约 60 人，打基础的工作只用了七到九个人。他问过 Tobi，Shopify 能不能只用 300 人。按 DHH 的转述，Tobi 的回答是：“也许可以，但为什么要这样？”和一群人一起为一件事努力，本身就是意义的一部分。DHH 也承认，团队小会限制你能产生的影响，至少到现在为止是这样。</span></p>
+  <p><span lang="en">Neither pretends jobs won't be lost: productivity, DHH says, simply means fewer people doing the same work. But he rejects the <span class="t" data-k="pie">fixed-pie</span> view; new pies are being baked everywhere. Tobi adds that people misread their own skill: it isn't knowledge of one tool, it's the ability to master a valuable tool, which they can do again. Both say they would find being <span class="t" data-k="negviz">zeroed out</span> thrilling.</span><span lang="zh">两人都不假装没人会失业。DHH 说，生产力的意思就是更少的人做同样多的事。但他不接受<span class="t" data-k="pie">“蛋糕就这么大”</span>的看法：新的蛋糕正在到处被做出来。Tobi 补充说，很多人误解了自己的本事：本事不是对某个工具的熟悉，而是能把一个有价值的工具学精，而这件事他们可以再做一次。两人都说，如果一切<span class="t" data-k="negviz">清零重来</span>，会觉得很刺激。</span></p>
+  <div class="chart" id="chart4"></div>
+  <p class="note"><span lang="en">Log scale. Mixed sources, labelled per point: 7 and 60 are what the speakers say; 300 is DHH's hypothetical; about 7,600 is Shopify's 10-K headcount at the end of 2025 (the speakers say “7,000”).</span><span lang="zh">对数坐标。来源各不相同，每个点都有标注：7 和 60 是两人在节目里说的；300 是 DHH 的假设；约 7,600 是 Shopify 年报（10-K）里 2025 年底的员工数（节目里说的是“7,000”）。</span></p>
+  <details class="fold" id="s4-more"><summary><span lang="en">Detail: Shopify was once a 37signals-style company</span><span lang="zh">细节：Shopify 曾经也是一家 37signals 式的公司</span></summary>
+    <p><span lang="en">Tobi says Shopify was profitable, low-burn and charged for its product, with about seven people six years after he started it. Demand eventually forced it to become a venture-backed company and go international. He burned out trying to both code and run the business, then had to learn to be a public-company CEO. After a few years of studying management, he decided most of it runs on vibes and switched back to treating the company like an engineering problem.</span><span lang="zh">Tobi 说，Shopify 当年赚钱、烧钱少、产品收费，创办六年时大约只有七个人。后来市场需求逼着它拿风投、走向国际。他试图一边写代码一边经营，结果累垮了，之后只好学着当上市公司 CEO。研究了几年管理学之后，他认定大部分管理靠的是感觉，于是又回到把公司当成工程问题来处理的路子上。</span></p>
+  </details>
+</div></section>
+
+<section id="s5"><div class="w">
+  <div class="kick"><span lang="en">5 · The fear</span><span lang="zh">5 · 恐惧</span></div>
+  <h2><span lang="en">In Tobi's reading, AI doom has Baptists out front and bootleggers behind</span><span lang="zh">在 Tobi 看来，AI 末日论前面站着浸信会，后面站着私酒贩子</span></h2>
+  <p><span lang="en">Tobi borrows the <span class="t" data-k="baptists">Bootleggers and Baptists</span> idea from Prohibition. The people you hear are sincere true believers; the machinery that amplifies them belongs to whoever benefits. Applied to AI, he names <span class="t" data-k="ea">effective altruism</span> as the faction of true believers, calls it very well financed, and says it is spreading into Washington and Ottawa. He does not name the bootleggers.</span><span lang="zh">Tobi 借用了禁酒令时期的<span class="t" data-k="baptists">“私酒贩子与浸信会”</span>理论：你听到的是真心相信的信徒，而放大他们声音的那套机制，属于从中获益的人。放到 AI 上，他点名<span class="t" data-k="ea">有效利他主义</span>是那群真信徒，说它资金雄厚，正在渗透华盛顿和渥太华。他没有点名谁是私酒贩子。</span></p>
+  <p><span lang="en">His complaint is less that doom is wrong than that it crowds out the useful conversation. Pessimists, he says, have always helped by pointing at real dangers so others could steer around them. But a minute and a half into any talk about jobs or education, someone brings up <span class="t" data-k="pdoom">paperclips</span>. The questions he wants to discuss are concrete ones: schooling built around a scarcity of teachers, and giving people plan B, C and D for their careers.</span><span lang="zh">他主要不是说末日论错了，而是说它挤掉了有用的讨论。他说，悲观者一向有贡献：指出真实的危险，让大家绕过去。但现在一谈到就业或教育，不出一分半钟就有人说起<span class="t" data-k="pdoom">回形针</span>。他想讨论的是具体问题：围绕教师稀缺设计出来的教育体系，以及怎么给人们准备职业上的 B、C、D 计划。</span></p>
+  <div class="btns" id="m5"><button data-m="pro"><span lang="en">Prohibition</span><span lang="zh">禁酒令</span></button><button data-m="ai" class="on"><span lang="en">AI doom, as Tobi reads it</span><span lang="zh">Tobi 眼中的 AI 末日论</span></button></div>
+  <div class="chart" id="chart5"></div>
+  <p class="note"><span lang="en">A diagram of the argument, not data. The AI lens is Tobi's interpretation; he names no beneficiaries.</span><span lang="zh">论证结构图，不是数据。AI 这一版是 Tobi 的解读，他没有点名受益者。</span></p>
+  <details class="fold" id="s5-more"><summary><span lang="en">Detail: DHH on proportion, and why cynicism is the easy position</span><span lang="zh">细节：DHH 谈比例感，以及为什么犬儒是容易的立场</span></summary>
+    <p><span lang="en">DHH's angle: every technology has real downsides, and optimists err when they deny them. He cites <span class="t" data-k="cars">car deaths</span> and nuclear accidents as costs society judged worth paying, and sets AI fears against Genghis Khan and the Black Death. He also argues game theory makes AI inevitable, as it did the bomb, so the work is harvesting the good and managing the risk.</span><span lang="zh">DHH 的角度是：每一项技术都有真实的代价，乐观者否认这一点就错了。他举了<span class="t" data-k="cars">车祸死亡</span>和核事故，说这是社会认为值得付的代价；又拿成吉思汗和黑死病来对比，衡量对 AI 的恐惧。他还认为，博弈论决定了 AI 一定会来，就像原子弹一样，所以该做的是收获好处、管理风险。</span></p>
+    <p><span lang="en">On culture, he says being cynical is the easy position: earnest optimism that pans out looks obvious, and earnest optimism that fails looks foolish. He points to <span class="t" data-k="dfw">David Foster Wallace's diagnosis of irony</span>, and asks how an outsider can be more optimistic about AI products than the people making them. Senra adds that at San Francisco dinners, the talk is mostly that AI will kill everyone; Tobi says saying the future will be fine has become low-status there.</span><span lang="zh">谈到文化，他说犬儒是容易的立场：真诚的乐观如果成真，大家会说“那还用说”；如果落空，你就成了傻子。他提到 <span class="t" data-k="dfw">David Foster Wallace 对反讽的诊断</span>，还反问：一个局外人，怎么会比做 AI 产品的人更看好这些产品？Senra 补充说，他在旧金山参加的饭局，聊的大多是 AI 会杀死所有人；Tobi 说，在那里说“未来会好的”已经成了一件掉身份的事。</span></p>
+  </details>
+</div></section>
+
+<section id="s6"><div class="w">
+  <div class="kick"><span lang="en">6 · The fight</span><span lang="zh">6 · 要争的东西</span></div>
+  <h2><span lang="en">Left alone, two companies win again; open weights are the counter-move</span><span lang="zh">放任不管，又会是两家公司赢；开放权重是反制的一步</span></h2>
+  <p><span lang="en">Senra asks the obvious question: Web 2.0's pirates ended up under two giants, so why not again? DHH agrees that is the default and says avoiding it takes effort, starting with <span class="t" data-k="openw">open-weight models</span> you can run yourself. Tobi says open source, people making gifts for each other, is what made Web 2.0 work, and it is the thing most under attack now.</span><span lang="zh">Senra 问了一个绕不开的问题：Web 2.0 的“海盗”们最后都归到了两大巨头手下，这次凭什么不一样？DHH 承认那是默认结局，说要避开它得下功夫，首先是能自己运行的<span class="t" data-k="openw">开放权重模型</span>。Tobi 说，开源，也就是大家互相送礼物，正是 Web 2.0 能成功的原因，而它现在受到的攻击最多。</span></p>
+  <p><span lang="en">Both see a rhyme with the past. DHH remembers being called a sucker for giving code away while <span class="t" data-k="msoss">Microsoft</span> tried to kill open source; Tobi recalls Congress hearing arguments for banning it. Bills about open weights are before Congress now (<span class="t" data-k="trace">TRACE</span>, <span class="t" data-k="safeai">SAFE AI</span>). DHH uses the House's new <span class="t" data-k="carban">Chinese car ban</span> as a warning: shut out the best competitors and your skills atrophy.</span><span lang="zh">两人都觉得这和过去押韵。DHH 记得自己当年因为把代码送人被说成傻子，而 <span class="t" data-k="msoss">Microsoft</span> 一心想扼杀开源；Tobi 记得国会还听过禁止开源的论证。如今国会面前也有关于开放权重的法案（<span class="t" data-k="trace">TRACE</span>、<span class="t" data-k="safeai">SAFE AI</span>）。DHH 拿众议院刚通过的<span class="t" data-k="carban">中国汽车禁令</span>当警示：把最强的对手挡在门外，自己的本事就会退化。</span></p>
+  <table class="cmp" id="t6"><thead><tr><th></th><th><span lang="en">Open source, then</span><span lang="zh">当年的开源</span></th><th><span lang="en">Open weights, now</span><span lang="zh">如今的开放权重</span></th></tr></thead><tbody>
+    <tr><td><span lang="en">What it is</span><span lang="zh">是什么</span></td><td data-h="Then"><span lang="en">Code shared as gifts; web frameworks like Rails</span><span lang="zh">作为礼物分享的代码；Rails 这样的网页框架</span></td><td data-h="Now"><span lang="en">Model weights anyone can download and run</span><span lang="zh">任何人都能下载运行的模型权重</span></td></tr>
+    <tr><td><span lang="en">Who pushed back</span><span lang="zh">谁在反对</span></td><td data-h="Then"><span lang="en">Microsoft, the giant of the day, per DHH; ban arguments reached Congress, per Tobi</span><span lang="zh">按 DHH 的说法是当时的巨头 Microsoft；按 Tobi 的说法，禁止开源的论证都到了国会</span></td><td data-h="Now"><span lang="en">Arguments in Congress to ban or limit open weights, per DHH</span><span lang="zh">按 DHH 的说法，国会里有人主张禁止或限制开放权重</span></td></tr>
+    <tr><td><span lang="en">The “sucker” charge</span><span lang="zh">“傻子”指控</span></td><td data-h="Then"><span lang="en">Why give it away when you could charge?</span><span lang="zh">明明可以收钱，为什么白送？</span></td><td data-h="Now"><span lang="en">Fear of Chinese open models; DHH's answer is that US labs, with trillions behind them, should have the confidence to compete</span><span lang="zh">担心中国的开放模型；DHH 的回答是，背后有万亿美元的美国实验室应该有信心去竞争</span></td></tr>
+    <tr><td><span lang="en">Outcome</span><span lang="zh">结局</span></td><td data-h="Then"><span lang="en">The internet runs on it</span><span lang="zh">整个互联网都跑在开源上</span></td><td data-h="Now"><span lang="en">Undecided</span><span lang="zh">尚无定论</span></td></tr>
+  </tbody></table>
+  <p class="note"><span lang="en">Rows summarize the speakers. The named bills are our background, from news coverage; the speakers don't name them.</span><span lang="zh">表格内容概括自两人的发言。具体法案名称是我们根据新闻报道补充的背景，节目里没有点名。</span></p>
+  <details class="fold" id="s6-more"><summary><span lang="en">Detail: Tobi on gifts, and what we should be talking about instead</span><span lang="zh">细节：Tobi 谈“礼物”，以及我们本该讨论什么</span></summary>
+    <p><span lang="en">Tobi's answer is a list of verbs: make gifts, products and services; inspire each other; tinker; remake what we never managed to make as good as we hoped; sometimes charge, sometimes give it away. He frames this decade as the start of a new chapter comparable to harnessing kinetic energy in the industrial age, now with intelligence aimed at problems like medicine. The goal, he says, is wide participation, not an ivory tower with AI locked behind one or two companies.</span><span lang="zh">Tobi 的回答是一串动词：做礼物、做产品和服务；互相启发；动手折腾；把从前没能做到理想程度的东西重新做好；有时收费，有时白送。他把这十年看作一个新篇章的开端，可以和工业时代驾驭动能相提并论，只是这次用的是智能，去解决医学之类的问题。他说，目标是大规模参与，而不是一座象牙塔，把 AI 锁在一两家公司手里。</span></p>
+    <p><span lang="en">DHH adds that the narrative isn't settled and that most people can be swayed either way. A bad story is easier to sell than a good one, so the optimist's job is to give people direct exposure; he says that is part of why he builds <span class="t" data-k="omarchy">Omarchy</span>. He also credits Tobi's internal letters at Shopify with changing his own mind.</span><span lang="zh">DHH 补充说，叙事还没定型，大多数人往哪边都能被说服。坏故事比好故事容易推销，所以乐观者要做的，是让人亲手体验；他说这也是他做 <span class="t" data-k="omarchy">Omarchy</span> 的原因之一。他还说，正是 Tobi 在 Shopify 写的内部信改变了他自己的想法。</span></p>
+  </details>
+</div></section>
+
+<section id="s7"><div class="w">
+  <div class="kick"><span lang="en">7 · The bet</span><span lang="zh">7 · 押注</span></div>
+  <h2><span lang="en">Even the smartest money couldn't see five years out, so bet on 10,000 years of history</span><span lang="zh">最聪明的钱也看不清五年后，所以押注一万年的历史</span></h2>
+  <p><span lang="en">Senra relays Marc Andreessen's point that the inventors of a technology are the wrong people to ask about its future, and brings up <span class="t" data-k="oppen">Oppenheimer</span>. DHH adds that nobody at the bomb's invention predicted the Cold War, a war that never quite happened. Then he turns to his own industry: at Web 2.0's 2021 peak, investors paid around 30 times revenue; now <span class="t" data-k="bspoons">Bending Spoons</span> sets the price at about 2.5. The richest, smartest people didn't know.</span><span lang="zh">Senra 转述了 Marc Andreessen 的观点：发明一项技术的人，恰恰最不适合预测它的未来；他还提到了<span class="t" data-k="oppen">奥本海默</span>。DHH 补充说，原子弹发明时没人料到冷战，一场从未真正打起来的战争。接着他说到自己的行业：Web 2.0 在 2021 年的顶峰，投资人愿意出大约 30 倍营收的价格；现在由 <span class="t" data-k="bspoons">Bending Spoons</span> 定价，大约 2.5 倍。最有钱、最聪明的人也没看准。</span></p>
+  <p><span lang="en">His conclusion: have some humility about today's Oppenheimers, people who can invent AI but can't predict society's shape, and roll in with general optimism. If things break for a while, we fix them, as we fixed everything that got us to air-conditioned studios. Tobi's version: people will one day look back at today the way we look at life before indoor plumbing.</span><span lang="zh">他的结论是：对今天的“奥本海默们”，那些能发明 AI、却预测不了社会形态的人，保持一点谦逊，带着整体上的乐观往前走。如果一时出了问题，我们就去修，就像我们修好了一路上的一切，才坐进了有空调的演播室。Tobi 的说法是：总有一天，人们回看今天，会像我们回看没有室内管道的生活一样。</span></p>
+  <div class="chart" id="chart7"></div>
+  <p class="note"><span lang="en">Data, two examples of the reset DHH describes. Airtable: 2021 peak valuation $11.7B; acquired by Bending Spoons in 2026 at about $1.29B, about 2.7× ARR. Miro: valued at $17.5B in January 2022; acquired in 2026 at about $1.36B enterprise value, about 2.3× ARR. Sources below. DHH's “30× to 2.5×” is his own round recollection.</span><span lang="zh">数据，为 DHH 描述的洗牌举两个例子。Airtable：2021 年估值峰值 117 亿美元；2026 年被 Bending Spoons 以约 12.9 亿美元收购，约 2.7 倍 ARR。Miro：2022 年 1 月估值 175 亿美元；2026 年以约 13.6 亿美元企业价值被收购，约 2.3 倍 ARR。来源见下方。DHH 说的“从 30 倍到 2.5 倍”是他凭记忆说的整数。</span></p>
+</div></section>
+
+<section id="src"><div class="w">
+  <h2 style="font-size:24px"><span lang="en">Sources</span><span lang="zh">来源</span></h2>
+  <ol style="font-size:14px;padding-left:20px">
+    <li><a href="https://www.davidsenra.com/episode/david-heinemeier-hansson-tobi-lutke">David Heinemeier Hansson (DHH) &amp; Tobi Lütke (David Senra, Founders, 2026-12-13)</a> · <a href="https://www.youtube.com/watch?v=AabK-NTWK5s">YouTube</a></li>
+    <li><a href="https://www.longcut.ai/v/the-case-for-ai-optimism-dhh-tobi-l-tke-AabK-NTWK5s">Full transcript read via LongCut (YouTube captions)</a></li>
+    <li><a href="https://www.cato.org/regulation/may/june-1983/bootleggers-baptists-education-regulatory-economist">Bruce Yandle, “Bootleggers and Baptists” (Regulation, 1983)</a></li>
+    <li><a href="https://www.nhtsa.gov/press-releases/traffic-deaths-2025-early-estimates-2024-annual">NHTSA, 2025 traffic fatality early estimate (2026-04-01)</a></li>
+    <li><a href="https://cryptobriefing.com/fire-warns-safe-ai-trace-acts-open-source/">Crypto Briefing, on the TRACE Act and SAFE AI Act draft (2026-12)</a> · <a href="https://fourweekmba.com/ai-safe-ai-act-draft-open-weight-releases-could-wait-60-days/">FourWeekMBA, SAFE AI Act draft notice periods</a></li>
+    <li><a href="https://stockanalysis.com/news/house-passes-chinese-car-ban/">House passes Chinese car ban until at least 2042 (2026-12)</a></li>
+    <li><a href="https://cryptobriefing.com/bending-spoons-acquires-airtable-billion/">Bending Spoons acquires Airtable (2026)</a> · <a href="https://parsers.vc/news/260915-bending-spoons-acquires-miro--a-new-era-for/">Bending Spoons acquires Miro (2026)</a></li>
+    <li><a href="https://www.makerstations.io/?p=12424">Shopify employee statistics, citing the 2025 Form 10-K</a></li>
+    <li><a href="https://www.fastcompany.com/91550800/how-peter-steinberger-built-openclaw">Fast Company, How Peter Steinberger built OpenClaw</a> · <a href="https://github.com/basecamp/omarchy">Omarchy on GitHub</a></li>
+    <li><a href="https://skift.com/2026/05/04/amex-gbt-acquired-general-catalyst-long-lake-6-3-billion/">Skift, Long Lake to acquire Amex GBT for $6.3B</a></li>
+  </ol>
+  <p class="small"><span lang="en">A commentary in our own words, not a transcript or translation. Charts marked “illustrative” use made-up values; everything attributed to a speaker was checked against the full transcript.</span><span lang="zh">本页为解读，不是逐字稿，也不是翻译。标“示意”的图为演示数据；所有归于发言人的内容都对照完整逐字稿核对过。</span></p>
+</div></section>
+
+<script src="../../lib/d3-7.9.0.min.js"></script>
+<script src="../../articles.js"></script>
+<script src="../../concepts.js"></script>
+<script src="../../lib/e2h-layers.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LK=(en,zh)=>({en,zh});
+const HERE=L('this page','本页');
+const YT='https://www.youtube.com/watch?v=AabK-NTWK5s';
+const ORIG=[LK('Original: the episode on David Senra’s site','原文：David Senra 网站上的节目页'),'https://www.davidsenra.com/episode/david-heinemeier-hansson-tobi-lutke','davidsenra.com'];
+const AT=(t,lab)=>[lab,`${YT}&t=${t}s`,'youtube.com'];
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);return ro;};
+const ZH=window.LANG==='zh';
+/* mobile table labels follow the visible header language */
+document.querySelectorAll('table.cmp').forEach(t=>{const hs=[...t.querySelectorAll('th')].map(th=>th.innerText.trim().replace(/\n+/g,' / '));t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(i>0)td.dataset.h=hs[i];}));});
+
+/* wrap SVG text into tspans that fit width w; centres the block on its y */
+function wrap(sel,w){sel.each(function(){const t=d3.select(this),txt=t.text(),units=ZH?[...txt]:txt.split(/\s+/),x=t.attr('x');t.text(null);
+  let line=[],ts=t.append('tspan').attr('x',x).attr('dy',0),n=1;
+  for(const u of units){line.push(u);ts.text(line.join(ZH?'':' '));if(ts.node().getComputedTextLength()>w&&line.length>1){line.pop();ts.text(line.join(ZH?'':' '));line=[u];ts=t.append('tspan').attr('x',x).attr('dy','1.25em').text(u);n++;}}
+  t.select('tspan').attr('dy',`${-(n-1)*0.625+0.35}em`);});}
+function arrowDef(svg,id,color){svg.append('defs').append('marker').attr('id',id).attr('viewBox','0 0 10 10').attr('refX',9).attr('refY',5).attr('markerWidth',7).attr('markerHeight',7).attr('orient','auto-start-reverse').append('path').attr('d','M0,0L10,5L0,10z').attr('fill',color);}
+
+/* ---------- chart 1: paradigm timeline ---------- */
+const LANES=[{k:'web',n:LK('Web','网页')},{k:'mobile',n:LK('Mobile','移动')},{k:'ai',n:LK('AI','AI')}];
+const ERAS=[
+ {lane:'web',k:'rubble',s:2001,e:2004,n:LK('Rubble','废墟'),d:LK('After the dot-com crash. DHH: three or four years of devastation; programmers he knew had to leave the profession.','互联网泡沫破裂之后。DHH：三四年的一片狼藉，他认识的程序员不得不改行。'),at:0},
+ {lane:'web',k:'open',s:2004,e:2010,n:LK('Open frontier','开放的新大陆'),d:LK('Web 2.0: only the most passionate showed up, and “us rebels” built the internet they wanted (Tobi). Rails arrived at just the right moment (DHH).','Web 2.0：只有最有热情的人留下来，“我们这些反叛者”造出了自己想要的互联网（Tobi）。Rails 恰好赶上了这个时候（DHH）。'),at:0},
+ {lane:'web',k:'lock',s:2010,e:2027,n:LK('Locked in: Google, Meta','锁定：Google、Meta'),d:LK('DHH: across that whole range it was basically two companies that dominated the web.','DHH：整个这段时期，基本就是这两家公司主导了网页。'),at:0},
+ {lane:'mobile',k:'open',s:2007,e:2012,n:LK('Open frontier','开放的新大陆'),d:LK('A new platform, a new reset of the table.','新平台，又一次重新洗牌。'),at:0},
+ {lane:'mobile',k:'lock',s:2012,e:2027,n:LK('Locked in: Apple, Google','锁定：Apple、Google'),d:LK('DHH: Google again with Android, then Apple, and it got locked in.','DHH：又是 Google（Android），再加上 Apple，然后就锁定了。'),at:0},
+ {lane:'ai',k:'open',s:2023,e:2027,n:LK('Open frontier, no rubble','开放的新大陆，没有废墟'),d:LK('DHH: new players, massive capital, massive bets, nobody knows who wins. He prefers this phase because you can actually have an impact.','DHH：新玩家、巨额资本、巨大赌注，没人知道谁会赢。他更喜欢这个阶段，因为你真的能产生影响。'),at:0},
+ {lane:'ai',k:'q',s:2027,e:2031,n:LK('2 winners?','两家赢？'),d:LK('DHH: the default case is that two companies dominate everything, unless people put in effort, starting with open-weight models.','DHH：默认结局是两家公司主导一切，除非大家下功夫，从开放权重模型开始。'),at:4392}
+];
+function chart1(w){if(!w)return;const el=$('chart1');el.innerHTML='';const nar=w<560,lw=nar?52:76,rh=nar?40:46,gap=10,h=LANES.length*(rh+gap)+30;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scaleLinear([2000,2031],[lw,w-6]),y=k=>LANES.findIndex(l=>l.k===k)*(rh+gap);
+ svg.selectAll('text.lane').data(LANES).join('text').attr('class','lane').attr('x',0).attr('y',d=>y(d.k)+rh/2+4).attr('font-size',nar?12:13).attr('font-weight',600).text(d=>T(d.n));
+ const fill=d=>d.k==='rubble'?css('--grey'):d.k==='open'?css('--yel'):d.k==='lock'?css('--bg3'):'none';
+ const g=svg.selectAll('g.era').data(ERAS).join('g').attr('class','era');
+ E2H.bind(g.append('rect').attr('x',d=>x(d.s)).attr('y',d=>y(d.lane)).attr('width',d=>x(d.e)-x(d.s)-2).attr('height',rh).attr('rx',6)
+   .attr('fill',fill).attr('stroke',d=>d.k==='lock'?css('--mute'):d.k==='q'?css('--yel'):'none').attr('stroke-dasharray',d=>d.k==='q'?'5 4':null).attr('stroke-width',1.2),
+  d=>`<b>${TB(d.n)}</b><div>${TB(d.d)}</div>`,{links:d=>[ORIG,AT(d.at,LK('Watch this part','看这一段'))]});
+ g.append('text').attr('x',d=>x(d.s)+8).attr('y',d=>y(d.lane)+rh/2+4).attr('font-size',nar?11:12.5).attr('pointer-events','none')
+  .style('fill',d=>d.k==='open'||d.k==='rubble'?'#121316':css('--ink')).text(d=>T(d.n))
+  .each(function(d){if(this.getComputedTextLength()<=x(d.e)-x(d.s)-14)return;
+   if(d.k==='open'&&d.lane==='ai'&&x(d.s)-lw-this.getComputedTextLength()>12){d3.select(this).attr('x',x(d.s)-8).attr('text-anchor','end').style('fill',css('--yel'));return;}
+   if(d.k==='q'){d3.select(this).attr('x',x(d.e)-6).attr('text-anchor','end').attr('font-size',11).style('fill',css('--yel'));if(this.getComputedTextLength()<=x(d.e)-x(d.s)-8)return;}
+   this.remove();});
+ const ax=svg.append('g').attr('class','axis').attr('transform',`translate(0,${LANES.length*(rh+gap)})`).call(d3.axisBottom(x).tickValues(nar?[2000,2010,2020,2030]:[2000,2005,2010,2015,2020,2025,2030]).tickFormat(d3.format('d')).tickSizeOuter(0));
+ const nx=x(2026.95);svg.append('line').attr('x1',nx).attr('x2',nx).attr('y1',-4).attr('y2',LANES.length*(rh+gap)-gap).attr('stroke',css('--red')).attr('stroke-dasharray','3 3');
+ svg.append('text').attr('x',nx+4).attr('y',-6).attr('font-size',11).style('fill',css('--red')).text(L('now','现在'));}
+watch($('chart1'),chart1);
+
+/* ---------- chart 2: two ways to delegate ---------- */
+let m2='pdi';
+const FLOW={
+ pm:{n:LK('Project management','项目管理'),steps:[
+  {t:LK('You already know the answer','你心里已经有答案'),tip:LK('DHH: someone shows up and asks for exactly what they want. He finds that boring.','DHH：有人上来就说清楚自己要的东西。他觉得这样很无聊。')},
+  {t:LK('A spec: “look into caching databases on this layer”','一份需求：“去看看这一层能不能加缓存数据库”'),tip:LK('His own example of project-managing an agent, bringing 20 years of experience to tell it which tool to use.','他自己“管项目”式使唤 agent 的例子：拿出 20 年经验，告诉它该用哪个工具。')},
+  {t:LK('The worker carries out the spec','对方照单执行'),tip:LK('Tobi: if you ask people to do a particular thing, you will hopefully get it.','Tobi：让人做一件具体的事，你大概能拿到它。')},
+  {t:LK('You get what you asked for, months later','几个月后，拿到的正好是你要的'),tip:LK('DHH: imagining what he wanted and then waiting three months to get it was outrageous to him.','DHH：明明已经想好了要什么，还得等三个月才拿到，他受不了。')}]},
+ pdi:{n:LK('PDI','PDI'),steps:[
+  {t:LK('You have a hunch','你只有一个直觉'),tip:LK('DHH: PDI meant delegating a hunch or an idea in a direction.','DHH：PDI 就是把一个直觉、一个想法朝某个方向委派出去。')},
+  {t:LK('A direction: “this should be faster”','一个方向：“这个应该更快”'),tip:LK('The more childlike and mission-like the prompt, the better DHH finds the result.','DHH 发现，prompt 越像孩子说话、越像使命宣言，结果越好。')},
+  {t:LK('The worker explores the whole space','对方自己去摸索整个空间'),tip:LK('Tobi: in the Rails days, PDIs were prompts to intelligent agents, meaning people, to go explore and come back with gifts for the code.','Tobi：在 Rails 时代，PDI 就是发给“智能体”（当时是人）的 prompt，让他们去探索，再带着给代码的礼物回来。')},
+  {t:LK('It comes back with more than you asked for','带回来的比你要的更多'),tip:LK('Tobi’s “find the 10×” prompt came back with 6× in a codebase he thought was already optimized.','Tobi 那个“找出 10 倍”的 prompt，在一个他以为已经优化到头的代码库里找到了 6 倍。')}]}
+};
+function chart2(w){if(!w)return;const el=$('chart2');el.innerHTML='';const nar=w<620;const ac=css('--yel'),mu=css('--grey');
+ if(nar){const bh=62,gp=22,h=4*bh+3*gp;const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);arrowDef(svg,'a2n',ac);
+  const st=FLOW[m2].steps;st.forEach((s,i)=>{const yy=i*(bh+gp);const g=svg.append('g').datum(s);
+   E2H.bind(g.append('rect').attr('x',0).attr('y',yy).attr('width',w).attr('height',bh).attr('rx',10).attr('fill',css('--bg2')).attr('stroke',i===3?ac:css('--line')).attr('stroke-width',i===3?2:1),d=>`<b>${TB(d.t)}</b><div>${TB(d.tip)}</div>`,{links:()=>[ORIG,AT(992,LK('Watch: the original prompt engineer','看：最早的 prompt 工程师'))]});
+   g.append('text').attr('x',w/2).attr('y',yy+bh/2).attr('text-anchor','middle').attr('font-size',13.5).attr('pointer-events','none').text(T(s.t)).call(wrap,w-24);
+   if(i<3)svg.append('line').attr('x1',w/2).attr('x2',w/2).attr('y1',yy+bh+2).attr('y2',yy+bh+gp-3).attr('stroke',ac).attr('stroke-width',2).attr('marker-end','url(#a2n)');});
+  return;}
+ const lw=112,gp=26,bw=(w-lw-3*gp)/4,bh=84,rg=28,h=2*bh+rg;const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);arrowDef(svg,'a2w',ac);arrowDef(svg,'a2m',mu);
+ ['pm','pdi'].forEach((k,r)=>{const on=k===m2,yy=r*(bh+rg),row=svg.append('g').style('opacity',on?1:.3).style('cursor','pointer').on('click',()=>{m2=k;sync2();});
+  row.append('text').attr('x',0).attr('y',yy+bh/2).attr('font-size',14).attr('font-weight',700).style('fill',on?ac:css('--ink')).text(T(FLOW[k].n)).call(wrap,lw-12);
+  FLOW[k].steps.forEach((s,i)=>{const xx=lw+i*(bw+gp);const g=row.append('g').datum(s);
+   E2H.bind(g.append('rect').attr('x',xx).attr('y',yy).attr('width',bw).attr('height',bh).attr('rx',10).attr('fill',css('--bg2')).attr('stroke',on&&i===3?ac:css('--line')).attr('stroke-width',on&&i===3?2:1),d=>`<b>${TB(d.t)}</b><div>${TB(d.tip)}</div>`,{links:()=>[ORIG,AT(992,LK('Watch: the original prompt engineer','看：最早的 prompt 工程师'))]});
+   g.append('text').attr('x',xx+bw/2).attr('y',yy+bh/2).attr('text-anchor','middle').attr('font-size',13).attr('pointer-events','none').text(T(s.t)).call(wrap,bw-18);
+   if(i<3)row.append('line').attr('x1',xx+bw+3).attr('x2',xx+bw+gp-4).attr('y1',yy+bh/2).attr('y2',yy+bh/2).attr('stroke',on?ac:mu).attr('stroke-width',2).attr('marker-end',`url(#${on?'a2w':'a2m'})`);});});}
+function sync2(){document.querySelectorAll('#m2 button').forEach(b=>b.classList.toggle('on',b.dataset.m===m2));chart2($('chart2').clientWidth);}
+$('m2').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){m2=b.dataset.m;sync2();}});
+watch($('chart2'),chart2);
+
+/* ---------- chart 3: what happens to 100 ideas (illustrative) ---------- */
+const PARTS={shelved:{n:LK('Never started: vetoed or shelved','没开工：被否决或搁置'),c:'--grey'},budget:{n:LK('Waiting for a budget cycle','等下一个预算周期'),c:'--red'},built:{n:LK('Something exists in the world','做出了看得见的东西'),c:'--yel'}};
+const S3=[
+ {k:'old',n:LK('Before: engineers decide','以前：工程师说了算'),d:LK('Tobi: engineers had a pocket veto on everything. DHH: “let’s look at that next week” meant the idea didn’t happen.','Tobi：工程师对一切都有搁置否决权。DHH：一句“下周再看”，这个想法就没了。'),parts:[['shelved',60],['budget',25],['built',15]]},
+ {k:'new',n:LK('Now: the idea owner can prototype','现在：出主意的人自己能做原型'),d:LK('DHH: a prototype that exists is the trump card, and you no longer fight for budget. Tobi: AI will care for you as long as you articulate what you want.','DHH：做出来的原型就是王牌，而且不用再争预算。Tobi：只要你说清楚要什么，AI 就会替你上心。'),parts:[['shelved',35],['budget',5],['built',60]]}];
+function chart3(w){if(!w)return;const el=$('chart3');el.innerHTML='';const nar=w<560,lw=nar?0:250,bh=34,rowh=nar?72:56,h=S3.length*rowh+26;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);const x=d3.scaleLinear([0,100],[lw,w-4]);
+ S3.forEach((r,i)=>{const yy=i*rowh+(nar?22:0);
+  svg.append('text').attr('x',0).attr('y',nar?yy-7:yy+bh/2+5).attr('font-size',13).attr('font-weight',600).text(T(r.n));
+  let acc=0;r.parts.forEach(([k,v])=>{const seg={k,v,row:r,x0:acc};acc+=v;const g=svg.append('g').datum(seg);
+   E2H.bind(g.append('rect').attr('x',x(seg.x0)).attr('y',yy).attr('width',Math.max(0,x(v)-x(0)-2)).attr('height',bh).attr('rx',4).attr('fill',css(PARTS[k].c)),
+    d=>`<b>${TB(d.row.n)}</b><div>${LB(`${d.v} of 100 ideas: ${PARTS[d.k].n.en}`,`100 个想法里有 ${d.v} 个：${PARTS[d.k].n.zh}`)}</div><div>${TB(d.row.d)}</div><div class="nt">${LB('Illustrative numbers.','示意数字。')}</div>`,{links:()=>[ORIG,AT(2518,LK('Watch: the history of the idea guy','看：“点子王”简史'))]});
+   if(x(v)-x(0)>34)g.append('text').attr('x',x(seg.x0)+8).attr('y',yy+bh/2+5).attr('font-size',12.5).attr('font-weight',600).attr('pointer-events','none').style('fill',k==='shelved'?css('--ink'):'#121316').text(v);});});
+ svg.append('g').attr('class','axis').attr('transform',`translate(0,${S3.length*rowh+(nar?14:0)})`).call(d3.axisBottom(x).ticks(nar?4:5).tickFormat(d=>d+'').tickSizeOuter(0));}
+watch($('chart3'),chart3);
+$('chart3').insertAdjacentHTML('afterend',`<div class="legend">${Object.values(PARTS).map(p=>`<span><i style="background:var(${p.c})"></i>${TB(p.n)}</span>`).join('')}</div>`);
+
+/* ---------- chart 4: team sizes on a log scale ---------- */
+const TEAM=[
+ {k:'early',v:7,s:'said',n:LK('Shopify, ~6 years in','Shopify，创办约六年时'),src:LK('Tobi, in the episode: about seven people six years after he started it.','Tobi 在节目里说：创办六年时大约七个人。'),at:1406},
+ {k:'s37',v:60,s:'said',n:LK('37signals today','37signals 现在'),src:LK('DHH, in the episode: about 60 people, which he calls middleweight; the foundational work was done by seven to nine.','DHH 在节目里说：大约 60 人，他觉得算中等偏胖；打基础的工作是七到九个人做的。'),at:1846},
+ {k:'h300',v:300,s:'hyp',n:LK('Shopify, “300 Spartans”','Shopify，“300 斯巴达”'),src:LK('DHH’s hypothetical. As he tells it, Tobi answered: maybe, but why would you?','DHH 的假设。按他的转述，Tobi 的回答是：也许可以，但为什么要这样？'),at:1406},
+ {k:'now',v:7600,s:'data',n:LK('Shopify, end of 2025','Shopify，2025 年底'),src:LK('Shopify’s 10-K: about 7,600 employees at 31 Dec 2025. The speakers round it to 7,000.','Shopify 年报（10-K）：2025 年 12 月 31 日约 7,600 名员工。节目里取整说成 7,000。'),at:1406}];
+function chart4(w){if(!w)return;const el=$('chart4');el.innerHTML='';const nar=w<560,lw=nar?0:210,rowh=nar?54:44,h=TEAM.length*rowh+30;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);const x=d3.scaleLog([3,20000],[lw+8,w-30]);
+ svg.append('g').attr('class','axis').attr('transform',`translate(0,${TEAM.length*rowh+4})`).call(d3.axisBottom(x).tickValues([10,100,1000,10000]).tickFormat(d3.format(',')).tickSizeOuter(0));
+ TEAM.forEach((d,i)=>{const yy=i*rowh+(nar?30:22);
+  svg.append('line').attr('x1',x(3)).attr('x2',x(20000)).attr('y1',yy).attr('y2',yy).attr('stroke',css('--line'));
+  svg.append('text').attr('x',nar?x(3):0).attr('y',nar?yy-12:yy+4).attr('font-size',13).text(T(d.n));
+  const g=svg.append('g').datum(d);
+  E2H.bind(g.append('circle').attr('cx',x(d.v)).attr('cy',yy).attr('r',9).attr('fill',d.s==='hyp'?css('--bg'):d.s==='data'?css('--yel'):css('--teal')).attr('stroke',d.s==='hyp'?css('--yel'):'none').attr('stroke-width',2).attr('stroke-dasharray',d.s==='hyp'?'3 2':null),
+   d=>`<b>${TB(d.n)}: ${d3.format(',')(d.v)}</b><div>${TB(d.src)}</div>`,{links:d=>d.k==='now'?[[LK('Shopify headcount, citing the 10-K','Shopify 员工数（引自 10-K）'),'https://www.makerstations.io/?p=12424','makerstations.io'],ORIG]:[ORIG,AT(d.at,LK('Watch this part','看这一段'))]});
+  g.append('text').attr('x',x(d.v)+(d.v>3000?-14:14)).attr('text-anchor',d.v>3000?'end':'start').attr('y',yy+4).attr('font-size',12.5).attr('font-weight',600).attr('pointer-events','none').text(d3.format(',')(d.v));});}
+watch($('chart4'),chart4);
+$('chart4').insertAdjacentHTML('afterend',`<div class="legend"><span><i style="background:var(--teal);border-radius:50%"></i>${TB(LK('What a speaker says','发言人说的'))}</span><span><i style="border:2px dashed var(--yel);border-radius:50%"></i>${TB(LK('Hypothetical','假设'))}</span><span><i style="background:var(--yel);border-radius:50%"></i>${TB(LK('Filed data','公开披露的数据'))}</span></div>`);
+
+/* ---------- chart 5: Baptists and bootleggers ---------- */
+let m5='ai';
+const BB={
+ pro:{b:LK('Baptists: temperance preachers. Alcohol is the devil’s brew.','浸信会：禁酒布道者。酒是魔鬼的饮料。'),bl:LK('Bootleggers: no legal competition if nobody may sell alcohol','私酒贩子：谁都不准卖酒，就没有合法竞争'),p:LK('Voters and Congress hear the moral case','选民和国会听到的是道德理由'),r:LK('Prohibition, 1920–1933','禁酒令，1920–1933')},
+ ai:{b:LK('True believers in AI doom; Tobi points to effective altruism','真心相信 AI 末日的人；Tobi 点名有效利他主义'),bl:LK('“Whoever benefits the most”, which Tobi doesn’t name','“谁获益最多”，Tobi 没有点名'),p:LK('Every AI conversation is framed as existential risk','每次谈 AI 都被框成生存风险'),r:LK('Rules shaped in Washington and Ottawa, as he describes it','按他的说法，规则在华盛顿和渥太华成形')}};
+const BBTIP={b:LK('Tobi: the front people are the true believers.','Tobi：站在前台的是真信徒。'),bl:LK('Tobi: the bootleggers don’t convince anyone; they push from behind. Whenever something absurd happens, look for the bootleggers behind the Baptists.','Tobi：私酒贩子不负责说服谁，他们在背后推。每当发生荒唐事，就去找浸信会背后的私酒贩子。'),p:LK('Tobi: the system that makes you hear from the believers belongs to whoever benefits.','Tobi：让你听到信徒声音的那套机制，属于获益者。'),r:LK('In the AI case, Tobi says the movement is very well financed and in the process of taking over Washington and Ottawa.','放到 AI 上，Tobi 说这股势力资金非常雄厚，正在拿下华盛顿和渥太华。')};
+function chart5(w){if(!w)return;const el=$('chart5');el.innerHTML='';const nar=w<620,D=BB[m5],ac=css('--yel'),rd=css('--red');
+ const svg=d3.select(el);let s;const box=(k,xx,yy,bw,bh,dash)=>{const g=s.append('g').datum(k);
+  E2H.bind(g.append('rect').attr('x',xx).attr('y',yy).attr('width',bw).attr('height',bh).attr('rx',10).attr('fill',css('--bg2')).attr('stroke',k==='bl'?rd:k==='r'?ac:css('--line')).attr('stroke-width',k==='p'?1:2).attr('stroke-dasharray',dash?'6 4':null),
+   k=>`<b>${TB(D[k])}</b><div>${TB(BBTIP[k])}</div>`,{links:()=>[ORIG,AT(3634,LK('Watch: Baptists, bootleggers and AI doom','看：浸信会、私酒贩子与 AI 末日论')),[LK('Yandle, 1983','Yandle，1983'),'https://www.cato.org/regulation/may/june-1983/bootleggers-baptists-education-regulatory-economist','cato.org']]});
+  g.append('text').attr('x',xx+bw/2).attr('y',yy+bh/2).attr('text-anchor','middle').attr('font-size',13).attr('pointer-events','none').text(T(D[k])).call(wrap,bw-20);};
+ const lab=(x1,y1,x2,y2,t,c,dash,id,anchor)=>{s.append('line').attr('x1',x1).attr('y1',y1).attr('x2',x2).attr('y2',y2).attr('stroke',c).attr('stroke-width',2).attr('stroke-dasharray',dash?'5 4':null).attr('marker-end',`url(#${id})`);
+  s.append('text').attr('x',(x1+x2)/2+(anchor==='start'?8:0)).attr('y',(y1+y2)/2-(anchor==='start'?-4:6)).attr('text-anchor',anchor||'middle').attr('font-size',11.5).style('fill',c).text(t);};
+ if(nar){const bw=(w-12)/2,bh=104,gp=46,h=3*bh+2*gp-14;s=svg.append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);arrowDef(s,'a5a',ac);arrowDef(s,'a5r',rd);
+  box('b',0,0,bw,bh);box('bl',bw+12,0,bw,bh,true);const ph=bh-14;box('p',0,bh+gp,w,ph);box('r',0,bh+gp+ph+gp,w,ph);
+  lab(bw/2,bh+2,bw/2,bh+gp-3,'',ac,false,'a5a');s.append('text').attr('x',bw/2+8).attr('y',bh+gp/2+4).attr('font-size',11.5).style('fill',ac).text(L('out loud','公开'));
+  lab(bw+12+bw/2,bh+2,bw+12+bw/2,bh+gp-3,'',rd,true,'a5r');s.append('text').attr('x',bw+12+bw/2+8).attr('y',bh+gp/2+4).attr('font-size',11.5).style('fill',rd).text(L('from behind','在背后'));
+  lab(w/2,bh+gp+ph+2,w/2,bh+gp+ph+gp-3,'',ac,false,'a5a');return;}
+ const gp=56,bw=(w-2*gp)/3,bh=92,h=2*bh+64;s=svg.append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);arrowDef(s,'a5a',ac);arrowDef(s,'a5r',rd);
+ box('b',0,0,bw,bh);box('p',bw+gp,0,bw,bh);box('r',2*(bw+gp),0,bw,bh);box('bl',bw+gp,bh+64,bw,bh,true);
+ lab(bw+3,bh/2,bw+gp-4,bh/2,L('out loud','公开'),ac,false,'a5a');lab(2*bw+gp+3,bh/2,2*(bw+gp)-4,bh/2,L('a rule','规则'),ac,false,'a5a');
+ lab(bw+gp+bw/2,bh+62,bw+gp+bw/2,bh+3,L('money & pressure, from behind','在背后出钱、施压'),rd,true,'a5r','start');}
+function sync5(){document.querySelectorAll('#m5 button').forEach(b=>b.classList.toggle('on',b.dataset.m===m5));chart5($('chart5').clientWidth);}
+$('m5').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){m5=b.dataset.m;sync5();}});
+watch($('chart5'),chart5);
+
+/* ---------- chart 7: SaaS valuations, peak vs 2026 sale (data) ---------- */
+const VAL=[
+ {k:'airtable',n:'Airtable',a:11.7,b:1.285,bl:'1.29',ay:'2021',d:LK('2021 peak valuation $11.7B → Bending Spoons deal in 2026 at about $1.29B, roughly 2.7× its ~$480M ARR.','2021 年估值峰值 117 亿美元 → 2026 年 Bending Spoons 以约 12.9 亿美元收购，约为其 4.8 亿美元 ARR 的 2.7 倍。'),src:['https://cryptobriefing.com/bending-spoons-acquires-airtable-billion/','cryptobriefing.com']},
+ {k:'miro',n:'Miro',a:17.5,b:1.355,bl:'1.36',ay:'2022',d:LK('January 2022 round at $17.5B → Bending Spoons deal in 2026 at about $1.36B enterprise value, roughly 2.3× its ~$600M ARR.','2022 年 1 月融资估值 175 亿美元 → 2026 年 Bending Spoons 以约 13.6 亿美元企业价值收购，约为其 6 亿美元 ARR 的 2.3 倍。'),src:['https://parsers.vc/news/260915-bending-spoons-acquires-miro--a-new-era-for/','parsers.vc']}];
+function chart7(w){if(!w)return;const el=$('chart7');el.innerHTML='';const nar=w<560,h=nar?250:280,pl=nar?40:70,pr=nar?112:150;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);const x0=pl+10,x1=w-pr,y=d3.scaleLinear([0,20],[h-34,10]);
+ svg.append('g').attr('class','axis').attr('transform',`translate(${pl},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d=>`$${d}B`).tickSizeOuter(0));
+ [[x0,L('Peak (2021–22)','峰值（2021–22）')],[x1,L('Sold (2026)','出售（2026）')]].forEach(([xx,t])=>{svg.append('line').attr('x1',xx).attr('x2',xx).attr('y1',y(20)).attr('y2',y(0)).attr('stroke',css('--line'));svg.append('text').attr('x',xx).attr('y',h-12).attr('text-anchor','middle').attr('font-size',12).style('fill',css('--mute')).text(t);});
+ VAL.forEach((d,i)=>{const c=i?css('--teal'):css('--yel'),g=svg.append('g').datum(d);
+  E2H.bind(g.append('line').attr('x1',x0).attr('x2',x1).attr('y1',y(d.a)).attr('y2',y(d.b)).attr('stroke',c).attr('stroke-width',4).attr('stroke-linecap','round'),
+   d=>`<b>${d.n}</b><div>${TB(d.d)}</div>`,{links:d=>[[LK('Deal coverage','交易报道'),d.src[0],d.src[1]],AT(5184,LK('Watch: DHH on 30× to 2.5×','看：DHH 谈从 30 倍到 2.5 倍'))]});
+  g.append('circle').attr('cx',x0).attr('cy',y(d.a)).attr('r',6).attr('fill',c);g.append('circle').attr('cx',x1).attr('cy',y(d.b)).attr('r',6).attr('fill',c);
+  g.append('text').attr('x',x0+10).attr('y',y(d.a)+(i?-10:22)).attr('font-size',12.5).attr('font-weight',600).text(`${d.n} $${d.a}B`);
+  g.append('text').attr('x',x1+12).attr('y',y(d.b)+(i?18:-8)).attr('font-size',12.5).attr('font-weight',600).text(`${d.n} $${d.bl}B`);});}
+watch($('chart7'),chart7);
+
+E2H.init({article:'dhh-tobi-ai-optimism',gloss:{
+ dhh:{t:LK('DHH (David Heinemeier Hansson)','DHH（David Heinemeier Hansson）'),b:LK('Danish programmer who created Ruby on Rails and co-owns 37signals, the maker of Basecamp and HEY. He also leads Omarchy, a Linux distribution.','丹麦程序员，Ruby on Rails 的作者，37signals（Basecamp、HEY 的出品方）的合伙人。他还主导了 Linux 发行版 Omarchy。'),l:[ORIG,[LK('37signals','37signals'),'https://37signals.com','37signals.com']]},
+ tobi:{t:LK('Tobi Lütke','Tobi Lütke'),b:LK('German-born co-founder and CEO of Shopify, based in Canada. He started by building an online snowboard shop, Snowdevil, on Rails, and was part of the early Rails community.','德国出生、定居加拿大的 Shopify 联合创始人兼 CEO。他最早用 Rails 做了一个网上滑雪板店 Snowdevil，也是早期 Rails 社区的一员。'),l:[ORIG,[LK('Wikipedia: Tobias Lütke','维基百科：Tobias Lütke'),'https://en.wikipedia.org/wiki/Tobias_L%C3%BCtke','wikipedia.org']]},
+ senra:{t:LK('David Senra','David Senra'),b:LK('Host of the Founders podcast, which studies biographies of entrepreneurs. This episode is from a new format in which he talks with two founders at once.','Founders 播客的主持人，专门研读创业者传记。这一期是他的新形式：同时和两位创始人对谈。'),l:[ORIG]},
+ web2:{t:LK('Web 2.0','Web 2.0'),b:LK('The name popularized in the mid-2000s for interactive web applications built after the dot-com crash: user-generated content, rich browser apps, and small teams shipping fast with frameworks like Rails.','2000 年代中期流行起来的说法，指互联网泡沫破裂后兴起的交互式网页应用：用户生成内容、丰富的浏览器应用，以及用 Rails 这类框架快速交付的小团队。'),l:[ORIG,[LK('Wikipedia: Web 2.0','维基百科：Web 2.0'),'https://en.wikipedia.org/wiki/Web_2.0','wikipedia.org']]},
+ dotcom:{t:LK('The dot-com crash','互联网泡沫破裂'),b:LK('The collapse of internet-stock valuations that began in 2000 and ran into 2002. Many startups failed and tech hiring froze, which is the “rubble” DHH describes.','2000 年开始、一直持续到 2002 年的互联网股估值崩盘。大批创业公司倒闭，科技行业招聘冻结，也就是 DHH 说的“废墟”。'),l:[[LK('Wikipedia: Dot-com bubble','维基百科：互联网泡沫'),'https://en.wikipedia.org/wiki/Dot-com_bubble','wikipedia.org'],AT(0,LK('Watch: Web 2.0 came out of rubble','看：Web 2.0 从废墟中诞生'))]},
+ bootload:{t:LK('Bootloader','引导程序'),b:LK('The small program that runs first when a computer starts, whose only job is to load the real operating system. Tobi uses it as a metaphor: Web 2.0 amassed the capital, people and code needed to load the AI age.','电脑开机时最先运行的小程序，唯一的任务是把真正的操作系统加载起来。Tobi 拿它作比喻：Web 2.0 攒下了加载 AI 时代所需的资本、人才和代码。'),l:[ORIG,[LK('Wikipedia: Bootloader','维基百科：引导程序'),'https://en.wikipedia.org/wiki/Bootloader','wikipedia.org']]},
+ rails:{t:LK('Ruby on Rails','Ruby on Rails'),b:LK('A web framework DHH extracted from Basecamp and released as open source in 2004. Early Web 2.0 companies, Shopify and GitHub among them, were built on it. DHH says its best part was the first nine months, when everything was still being named.','DHH 从 Basecamp 里提炼出来、2004 年开源的网页框架。Shopify、GitHub 等一批早期 Web 2.0 公司都建在它上面。DHH 说，它最好的时光是最初九个月，那时一切都还在被命名。'),l:[[LK('rubyonrails.org','rubyonrails.org'),'https://rubyonrails.org','rubyonrails.org'],ORIG]},
+ openclaw:{t:LK('OpenClaw','OpenClaw'),b:LK('An open-source personal AI agent that Peter Steinberger launched in late 2025; it went viral and now sits in an independent foundation, while Steinberger joined OpenAI in February 2026. DHH’s point: his early definition set the terms for a whole category.','Peter Steinberger 在 2025 年底推出的开源个人 AI agent，迅速走红，现由独立基金会管理；Steinberger 本人 2026 年 2 月加入了 OpenAI。DHH 的意思是：他早期的定义为整个品类定下了术语。'),l:[[LK('Fast Company: how OpenClaw was built','Fast Company：OpenClaw 是怎么做出来的'),'https://www.fastcompany.com/91550800/how-peter-steinberger-built-openclaw','fastcompany.com'],ORIG]},
+ pdi:{t:LK('PDI: “please do investigate”','PDI：“请去研究一下”'),b:LK('DHH’s stock reply in the early Rails core team when a suggestion sounded plausibly useful. Tobi says core-team members compared which PDIs they got. Both now see it as the template for prompting agents: hand over a hunch, get back more.','早年 Rails 核心团队里，有人提出听起来有用的建议时，DHH 的固定回复。Tobi 说核心成员还会互相比较各自收到了哪些 PDI。如今两人都把它看作给 agent 写 prompt 的范本：交出一个直觉，拿回更多。'),l:[AT(992,LK('Watch: the original prompt engineer','看：最早的 prompt 工程师')),[LK('This page: three prompts','本页：三个 prompt'),'#s2-more',HERE]]},
+ ideaguy:{t:LK('The idea guy','“点子王”'),b:LK('Tobi’s name for the person with ideas but no way to build them. In Web 2.0 he might be right about everything and still go nowhere; now he can get a prototype done himself.','Tobi 对“有想法却没法做出来的人”的称呼。在 Web 2.0 时代，他可能样样都对，却还是一事无成；现在他可以自己把原型做出来。'),l:[AT(2518,LK('Watch: the history of the idea guy','看：“点子王”简史')),ORIG]},
+ snowdevil:{t:LK('Snowdevil','Snowdevil'),b:LK('The online snowboard shop Tobi and partners launched in 2004, built on Rails. The store software became Shopify.','Tobi 和伙伴在 2004 年用 Rails 搭的网上滑雪板店。店里的软件后来变成了 Shopify。'),l:[[LK('Wikipedia: Tobias Lütke','维基百科：Tobias Lütke'),'https://en.wikipedia.org/wiki/Tobias_L%C3%BCtke','wikipedia.org'],ORIG]},
+ veto:{t:LK('Pocket veto','搁置否决'),b:LK('Originally a US presidential power: kill a bill by simply not signing it. Tobi uses it for engineers in the pre-AI world, who could stop an idea by never getting to it. Good engineers left companies that forgot this, he says.','原指美国总统的一种权力：不签字，法案就自动作废。Tobi 用它形容 AI 之前的工程师：只要一直不去做，就能让一个想法胎死腹中。他说，忘了这一点的公司，好工程师都走了。'),l:[ORIG,[LK('Wikipedia: Pocket veto','维基百科：搁置否决'),'https://en.wikipedia.org/wiki/Pocket_veto','wikipedia.org']]},
+ compadv:{t:LK('Comparative advantage','比较优势'),b:LK('David Ricardo’s 1817 idea that countries gain by specializing in what they produce relatively best and trading. DHH applies it loosely: let the French make cheese, the Americans software, the Chinese EVs.','David Ricardo 在 1817 年提出的观点：各国专做自己相对最擅长的东西再互相交易，大家都得益。DHH 是比较宽泛地借用：让法国人做奶酪，美国人做软件，中国人做电动车。'),l:[[LK('Wikipedia: Comparative advantage','维基百科：比较优势'),'https://en.wikipedia.org/wiki/Comparative_advantage','wikipedia.org'],AT(3284,LK('Watch: China, cars and software','看：中国、汽车和软件'))]},
+ s37:{t:LK('37signals','37signals'),b:LK('DHH and Jason Fried’s company, maker of Basecamp and HEY. Famously small and profitable, it never took venture capital; DHH puts it at about 60 people.','DHH 和 Jason Fried 的公司，Basecamp 和 HEY 的出品方。以小而赚钱出名，从没拿过风投；DHH 说现在大约 60 人。'),l:[[LK('37signals','37signals'),'https://37signals.com','37signals.com'],ORIG]},
+ pie:{t:LK('The fixed-pie view','“蛋糕就这么大”'),b:LK('The assumption that there is a set amount of work to go around, so productivity must mean fewer jobs. Economists call it the lump-of-labour fallacy. DHH doesn’t use the term, but this is the view he rejects.','一种假设：要做的工作总量是固定的，所以生产力提高就一定意味着工作变少。经济学家称之为“劳动总量谬误”。DHH 没用这个词，但他反驳的正是这种看法。'),l:[[LK('Wikipedia: Lump of labour fallacy','维基百科：劳动总量谬误'),'https://en.wikipedia.org/wiki/Lump_of_labour_fallacy','wikipedia.org'],AT(2000,LK('Watch: the pie is exploding','看：蛋糕在爆炸式变大'))]},
+ negviz:{t:LK('Negative visualization','消极想象'),b:LK('A Stoic exercise: imagine losing what you have so you value it and prepare. DHH runs it on his career: if he were zeroed out tomorrow, which tools and influences would he want? He says it is no longer theoretical for pure software companies.','斯多葛派的一种练习：想象失去现有的一切，从而珍惜并做好准备。DHH 把它用在职业上：如果明天一切清零，他想要哪些工具、哪些影响？他说，对纯软件公司来说，这已经不只是假设了。'),l:[[LK('Wikipedia: Negative visualization','维基百科：消极想象'),'https://en.wikipedia.org/wiki/Negative_visualization','wikipedia.org'],AT(1846,LK('Watch: why they would start over','看：为什么他们乐意从头再来'))]},
+ baptists:{t:LK('Bootleggers and Baptists','私酒贩子与浸信会'),b:LK('Economist Bruce Yandle’s 1983 theory: durable regulation tends to need two groups, “Baptists” with a moral case and “bootleggers” who profit from the rule. Under Prohibition, preachers wanted bars shut, and bootleggers gained from the same law.','经济学家 Bruce Yandle 1983 年提出的理论：一条能长期存在的管制，往往需要两类人支持，一类是有道德理由的“浸信会”，一类是从规则中获利的“私酒贩子”。禁酒令时期，布道者想关掉酒吧，私酒贩子从同一条法律中获利。'),l:[[LK('Yandle, Regulation, 1983','Yandle，《Regulation》，1983'),'https://www.cato.org/regulation/may/june-1983/bootleggers-baptists-education-regulatory-economist','cato.org'],AT(3634,LK('Watch: Tobi on Prohibition','看：Tobi 谈禁酒令'))]},
+ ea:{t:LK('Effective altruism','有效利他主义'),b:LK('A movement from the late 2000s that tries to use evidence to do the most good. Part of it came to prioritize existential risk from advanced AI. Calling it a “cult” and a “modern religion” is Tobi’s characterization.','2000 年代末兴起的一场运动，主张用证据去做最大的善。其中一部分人后来把先进 AI 带来的生存风险当作头等大事。称它为“邪教”“现代宗教”，是 Tobi 的说法。'),l:[[LK('Wikipedia: Effective altruism','维基百科：有效利他主义'),'https://en.wikipedia.org/wiki/Effective_altruism','wikipedia.org'],AT(3634,LK('Watch this part','看这一段'))]},
+ pdoom:{t:LK('P(doom) and the paperclip maximizer','P(doom) 与回形针最大化器'),b:LK('P(doom) is shorthand for someone’s estimated probability that AI ends in catastrophe. The paperclip maximizer is Nick Bostrom’s thought experiment about an AI that turns everything into paperclips because that is its goal.','P(doom) 是“AI 导致灾难的概率”的简写，指某人自己的估计。回形针最大化器是 Nick Bostrom 的思想实验：一个 AI 以造回形针为目标，最后把一切都变成回形针。'),l:[[LK('Wikipedia: Instrumental convergence','维基百科：工具趋同'),'https://en.wikipedia.org/wiki/Instrumental_convergence','wikipedia.org'],ORIG]},
+ cars:{t:LK('Traffic deaths','交通死亡'),b:LK('DHH cites 42,000 US road deaths a year. NHTSA’s latest early estimate is lower: about 36,640 in 2025, down 6.7% on 2024. His point holds either way: society accepts a large known cost for transport.','DHH 说美国每年有 42,000 人死于车祸。NHTSA 最新的初步估计要低一些：2025 年约 36,640 人，比 2024 年下降 6.7%。不管哪个数，他的论点都成立：为了交通，社会接受了一个很大的已知代价。'),l:[[LK('NHTSA, 2025 early estimate','NHTSA，2025 年初步估计'),'https://www.nhtsa.gov/press-releases/traffic-deaths-2025-early-estimates-2024-annual','nhtsa.gov'],ORIG]},
+ dfw:{t:LK('David Foster Wallace on irony','David Foster Wallace 论反讽'),b:LK('In the 1993 essay “E Unibus Pluram”, Wallace argued that irony and fear of ridicule had become the default stance of American culture. DHH remembers it as about 20 years ago; it was 1993.','在 1993 年的随笔《E Unibus Pluram》里，Wallace 认为反讽和怕被嘲笑已经成了美国文化的默认姿态。DHH 记得是大约 20 年前的事，其实是 1993 年。'),l:[[LK('Salon on the essay','Salon 谈这篇随笔'),'https://www.salon.com/2014/04/27/what_david_foster_wallace_got_wrong_about_irony_our_culture_doesnt_have_nearly_enough_of_it','salon.com'],ORIG]},
+ openw:{t:LK('Open-weight models','开放权重模型'),b:LK('AI models whose trained parameters are published so anyone can download, run and modify them on their own hardware. Hugging Face reported in late 2026 that most of the most-liked open models now come from labs in China.','训练好的参数公开发布的 AI 模型，任何人都能下载，在自己的硬件上运行、修改。Hugging Face 在 2026 年底的报告里说，最受欢迎的开放模型大多来自中国的实验室。'),l:[[LK('Coverage of the Hugging Face report','关于 Hugging Face 报告的报道'),'https://letsdatascience.com/blog/congress-wants-id-checks-chinese-ai-downloads-quantized-copies','letsdatascience.com'],AT(4392,LK('Watch: will open-weight AI survive?','看：开放权重 AI 能活下来吗'))]},
+ msoss:{t:LK('Microsoft vs open source','Microsoft 与开源'),b:LK('Around the turn of the millennium Microsoft treated Linux and open source as a strategic threat; internal memos leaked in 1998 became known as the Halloween documents. DHH: it was not at all clear then that open source would win.','千禧年前后，Microsoft 把 Linux 和开源视为战略威胁；1998 年泄露的内部备忘录被称为“万圣节文件”。DHH 说：当时根本看不出开源会赢。'),l:[[LK('Wikipedia: Halloween documents','维基百科：万圣节文件'),'https://en.wikipedia.org/wiki/Halloween_documents','wikipedia.org'],ORIG]},
+ trace:{t:LK('TRACE Act','TRACE 法案'),b:LK('H.R. 11301, introduced on 9 December 2026 by Reps. Josh Gottheimer and John Moolenaar. It would require platforms to verify who downloads certain powerful open-weight models. It is a proposal, not law. The speakers don’t name it.','H.R. 11301，由众议员 Josh Gottheimer 和 John Moolenaar 于 2026 年 12 月 9 日提出。它要求平台核实下载某些强大开放权重模型的人的身份。目前只是提案，不是法律。节目里没有点名这个法案。'),l:[[LK('Crypto Briefing on TRACE and SAFE AI','Crypto Briefing：TRACE 与 SAFE AI'),'https://cryptobriefing.com/fire-warns-safe-ai-trace-acts-open-source/','cryptobriefing.com']]},
+ safeai:{t:LK('SAFE AI Act (discussion draft)','SAFE AI 法案（讨论稿）'),b:LK('A House discussion draft from early December 2026 that would require safety evaluations before releasing models trained with at least 10^26 operations. It doesn’t ban open weights, but by FourWeekMBA’s count its default notice period can be 60 days for an open release versus 45 for a closed one.','2026 年 12 月初的一份众议院讨论稿，要求训练算力达到 10^26 次运算的模型在发布前做安全评估。它不禁止开放权重，但按 FourWeekMBA 的计算，开放发布的默认通知期最长可达 60 天，封闭发布为 45 天。'),l:[[LK('FourWeekMBA on the draft','FourWeekMBA 谈这份草案'),'https://fourweekmba.com/ai-safe-ai-act-draft-open-weight-releases-could-wait-60-days/','fourweekmba.com']]},
+ carban:{t:LK('The Chinese car ban','中国汽车禁令'),b:LK('On 9 December 2026 the House passed the Connected Vehicle Security Act by voice vote. It would bar Chinese vehicles until at least 2042, with room to extend; its path through the Senate is uncertain. DHH says this cuts America off from competing with the best.','2026 年 12 月 9 日，众议院以口头表决通过《联网汽车安全法》，至少到 2042 年禁止中国汽车进入美国，还可以延长；能否在参议院过关尚不确定。DHH 说，这等于让美国不再和最强者竞争。'),l:[[LK('House passes the ban','众议院通过禁令'),'https://stockanalysis.com/news/house-passes-chinese-car-ban/','stockanalysis.com'],ORIG]},
+ omarchy:{t:LK('Omarchy','Omarchy'),b:LK('DHH’s opinionated Linux setup built on Arch Linux and the Hyprland window manager, released in 2025 under the MIT license. In the episode he calls it a way to give people a direct, positive experience of creating with AI.','DHH 基于 Arch Linux 和 Hyprland 窗口管理器做的一套很有主见的 Linux 配置，2025 年以 MIT 许可证发布。他在节目里说，这是让人们亲手体验“用 AI 创造”的一种方式。'),l:[[LK('Omarchy on GitHub','GitHub 上的 Omarchy'),'https://github.com/basecamp/omarchy','github.com'],ORIG]},
+ oppen:{t:LK('Truman and Oppenheimer','杜鲁门与奥本海默'),b:LK('After an October 1945 meeting in which Oppenheimer spoke of blood on his hands, Truman wrote in a 1946 memo that he had received a letter from a “cry baby” scientist. DHH uses the story to argue that inventors are poor forecasters of a technology’s future.','1945 年 10 月的一次会面里，奥本海默说自己手上沾了血；1946 年杜鲁门在一份备忘录里称他是“爱哭鬼”科学家。DHH 用这个故事说明：发明者并不擅长预测一项技术的未来。'),l:[[LK('Bunk History: Blood on our hands','Bunk History：手上沾血'),'https://www.bunkhistory.org/resources/blood-on-our-hands','bunkhistory.org'],AT(5184,LK('Watch this part','看这一段'))]},
+ bspoons:{t:LK('Bending Spoons','Bending Spoons'),b:LK('An Italian company that buys established software businesses at low revenue multiples and runs them leaner; it went public in 2026. Its 2026 deals for Airtable (~2.7× ARR) and Miro (~2.3× ARR) are the kind of price-setting DHH means.','一家意大利公司，以较低的营收倍数收购成熟的软件业务，再用更精简的方式运营；2026 年上市。它在 2026 年收购 Airtable（约 2.7 倍 ARR）和 Miro（约 2.3 倍 ARR），正是 DHH 说的那种定价。'),l:[[LK('Airtable deal','Airtable 交易'),'https://cryptobriefing.com/bending-spoons-acquires-airtable-billion/','cryptobriefing.com'],[LK('Miro deal','Miro 交易'),'https://parsers.vc/news/260915-bending-spoons-acquires-miro--a-new-era-for/','parsers.vc']]}
+}});
+}
+</script>
+</body>
+</html>
