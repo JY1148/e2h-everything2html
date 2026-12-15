@@ -10,31 +10,34 @@ window.L=function(en,zh){return l==='zh'?zh:en};
 window.LB=function(en,zh){return l==='en'?en:l==='zh'?zh:'<span lang="en">'+en+'</span><span lang="zh">'+zh+'</span>'};
 window.T=function(o){return o==null?'':typeof o==='string'?o:window.L(o.en,o.zh)};
 window.TB=function(o){return o==null?'':typeof o==='string'?o:window.LB(o.en,o.zh)};})();</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--bg3:#2f1f37;--ink:#f6eef8;--mute:#bfaecb;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#9be3c3;--gold:#f3d27a;--blue:#8ab4ff;--line:#3d2b46;--acc-l2:#ff8fa3;--fold-bg:#24162b;--hl-l2:rgba(255,143,163,.16);--mode-on-ink:#1a0f1f;--pop-acc:#a3324a;--pop-link:#5b2a86}
+/* An engineering blueprint: Prussian-blue sheet, white linework on a 24 px grid, and safety orange only where something
+   is at risk or on the hot path. The system map is the drawing; everything else stays quiet. */
+:root{color-scheme:dark;--bg:#0F2B4C;--bg2:#143762;--bg3:#1B4475;--ink:#EEF4FF;--mute:#A9BEDC;--rose:#FF8A3D;--dusk:#7895C2;--ok:#8FE0B8;--gold:#F2D27A;--blue:#9CC3FF;--line:#2E5587;
+ --acc-l2:#FF8A3D;--fold-bg:#143762;--hl-l2:rgba(255,138,61,.16);--mode-on-ink:#0F2B4C;--pop-acc:#B4500E;--pop-link:#1F4E8C;--pop-mute:#55617a;--pop-line:#e2e8f2}
 html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
 html[data-lang=bi] [lang=zh]{display:block;opacity:.8;font-size:.92em;margin-top:.2em}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight","Noto Sans SC",sans-serif;line-height:1.15;margin:0}
-h2{font-size:clamp(26px,4.6vw,40px);font-weight:600}h3{font-size:18px;font-weight:600;margin:22px 0 6px}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16.5px/1.7 Barlow,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Noto Sans SC",sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4.6vw,44px);font-weight:700;max-width:24ch}h3{font-size:18px;font-weight:600;margin:22px 0 6px}
 p{margin:10px 0;max-width:68ch}a{color:var(--rose)}code{font-size:.9em;background:var(--bg3);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .w{max-width:1100px;margin:0 auto;padding:0 18px}
 section{padding:60px 0;border-top:1px solid var(--line)}
-.k{color:var(--rose)}.m{color:var(--mute)}.small{font-size:13px;color:var(--mute)}.kick{font-size:13px;color:var(--rose);margin-bottom:6px}
+.k{color:var(--rose)}.m{color:var(--mute)}.small{font-size:13px;color:var(--mute)}
 button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--dusk);background:var(--bg3);color:var(--ink);cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
-button.on,button.pri{background:var(--rose);color:#1a0f1f;border-color:var(--rose);font-weight:600}
+button.on,button.pri{background:var(--rose);color:#0F2B4C;border-color:var(--rose);font-weight:600}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px;align-items:start}
 .panel{background:var(--bg2);border-radius:16px;padding:18px}
 input[type=range]{width:100%;accent-color:var(--rose);height:32px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .scroll{overflow-x:auto}
 .chart svg{display:block;width:100%;overflow:visible}
-.chart text{fill:var(--ink);font-family:Inter,"Noto Sans SC",sans-serif}
+.chart text{fill:var(--ink);font-family:Barlow,"Noto Sans SC",sans-serif}
 .note{font-size:12px;color:var(--mute);margin-top:6px}
-.head{margin:0 0 4px;font-size:clamp(20px,3vw,26px);font-weight:600;font-family:"Inter Tight","Noto Sans SC",sans-serif;line-height:1.25}
+.head{margin:0 0 4px;font-size:clamp(20px,3vw,26px);font-weight:600;font-family:"Barlow Semi Condensed","Noto Sans SC",sans-serif;line-height:1.25}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -42,13 +45,14 @@ input[type=range]{width:100%;accent-color:var(--rose);height:32px}
 
 <style>
 header.top{padding:40px 0 18px}
-header.top h1{font-size:clamp(32px,6vw,56px);font-weight:300;max-width:20ch}
+header.top{border-bottom:1px solid var(--line)}
+header.top h1{font-size:clamp(36px,6.4vw,64px);font-weight:600;max-width:19ch;letter-spacing:-.005em}
 .by{font-size:13px;color:var(--mute);margin-bottom:12px}
 .thesis{font-size:17px;max-width:62ch;margin-top:14px}
 </style>
 <header class="top"><div class="w">
-  <div class="by"><span lang="en">A close reading of Katelyn Lesse (head of platform, Anthropic), “The new set of problems for engineers to solve” · 2026-10-25</span><span lang="zh">解读 · Katelyn Lesse（Anthropic 平台负责人）《The new set of problems for engineers to solve》· 2026-10-25</span></div>
-  <h1><span lang="en">Before multi-agent systems can take on the hardest problems, someone has to solve <span class="k">these twelve</span> engineering ones</span><span lang="zh">多智能体要解决最难的问题，先得有人解决<span class="k">这十二个</span>工程问题</span></h1>
+  <div class="by"><span lang="en">A close reading of “The new set of problems for engineers to solve” by Katelyn Lesse, head of platform at Anthropic, published on 25 October 2026.</span><span lang="zh">解读 Anthropic 平台负责人 Katelyn Lesse 2026 年 10 月 25 日发表的《The new set of problems for engineers to solve》。</span></div>
+  <h1><span lang="en">Before multi-agent systems can take on the hardest problems, someone has to solve these twelve engineering ones</span><span lang="zh">多智能体要解决最难的问题，先得有人解决这十二个工程问题</span></h1>
   <p class="thesis"><span lang="en">The author's argument: models will keep improving, but when thousands of agents work together for long stretches, four kinds of problems — <b>infrastructure, identity and access, security and isolation, monitoring and halting</b> — stand between that power and its use. Below, they are broken into twelve sub-problems, each placed by how close it is to being solved.</span><span lang="zh">作者的判断：模型会越来越强，但上千个 agent 长期协同时，<b>基础设施、身份权限、安全隔离、监控熔断</b>四类问题没人解决，能力就释放不出来。下面把它们拆成十二个子问题，看各自离“解决”还有多远。</span></p>
   <div id="modebar"></div>
 </div></header>
@@ -70,7 +74,7 @@ header.top h1{font-size:clamp(32px,6vw,56px);font-weight:300;max-width:20ch}
 .mxtop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:820px){.mxtop{grid-template-columns:minmax(0,1fr)}}
 #detail{position:sticky;top:16px}
-#detail .tagd{display:inline-block;font-size:12px;padding:2px 10px;border-radius:10px;color:#1a0f1f;font-weight:600}
+#detail .tagd{display:inline-block;font-size:12px;padding:2px 10px;border-radius:10px;color:#0F2B4C;font-weight:600}
 #detail h3{margin:10px 0 4px;font-size:20px}
 #detail .lvl{font-size:13px;color:var(--mute)}
 #detail dl{margin:10px 0 0}#detail dt{font-size:12px;color:var(--rose);margin-top:10px}#detail dd{margin:2px 0 0;font-size:15px}
@@ -103,10 +107,9 @@ header.top h1{font-size:clamp(32px,6vw,56px);font-weight:300;max-width:20ch}
 #lens .chips button{min-height:40px}
 #lensList{font-size:14px;margin:8px 0 0;padding-left:0;list-style:none}
 #lensList li{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
-#lensList i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#1a0f1f}
+#lensList i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#0F2B4C}
 </style>
 <section id="lens"><div class="w">
-  <div class="kick"><span lang="en">Where these problems come from</span><span lang="zh">这些问题从哪来</span></div>
   <h2><span lang="en">Agents grew from one-question chats into thousands working together</span><span lang="zh">agent 从一问一答，长成了上千个一起干活</span></h2>
   <div id="animsys"></div>
   <div class="steps" id="steps"></div>
@@ -135,7 +138,6 @@ header.top h1{font-size:clamp(32px,6vw,56px);font-weight:300;max-width:20ch}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}}
 </style>
 <section id="infra"><div class="w">
-  <div class="kick"><span lang="en">① Infrastructure</span><span lang="zh">① 基础设施</span></div>
   <h2><span lang="en">Agents mostly wait, and their shape doesn't match what Kubernetes is good at</span><span lang="zh">agent 大部分时间在等，形态也和 K8s 擅长的应用对不上</span></h2>
   <p><span lang="en">The industry runs on <span class="t" data-k="k8s">Kubernetes</span>, built for stateless, replicated services. Agents are the opposite: isolated, stateful, single-instance, and <span class="t" data-k="wait" data-a="a-wait">spending much of their time waiting on tools, inference, other agents or people</span>. One new direction the author names is Google's <span class="t" data-k="substrate">Agent Substrate</span>.</span><span lang="zh">行业一直跑在 <span class="t" data-k="k8s">Kubernetes</span> 上，它为无状态、可复制的服务而设计。agent 恰好相反：隔离、有状态、单实例，<span class="t" data-k="wait" data-a="a-wait">大量时间花在等工具、等推理、等别的 agent、等人</span>。作者点名的新方向之一是 Google 的 <span class="t" data-k="substrate">Agent Substrate</span>。</span></p>
   <div class="panel" style="margin-top:16px">
@@ -163,12 +165,11 @@ header.top h1{font-size:clamp(32px,6vw,56px);font-weight:300;max-width:20ch}
 .node.u{border-color:var(--ok)}.node.api{border-color:var(--rose)}
 .arr{color:var(--mute)}
 pre{background:#120a16;border-radius:12px;padding:14px;font-size:13px;line-height:1.5;color:#e9dcf0;margin:10px 0;overflow-x:auto}
-.q{border-left:3px solid var(--rose);padding:6px 14px;margin:12px 0;background:var(--bg3);border-radius:0 10px 10px 0;font-size:14px}
+.q{border:1px solid var(--line);padding:8px 14px;margin:12px 0;background:var(--bg3);border-radius:10px;font-size:14px}
 .scope{display:flex;flex-direction:column;gap:4px;margin:10px 0}
-.scope div{height:22px;border-radius:5px;background:var(--blue);font-size:11.5px;color:#1a0f1f;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;transition:width .4s}
+.scope div{height:22px;border-radius:5px;background:var(--blue);font-size:11.5px;color:#0F2B4C;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;transition:width .4s}
 </style>
 <section id="iam"><div class="w">
-  <div class="kick"><span lang="en">② Identity and access</span><span lang="zh">② 身份与权限</span></div>
   <h2><span lang="en">“Who did it” has building blocks; “what may it do” is wide open</span><span lang="zh">“是谁干的”有积木可用，“该让它干什么”还是空白</span></h2>
   <p><span lang="en"><b>Authentication</b> — knowing which agent took an action — can borrow from the microservices world, such as <span class="t" data-k="spiffe">workload identity with short-lived certificates</span>. <b>Authorization</b> is much more open: most agents <span class="t" data-k="obo" data-a="a-obo">act on behalf of a person</span>, using that person's identity and credentials.</span><span lang="zh"><b>认证</b>，也就是识别是哪个 agent 做了某件事，可以借用微服务时代的积木，比如<span class="t" data-k="spiffe">用短期证书的工作负载身份</span>。<b>授权</b>却大片空白：大多数 agent <span class="t" data-k="obo" data-a="a-obo">代表某个人</span>工作，借用这个人的身份和凭证。</span></p>
   <p><span lang="en">The author lists three open problems: logs can't tell the agent from the person; when a task runs for weeks, how a person can meaningfully <span class="t" data-k="consent" data-a="a-consent">consent</span>; and when agents use their own identity, on what grounds one agent should <span class="t" data-k="a2a">trust another</span>.</span><span lang="zh">作者列了三个没解决的问题：日志里分不清是 agent 还是本人做的；任务连跑几周，人怎么有意义地<span class="t" data-k="consent" data-a="a-consent">“同意”</span>；agent 用自己的身份时，agent 之间凭什么<span class="t" data-k="a2a">互信</span>。</span></p>
@@ -185,7 +186,6 @@ pre{background:#120a16;border-radius:12px;padding:14px;font-size:13px;line-heigh
 #net{width:100%;height:320px;display:block;background:#140b18;border-radius:12px;touch-action:manipulation}
 </style>
 <section id="sec"><div class="w">
-  <div class="kick"><span lang="en">③ Security and isolation</span><span lang="zh">③ 安全与隔离</span></div>
   <h2><span lang="en">Vulnerabilities are surfacing far faster than they get patched</span><span lang="zh">漏洞冒出来的速度，已经远远超过修补的速度</span></h2>
   <p><span lang="en">Thousands of agents run on unpatched software and read untrusted content; one compromise can <span class="t" data-k="infect" data-a="a-infect">spread</span> through the whole system. The author's call: engineers should find ways to harden <span class="t" data-k="core">core software</span>, and use <span class="t" data-k="sandbox" data-a="a-sandbox">strongly isolated sandboxes</span> to contain the <span class="t" data-k="blast">blast radius</span>. The two charts below use real data.</span><span lang="zh">上千个 agent 跑在没修好的软件上，读着不可信的内容，一个失守就可能<span class="t" data-k="infect" data-a="a-infect">传染</span>整个系统。作者的主张：工程师要想办法加固<span class="t" data-k="core">核心软件</span>，并用<span class="t" data-k="sandbox" data-a="a-sandbox">强隔离沙箱</span>限制<span class="t" data-k="blast">爆炸半径</span>。下面两组是真实数据。</span></p>
   <div class="dual" style="margin-top:18px">
@@ -201,13 +201,12 @@ pre{background:#120a16;border-radius:12px;padding:14px;font-size:13px;line-heigh
 <style>
 .span{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;align-items:center;margin:4px 0;font-size:13px}
 .span .t{height:16px;border-radius:4px;background:var(--dusk)}
-.span .t.bad{background:#ff5d73}
-.meter{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--ok),var(--gold),#ff5d73);position:relative;margin:10px 0}
+.span .t.bad{background:#FF5A4F}
+.meter{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--ok),var(--gold),#FF5A4F);position:relative;margin:10px 0}
 .meter i{position:absolute;top:-5px;width:4px;height:24px;background:var(--ink);border-radius:2px;transition:left .3s}
-#kill{background:#ff5d73;border-color:#ff5d73;color:#1a0f1f;font-weight:700}
+#kill{background:#FF5A4F;border-color:#FF5A4F;color:#0F2B4C;font-weight:700}
 </style>
 <section id="mon"><div class="w">
-  <div class="kick"><span lang="en">④ Monitoring and halting</span><span lang="zh">④ 监控与熔断</span></div>
   <h2><span lang="en">Seeing it and stopping it are doable; knowing when to is the hard part</span><span lang="zh">看得见、停得下，最难的是“看懂”</span></h2>
   <p><span lang="en">The author wants three things: <span class="t" data-k="otel">tracing across agents</span>, where no agent can ever modify any trace; a <span class="t" data-k="kill" data-a="a-kill">kill switch</span> that monitoring can trigger, stopping the whole system at once and cutting off its credentials; and — the genuinely hard part — telling when the system is heading the wrong way. Well-meant persistence can look a lot like malice, such as repeatedly trying to reach a domain that isn't allowlisted.</span><span lang="zh">作者要三样东西：<span class="t" data-k="otel">跨 agent 的链路追踪</span>，且 agent 永远改不了任何 trace；监控能触发、一次停下整个系统并吊销凭证的<span class="t" data-k="kill" data-a="a-kill">总开关</span>；以及真正的难点，判断系统是不是跑偏了。好意的执着看起来很像恶意，比如反复访问白名单外的域名。</span></p>
   <details class="fold" id="sim-mon"><summary><span lang="en">Try it: persistence, or overstepping?</span><span lang="zh">动手试试：是执着，还是越界？</span></summary><p class="small"><span lang="en">A research agent blocked by the allowlist keeps retrying. Drag the retry count and toggle the extra behaviours; the trace and risk needle follow. Scoring rules are illustrative.</span><span lang="zh">一个研究 agent 被白名单挡住后反复重试。拖动重试次数、打开附带特征，trace 和风险指针会跟着变。打分规则为演示设定。</span></p>
@@ -221,7 +220,6 @@ pre{background:#120a16;border-radius:12px;padding:14px;font-size:13px;line-heigh
 </div></section>
 
 <section id="eng"><div class="w">
-  <div class="kick"><span lang="en">For engineers in an identity crisis</span><span lang="zh">写给有“身份危机”的工程师</span></div>
   <h2><span lang="en">This open ground is where your skills count</span><span lang="zh">这片空白，就是你的技能派上用场的地方</span></h2>
   <p><span lang="en">The author closes by saying whether these problems get solved depends on engineers, and encourages going deep in these areas, learning new things and forming opinions. The right-hand column of the opening matrix is where the bets are.</span><span lang="zh">作者的结尾：这些问题能不能被解决，取决于工程师。她建议在这些领域钻深、学新东西、形成自己的观点。开头矩阵右边那一列，就是最值得下注的地方。</span></p>
   <div class="row"><button id="backTop"></button></div>
@@ -255,7 +253,7 @@ pre{background:#120a16;border-radius:12px;padding:14px;font-size:13px;line-heigh
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const X='https://x.com/katelyn_lesse/status/2114542280535318557';
-const C={rose:'#ff8fa3',dusk:'#8f7aa8',ok:'#9be3c3',gold:'#f3d27a',blue:'#8ab4ff',mute:'#bfaecb',line:'#3d2b46',bg3:'#2f1f37',red:'#ff5d73',ink:'#f6eef8'};
+const C={rose:'#FF8A3D',dusk:'#7895C2',ok:'#8FE0B8',gold:'#F2D27A',blue:'#9CC3FF',mute:'#A9BEDC',line:'#2E5587',bg3:'#1B4475',red:'#FF5A4F',ink:'#EEF4FF'};
 document.title=L('Multi-agent engineering problems','多智能体的工程新难题')+' · e2h';
 const DOM={infra:{c:C.gold,n:{en:'Infrastructure',zh:'基础设施'}},iam:{c:C.blue,n:{en:'Identity and access',zh:'身份与权限'}},sec:{c:C.rose,n:{en:'Security and isolation',zh:'安全与隔离'}},mon:{c:C.ok,n:{en:'Monitoring and halting',zh:'监控与熔断'}}};
 const LV=[{en:'Building blocks exist',zh:'有现成积木'},{en:'Getting started',zh:'正在起步'},{en:'Wide open',zh:'大片空白'}];
@@ -321,12 +319,12 @@ function sysmap(w){if(!w)return;
  const el=$('sysmap');el.innerHTML='';const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
  const LN=LENS[lens],col=DOM[lens].c,pos=k=>[NODES[k][0]*w,NODES[k][1]*h];
  EDGES.forEach(([a,b])=>{const on=LN.e.includes(a+'-'+b);const [x1,y1]=pos(a),[x2,y2]=pos(b);svg.append('line').attr('x1',x1).attr('y1',y1).attr('x2',x2).attr('y2',y2).attr('stroke',on?col:C.line).attr('stroke-width',on?3:1.5);});
- Object.keys(NODES).forEach(k=>{const [x,y]=pos(k),on=LN.n.includes(k);svg.append('rect').attr('x',x-bw/2).attr('y',y-17).attr('width',bw).attr('height',34).attr('rx',8).attr('fill',on?'#2a2140':C.bg3).attr('stroke',on?col:C.line).attr('stroke-width',on?2:1);svg.append('text').attr('x',x).attr('y',y+5).attr('text-anchor','middle').attr('font-size',fs).text(T(NODES[k][2]));});
- LN.m.forEach(([k],i)=>{const [x,y]=pos(k);svg.append('circle').attr('cx',x+bw/2-2).attr('cy',y-17).attr('r',10).attr('fill',col);svg.append('text').attr('x',x+bw/2-2).attr('y',y-13).attr('text-anchor','middle').attr('font-size',11).attr('font-weight',700).style('fill','#1a0f1f').text(i+1);});
+ Object.keys(NODES).forEach(k=>{const [x,y]=pos(k),on=LN.n.includes(k);svg.append('rect').attr('x',x-bw/2).attr('y',y-17).attr('width',bw).attr('height',34).attr('rx',8).attr('fill',on?'#21508A':C.bg3).attr('stroke',on?col:C.line).attr('stroke-width',on?2:1);svg.append('text').attr('x',x).attr('y',y+5).attr('text-anchor','middle').attr('font-size',fs).text(T(NODES[k][2]));});
+ LN.m.forEach(([k],i)=>{const [x,y]=pos(k);svg.append('circle').attr('cx',x+bw/2-2).attr('cy',y-17).attr('r',10).attr('fill',col);svg.append('text').attr('x',x+bw/2-2).attr('y',y-13).attr('text-anchor','middle').attr('font-size',11).attr('font-weight',700).style('fill','#0F2B4C').text(i+1);});
 }
 function lensUI(){$('lchips').innerHTML=Object.keys(LENS).map(k=>`<button class="${k===lens?'on':''}" data-k="${k}">${T(DOM[k].n)}</button>`).join('');
  $('lensList').innerHTML=LENS[lens].m.map((m,i)=>`<li><i style="background:${DOM[lens].c}">${i+1}</i><span>${TB(m[1])}</span></li>`).join('');
- $('lensGo').innerHTML=`<a href="#${lens}">${L(`Go to “${DOM[lens].n.en}” →`,`展开“${DOM[lens].n.zh}”这一节 →`)}</a>`;sysmap($('sysmap').clientWidth);}
+ $('lensGo').innerHTML=`<a href="#${lens}">${L(`Read the “${DOM[lens].n.en}” section`,`展开“${DOM[lens].n.zh}”这一节`)}</a>`;sysmap($('sysmap').clientWidth);}
 $('lchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lens=b.dataset.k;lensUI();}});
 watch($('sysmap'),sysmap);lensUI();
 
@@ -444,10 +442,10 @@ function build(){N=[];E=[];const k=22;for(let i=0;i<k;i++){const a=i/k*Math.PI*2
 function sizeNet(){const r=nv.getBoundingClientRect(),d=devicePixelRatio||1;NW=r.width;NH=r.height;nv.width=NW*d;nv.height=NH*d;nx.setTransform(d,0,0,d,0,0);drawNet();}
 const px=n=>[n.x*NW,n.y*NH];
 function drawNet(){nx.clearRect(0,0,NW,NH);
- for(const [a,b] of E){const A=px(N[a]),B=px(N[b]),hot=N[a].inf||N[b].inf;nx.strokeStyle=hot?'rgba(255,93,115,.7)':'rgba(143,122,168,.35)';nx.lineWidth=hot?1.6:1;nx.beginPath();nx.moveTo(...A);nx.lineTo(...B);nx.stroke();}
+ for(const [a,b] of E){const A=px(N[a]),B=px(N[b]),hot=N[a].inf||N[b].inf;nx.strokeStyle=hot?'rgba(255,90,79,.7)':'rgba(120,149,194,.35)';nx.lineWidth=hot?1.6:1;nx.beginPath();nx.moveTo(...A);nx.lineTo(...B);nx.stroke();}
  const M=[NW/2,NH/2],bad=N.some(n=>n.inf&&n.mem)&&!iso;
  for(const n of N)if(n.mem){nx.setLineDash([3,4]);nx.strokeStyle='rgba(155,227,195,.4)';nx.beginPath();nx.moveTo(...px(n));nx.lineTo(...M);nx.stroke();nx.setLineDash([]);}
- nx.fillStyle=bad?C.red:C.ok;nx.beginPath();nx.arc(M[0],M[1],22,0,7);nx.fill();nx.fillStyle='#1a0f1f';nx.font='12px Inter,sans-serif';nx.textAlign='center';nx.fillText(L('Memory','记忆'),M[0],M[1]+4);
+ nx.fillStyle=bad?C.red:C.ok;nx.beginPath();nx.arc(M[0],M[1],22,0,7);nx.fill();nx.fillStyle='#0F2B4C';nx.font='12px Inter,sans-serif';nx.textAlign='center';nx.fillText(L('Memory','记忆'),M[0],M[1]+4);
  for(const n of N){const [x,y]=px(n);if(iso&&n.inf){nx.strokeStyle=C.ok;nx.lineWidth=2;nx.strokeRect(x-12,y-12,24,24);}nx.fillStyle=n.inf?C.red:C.dusk;nx.beginPath();nx.arc(x,y,8,0,7);nx.fill();}}
 function step(){const p=iso?.05:.45,nxt=N.map(n=>n.inf);
  for(const [a,b] of E){if(N[a].inf&&Math.random()<p)nxt[b]=1;if(N[b].inf&&Math.random()<p)nxt[a]=1;}
@@ -483,7 +481,7 @@ function mon(){const t=+$('tries').value;$('triesV').textContent=t;
  $('trace').innerHTML=`<div class="small">${L('This agent\'s trace (read-only; the agent cannot change it)','该 agent 的 trace（只读，agent 无权修改）')}</div>`+sp.map(s=>`<div class="span"><span>${s[0]}</span><div><div class="t${s[3]?' bad':''}" style="margin-left:${s[1]}%;width:${s[2]}%"></div></div></div>`).join('');}
 ['f1','f2','f3'].forEach(k=>$(k).onclick=()=>{F[k]=!F[k];$(k).classList.toggle('on',F[k]);mon();});
 $('tries').addEventListener('input',mon);mon();
-$('kill').onclick=()=>{$('killMsg').innerHTML=LB('<b style="color:#ff5d73">System stopped</b>: all agents paused · short-lived credentials revoked · queued tool calls dropped · traces sealed for review.','<b style="color:#ff5d73">系统已停止</b>：全部 agent 暂停 · 短期凭证已吊销 · 排队中的工具调用已丢弃 · trace 已封存待复盘。');};
+$('kill').onclick=()=>{$('killMsg').innerHTML=LB('<b style="color:#FF5A4F">System stopped</b>: all agents paused · short-lived credentials revoked · queued tool calls dropped · traces sealed for review.','<b style="color:#FF5A4F">系统已停止</b>：全部 agent 暂停 · 短期凭证已吊销 · 排队中的工具调用已丢弃 · trace 已封存待复盘。');};
 $('unkill').onclick=()=>{$('killMsg').innerHTML=LB('Restored. (In a real system, review first and reissue credentials before resuming.)','已恢复（真实系统里，恢复前要先复盘并重新签发凭证）。');};
 
 /* ---------- glossary (level 2 cards, level 3 links) ---------- */

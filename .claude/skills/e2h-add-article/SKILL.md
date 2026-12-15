@@ -234,7 +234,56 @@ Test at 390 px. Charts must redraw from `clientWidth` (use the `watch(el, fn)` h
 No horizontal scroll. Tap targets at least 44 px. Cards become bottom sheets automatically.
 
 ### 3.5 Visual identity
-Each article gets its own palette and type pairing, suited to its subject. Keep the CSS variables the shared layer reads: `--acc-l2`, `--fold-bg`, `--hl-l2`, `--mode-on-ink`, `--line`. On a dark page, also set the card colours (`--pop-acc`, `--pop-link`, `--pop-mute`, `--pop-line`, `--pop-x-bg`). Cards stay white, so those colours must read on white.
+Each article gets its own visual world, taken from its subject. This section distills four references: [anthropics/skills `frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design), [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (its Read mode and craft floor), [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) (style guide), and [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) (magazine principles and checklist).
+
+**Plan the tokens before writing CSS**, as a short comment at the top of `<style>`:
+- **Colour:** 4–6 named hex values. 90% of the page is neutral; one accent marks only what the reader must look at now, and status colours mean status.
+- **Type:** one or two families with clearly different roles. Pick them for this subject, not by habit.
+- **Layout:** one sentence, e.g. "narrow reading column, wide figures, flush left".
+- **The one bold move:** one memorable thing taken from the subject's world, with everything around it quiet. Existing examples:
+  - `dhh-tobi-ai-optimism`: a start-light gantry that lights once (recorded trackside; "lights out" = the reset).
+  - `always-on-agents`: a night band in the header whose amber ticks are the runs of the illustrative day.
+  - `multiagent-engineering`: a blueprint sheet on a 24 px grid.
+  - `rmb-exports`: a ruled ledger masthead.
+
+  A bold move should carry information where it can, like the night band.
+
+**Check the plan against the AI defaults.** If a choice is one of these and the subject didn't ask for it, change it:
+1. Warm cream (~#F4F1EA) with a serif display and a terracotta accent.
+2. Near-black with one bright acid-green or vermilion accent.
+3. Broadsheet hairlines, zero radius, dense newspaper columns.
+4. The SaaS card kit: identical rounded cards with soft grey shadows and gradient washes.
+5. Template chrome:
+   - all-caps eyebrows above headings;
+   - "A · B · C" meta strings;
+   - "→" appended to links;
+   - monospace as a "technical" costume.
+
+**Never** (`check.py` fails on most of these):
+- An eyebrow or kicker label above a heading (`class="kick"` and the like). The `<h2>` is the claim; the argument map shows the sequence.
+- A headline with one word or phrase in a different colour, italic or weight (any element in `<h1>` other than the language spans and term cards).
+- Gradient text.
+- A coloured bar down one side of a rounded box. Use a full border or a tint; if the bar encoded a category, colour the full border instead.
+- Link or button text ending in "→" or "↗". Name the action ("Read the Identity section").
+- Emoji as icons. Use one SVG icon set with a consistent stroke.
+- Infinite decorative CSS animations (pulsing dots, shimmer). Motion shows change, once. One orchestrated moment per page is plenty.
+- `01 / 02 / 03` markers on content that is not a sequence.
+
+**Bylines are sentences:** "A close reading of “Title” by Author, published on 13 November 2026." Not "Author · date · 13 min".
+
+**For reading pages** (impeccable's Read mode, visual-explainer's Paper register):
+- Body text measure 60–75 characters, flush left.
+- More space above a heading than below it.
+- On each screen, one dominant element.
+- Figures can go wider than the text column.
+
+**Annotate charts:** add one or two notes on the chart itself, at the point the `<h2>` names, as a short leader line and a plain phrase. A reader on a phone won't hover.
+
+**Fonts:** Google Fonts don't load in the sandbox, so local screenshots show fallback faces (Arial, Times). After pushing, check typography on the live site in a real browser.
+
+**On autoplay:** visual-explainer advises steppers to open on the complete picture and never autoplay. For e2h the user chose autoplay while on screen. Keep `E2H.anim` as it is (pauses off screen, and never plays under reduced motion).
+
+**Palette contract:** keep the CSS variables the shared layer reads: `--acc-l2`, `--fold-bg`, `--hl-l2`, `--mode-on-ink`, `--line`. On a dark page, also set the card colours (`--pop-acc`, `--pop-link`, `--pop-mute`, `--pop-line`, `--pop-x-bg`). Cards stay white, so those colours must read on white.
 
 ### 3.6 Implementation notes (bugs we have hit)
 - **Apostrophes break single-quoted JS strings.** `LK('DHH's point', …)` is a syntax error, and it kills the whole page. Use the typographic ’ in script text. After writing a page, extract the last `<script>` and run `node --check` on it; it catches this before the browser check does.
@@ -302,7 +351,7 @@ Rules for script text:
 3. **Add cross-article links** to `concepts.js` (Stage 2), with the independent check done.
 4. **Run the checks:**
    ```
-   python3 tools/check.py             # static: registration, language pairing, anchors, gloss keys
+   python3 tools/check.py             # static: registration, language pairing, anchors, gloss keys, design anti-patterns
    python3 tools/check.py --browser   # renders every page and the home page in en/zh/bi at 390/1100, floating buttons, old #id redirects, deep links
    ```
    Fix everything until it prints `ALL CHECKS PASSED`.

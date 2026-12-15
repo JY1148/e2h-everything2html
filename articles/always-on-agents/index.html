@@ -10,20 +10,25 @@ window.L=function(en,zh){return l==='zh'?zh:en};
 window.LB=function(en,zh){return l==='en'?en:l==='zh'?zh:'<span lang="en">'+en+'</span><span lang="zh">'+zh+'</span>'};
 window.T=function(o){return o==null?'':typeof o==='string'?o:window.L(o.en,o.zh)};
 window.TB=function(o){return o==null?'':typeof o==='string'?o:window.LB(o.en,o.zh)};})();</script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--bg2:light-dark(#eef2ff,#141a2e);--bg3:light-dark(#dfe6ff,#1d2542);--ink:light-dark(#0b0d14,#eef1fa);--mute:light-dark(#4a5170,#9aa3c4);--blue:#1240e0;--blue2:light-dark(#1240e0,#7d99ff);--b3:light-dark(#a9bbff,#3a4f9a);--acc:light-dark(#d7263d,#ff6b7f);--ok:light-dark(#0a7d4f,#5fd6a3);--warn:light-dark(#a86400,#ffc160);--grey:light-dark(#9aa3c4,#59627f);--line:light-dark(#c9d3f5,#263052);--acc-l2:var(--blue2);--fold-bg:var(--bg2);--hl-l2:rgba(18,64,224,.12);--mode-on-ink:var(--bg);--pop-acc:#1240e0;--pop-link:#1240e0;--pop-mute:#5c6380;--pop-line:#dfe6ff}
+/* A night-shift log. The header is the night: a 24-hour band where the agent sleeps, with amber ticks for the moments it woke
+   (the same illustrative day as the swimlane below). The page under it is the day log: plain paper, ink, cobalt links. */
+:root{color-scheme:light dark;--bg:light-dark(#F6F7F9,#0B1020);--bg2:light-dark(#ECEFF4,#131A2E);--bg3:light-dark(#DDE3EC,#1C2540);--ink:light-dark(#0F1726,#E9EDF5);--mute:light-dark(#4D576A,#9AA4BA);
+ --night:#14213D;--blue:#1B2E63;--blue2:light-dark(#2346C8,#8FA8FF);--b3:light-dark(#AFC0E8,#3A4C80);--acc:light-dark(#C62F3A,#FF6B7F);--ok:light-dark(#0A7D4F,#5FD6A3);--warn:light-dark(#B86E00,#FFB547);--amber:#F2A93B;
+ --grey:light-dark(#9AA3B5,#59627F);--line:light-dark(#D3DAE6,#26304D);--acc-l2:var(--blue2);--fold-bg:var(--bg2);--hl-l2:rgba(35,70,200,.12);--mode-on-ink:var(--bg);--pop-acc:#2346C8;--pop-link:#2346C8;--pop-mute:#5c6380;--pop-line:#dde3ec}
 html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
 html[data-lang=bi] [lang=zh]{display:block;opacity:.8;font-size:.92em;margin-top:.2em}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk","Noto Sans SC",sans-serif;line-height:1.12;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.68 "IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,"Noto Serif SC",serif;line-height:1.12;margin:0;letter-spacing:-.005em}
+h3{font-family:"IBM Plex Sans","Noto Sans SC",sans-serif}
 h2{font-size:clamp(25px,4.2vw,38px);font-weight:700}h3{font-size:18px;margin:20px 0 6px}
 p{margin:10px 0;max-width:68ch}a{color:var(--blue2)}code{font-size:.92em;background:var(--bg3);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .w{max-width:1100px;margin:0 auto;padding:0 16px}
 section{padding:56px 0;border-top:1px solid var(--line)}
-.m{color:var(--mute)}.small{font-size:13px;color:var(--mute)}.kick{font-size:13px;color:var(--blue2);font-weight:600;margin-bottom:6px}
+.m{color:var(--mute)}.small{font-size:13px;color:var(--mute)}
 button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--blue2)}button:focus-visible,input:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 button.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}button.on{background:var(--blue2);color:var(--bg);border-color:var(--blue2)}
@@ -49,17 +54,24 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 <body>
 
 <style>
-.strip{background:var(--blue);color:#fff;padding:26px 0 22px}
-.strip h1{font-size:clamp(30px,5.4vw,50px);font-weight:700;max-width:22ch}
+.strip{background:var(--night);color:#fff;padding:30px 0 26px}
+html.e2h-has-fab .strip{margin-top:-44px;padding-top:74px}
+.strip h1{font-size:clamp(34px,6vw,60px);font-weight:500;max-width:20ch}
 .strip p{color:#dfe6ff;max-width:64ch;margin:12px 0 0}
-.strip .by{font-size:13px;color:#b9c8ff;margin-bottom:10px}
+.strip .by{font-size:13px;color:#A9B6D6;margin-bottom:12px}
+.night{position:relative;height:34px;margin:22px 0 4px;border-radius:6px;background:#0D1730;overflow:hidden}
+.night i{position:absolute;top:6px;bottom:6px;border-radius:2px;background:var(--amber);box-shadow:0 0 8px rgba(242,169,59,.7)}
+.night b{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 8px;font:500 11px/1 "IBM Plex Mono",monospace;color:#7F8DB0;pointer-events:none}
+.nightcap{font-size:12.5px;color:#A9B6D6;margin-bottom:6px}
 #day{border-top:0;padding-top:26px}
 </style>
 <header class="strip"><div class="w">
-  <div class="by"><span lang="en">A close reading of Anthropic, “Building always-on agents” · William Hu · 2026-11-13</span><span lang="zh">解读 · Anthropic《Building always-on agents》· William Hu · 2026-11-13</span></div>
+  <div class="by"><span lang="en">A close reading of “Building always-on agents” by William Hu, published by Anthropic on 13 November 2026.</span><span lang="zh">解读 Anthropic 2026 年 11 月 13 日发表的《Building always-on agents》，作者 William Hu。</span></div>
   <h1><span lang="en">“Always-on” agents spend most of their time asleep</span><span lang="zh">“常驻”agent 其实大部分时间在睡觉</span></h1>
   <p><span lang="en">The article's core point: an always-on agent runs the same loop as any agent; what differs is the architecture around it. “Always on” is how it feels to the user. <span class="t" data-k="sleep" data-a="b-sleep" style="--acc-l2:#fff;--hl-l2:rgba(255,255,255,.18)">An event wakes it, it does a stretch of work, saves the result, and goes back to sleep</span>. Five components hold the loop up: <b>inbox, timers, memory, permissions, outbox</b>.</span><span lang="zh">文章的核心：常驻 agent 跟普通 agent 跑的是同一个循环，区别在外面那层架构。“一直在线”只是用户的感受。<span class="t" data-k="sleep" data-a="b-sleep" style="--acc-l2:#fff;--hl-l2:rgba(255,255,255,.18)">它被事件唤醒，干完一段活，把结果存好，再睡下去</span>。撑起这个循环的是五个组件：<b>收件箱、定时器、记忆、权限、发件箱</b>。</span></p>
-  <div id="modebar" style="color:#fff;--acc-l2:#fff;--mode-on-ink:#1240e0;--line:rgba(255,255,255,.5)"></div>
+  <div class="night" id="night" role="img"><b><span>0:00</span><span>12:00</span><span>24:00</span></b></div>
+  <div class="nightcap"><span lang="en">One illustrative day: amber ticks are the runs; the rest of the bar is the agent asleep.</span><span lang="zh">示意的一天：琥珀色刻度是每次运行，其余时间 agent 都在睡。</span></div>
+  <div id="modebar" style="color:#fff;--acc-l2:#fff;--mode-on-ink:#14213D;--line:rgba(255,255,255,.5)"></div>
 </div></header>
 
 <div class="w e2h-argwrap"><div id="argmap"></div></div>
@@ -77,7 +89,6 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 .flow i{font-style:normal;color:var(--mute)}
 </style>
 <section id="why"><div class="w">
-  <div class="kick"><span lang="en">Why now</span><span lang="zh">为什么偏偏是现在</span></div>
   <div class="g2">
     <div>
       <h2><span lang="en">The longer the task, the more the newer model saves</span><span lang="zh">任务越长，新模型省得越多</span></h2>
@@ -95,8 +106,8 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 .box{background:var(--bg2);border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
 .box h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .box h3 small{font-family:Inter,"Noto Sans SC";font-weight:400;font-size:12px;color:var(--mute)}
-.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:6px 8px;border-radius:6px;background:var(--bg);margin:4px 0;border-left:3px solid var(--blue2)}
-.ev.timer{border-left-color:var(--warn)}.ev.hook{border-left-color:var(--ok)}.ev.approval{border-left-color:var(--acc)}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:6px 8px;border-radius:6px;background:var(--bg);margin:4px 0;border:1.5px solid var(--blue2)}
+.ev.timer{border-color:var(--warn)}.ev.hook{border-color:var(--ok)}.ev.approval{border-color:var(--acc)}
 .tag{font-size:11px;padding:1px 6px;border-radius:9px;background:var(--bg3);white-space:nowrap}
 .tag.p{background:var(--blue2);color:var(--bg)}.tag.d{opacity:.6}
 .stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:8px 0}
@@ -115,7 +126,6 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 .counters b{display:block;font-family:"Space Grotesk";font-size:22px;color:var(--ink)}
 </style>
 <section id="sim"><div class="w">
-  <div class="kick"><span lang="en">Hands on</span><span lang="zh">动手</span></div>
   <h2><span lang="en">Be the event source yourself</span><span lang="zh">自己当一回事件源</span></h2>
   <p><span lang="en">Open the simulator: send messages and webhooks, deliver one twice, crash the worker, approve a deferred call, and watch the inbox, timers, worker and outbox work together. It draws your own timeline live, and the Sankey below can switch to your data.</span><span lang="zh">打开模拟器，投递消息和 webhook、重复投递、让 worker 崩溃、审批延迟调用，看收件箱、定时器、worker 和发件箱怎么配合。它会实时画出你这次的时间线，下面的桑基图也能切换成你的数据。</span></p>
   <details class="fold" id="sim-box"><summary><span lang="en">Open the simulator: an always-on agent watching your project</span><span lang="zh">打开模拟器：一个帮你盯项目的常驻 agent</span></summary>
@@ -147,7 +157,6 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 </div></section>
 
 <section id="flowsec"><div class="w">
-  <div class="kick"><span lang="en">What the events turn into</span><span lang="zh">事件最后都变成了什么</span></div>
   <h2 id="skHead"></h2>
   <p><span lang="en">A run ends one of three ways: send a message, send nothing, or start a <span class="t" data-k="defer">deferred tool call</span> to ask you. Most runs send nothing — exactly the article's advice to start quiet and earn attention over time. Hover or tap a flow for details.</span><span lang="zh">一次 run 只有三种结局：发一条消息、什么都不发、或者发起<span class="t" data-k="defer">延迟调用</span>问你。大多数 run 什么也不发，这正是文章说的“先安静，再慢慢赢得注意力”。悬停或点击每股流看细节。</span></p>
   <div class="row" id="skMode"></div>
@@ -160,7 +169,6 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 .mid button{text-align:left}
 </style>
 <section id="inboxsec"><div class="w">
-  <div class="kick"><span lang="en">① Inbox · ② Timers</span><span lang="zh">① 收件箱 · ② 定时器</span></div>
   <h2><span lang="en">Write it down first, then do the work</span><span lang="zh">先落盘，再干活</span></h2>
   <p><span lang="en">If every event source called the agent directly, simultaneous events would make runs collide, and a crash would lose events. So every source first writes into a durable inbox, <span class="t" data-k="idem">deduplicated</span> by source ID, with <span class="t" data-k="single">one active worker</span> per inbox. Timers don't wake the agent directly either; when due, they drop an event in the inbox. You can write the scheduler yourself or use a <span class="t" data-k="durable">durable execution engine</span>.</span><span lang="zh">如果每个事件来源都直接调用 agent，事件撞在一起时几个 run 会互相打架，进程崩溃时事件会丢。所以所有来源都先写进一个持久化的收件箱，按来源 ID <span class="t" data-k="idem">去重</span>，并且每个收件箱只允许<span class="t" data-k="single">一个活跃 worker</span>。定时器也不直接唤醒 agent，而是到点往收件箱里投一个事件，自己可以写调度器，也可以用<span class="t" data-k="durable">持久化执行引擎</span>。</span></p>
   <div id="animloop"></div>
@@ -187,7 +195,6 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 #fileView{white-space:pre-wrap;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border-radius:8px;padding:12px;min-height:150px;margin:10px 0 0}
 </style>
 <section id="memsec"><div class="w">
-  <div class="kick"><span lang="en">③ Memory and context</span><span lang="zh">③ 记忆与上下文</span></div>
   <h2><span lang="en">Store only what can't be looked up again</span><span lang="zh">只存查不回来的东西</span></h2>
   <div class="g2">
     <div>
@@ -217,7 +224,6 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 @media(max-width:860px){.fcwrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="permsec"><div class="w">
-  <div class="kick"><span lang="en">④ Permissions</span><span lang="zh">④ 权限</span></div>
   <h2><span lang="en">Every tool call has three exits, and one loops back to the inbox</span><span lang="zh">每个工具调用只有三个出口，其中一个会绕回收件箱</span></h2>
   <p><span lang="en">Every run carries your permissions with nobody watching — the riskiest part. The agent shouldn't touch real keys at all: an <span class="t" data-k="proxy" data-a="b-proxy">external proxy</span> injects credentials as requests go out, and riskier actions go to an <span class="t" data-k="auto">auto-mode</span> classifier. Decisions that are yours become a <span class="t" data-k="defer" data-a="b-defer">deferred tool call</span>, reaching you as an <span class="t" data-k="mcpapps">interactive card</span>.</span><span lang="zh">每次 run 都拿着你的权限，而且没人盯着，这是风险最高的一环。agent 根本不该碰到真密钥，凭证由<span class="t" data-k="proxy" data-a="b-proxy">外部代理</span>在请求发出时注入；风险较高的动作交给<span class="t" data-k="auto">自动模式</span>的分类器审查。需要你拍板的事，走<span class="t" data-k="defer" data-a="b-defer">延迟调用</span>，请求以<span class="t" data-k="mcpapps">交互卡片</span>的形式送到你面前。</span></p>
   <div class="fcwrap">
@@ -232,7 +238,6 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 </div></section>
 
 <section id="outsec"><div class="w">
-  <div class="kick"><span lang="en">⑤ Outbox</span><span lang="zh">⑤ 发件箱</span></div>
   <h2><span lang="en">Start quiet, then earn attention</span><span lang="zh">先安静，再慢慢赢得注意力</span></h2>
   <p><span lang="en">You want outcomes and the key details, not a running commentary. For simple cases, a “send” tool is enough; when you need pacing and retries on failure, add a real outbox — a table plus a dispatcher, an idea borrowed from the <span class="t" data-k="outbox">transactional outbox pattern</span>. Too many messages is noise, too few misses things; the article suggests writing evals to find the balance.</span><span lang="zh">你要的是结果和关键细节，不是逐步直播。简单场景给 agent 一个“发送”工具就够了；需要控制节奏、出错要能重投时，再上正式的发件箱，也就是一张表加一个投递器，思路来自<span class="t" data-k="outbox">事务性发件箱模式</span>。消息量太多是噪音、太少会漏事，文章建议写评测来找平衡点。</span></p>
 </div></section>
@@ -247,7 +252,6 @@ input[type=range]{width:100%;accent-color:var(--blue2);height:32px}
 .you{background:var(--ink);color:var(--bg)}.them{background:var(--blue);color:#fff}.half{background:var(--bg3);color:var(--blue2)}
 </style>
 <section id="build"><div class="w">
-  <div class="kick"><span lang="en">Build it, or use the managed version?</span><span lang="zh">自己搭，还是用托管的</span></div>
   <h2><span lang="en">Go managed, and two and a half of the five components are still yours</span><span lang="zh">选托管，五个组件里还有两个半要自己做</span></h2>
   <p><span lang="en">Two routes: build on the Messages API or Agent SDK for maximum control, or use <span class="t" data-k="managed" data-a="b-managed">Claude Managed Agents</span> (beta) to ship faster with less control. The table compares them item by item, like a cloud provider's shared-responsibility model.</span><span lang="zh">两条路：用 Messages API 或 Agent SDK 自建，掌控度最高；或者用 <span class="t" data-k="managed" data-a="b-managed">Claude Managed Agents</span>（测试版），上线更快、掌控少一些。下表逐项对照，类似云厂商的“责任共担模型”。</span></p>
   <table class="rm"><thead><tr><th id="rmH0"></th><th class="c" id="rmH1"></th><th class="c">Managed Agents</th></tr></thead><tbody id="rmBody"></tbody></table>
@@ -277,7 +281,7 @@ const HERE=L('this page','本页');
 const ORIG=[LK('Original: Building always-on agents','原文：Building always-on agents'),'https://claude.com/resources/articles/building-always-on-agents','claude.com'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
-const K=()=>({blue:css('--blue2'),b2:'#5a7cf0',b3:css('--b3'),ok:css('--ok'),warn:css('--warn'),acc:css('--acc'),mute:css('--mute'),line:css('--line'),bg:css('--bg'),bg2:css('--bg2'),grey:css('--grey'),ink:css('--ink')});
+const K=()=>({blue:css('--blue2'),b2:'#5f7fe0',b3:css('--b3'),ok:css('--ok'),warn:css('--warn'),acc:css('--acc'),mute:css('--mute'),line:css('--line'),bg:css('--bg'),bg2:css('--bg2'),grey:css('--grey'),ink:css('--ink')});
 const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);return ro;};
 /* logic keys: user | hook | timer | approve */
 const SRC={user:LK('User','用户'),hook:LK('Webhook','Webhook'),timer:LK('Timer','定时器'),approve:LK('Approval','审批')};
@@ -300,6 +304,8 @@ const DAY={ev:[[7.2,'user'],[7.25,'user'],[8,'timer'],[9.6,'hook'],[9.62,'hook']
   [18,18.2,LK('Evening briefing.','每日晚报。')],
   [22.55,22.7,LK('Webhook for the nightly dependency update. Low-risk change: noted in progress, nothing sent.','夜间依赖更新的 webhook。改动无风险，记进 progress，什么也不发。')]],
  wait:[13.4,15.9],out:[7.55,8.2,13.4,16.15,18.2]};
+{const nb=document.getElementById('night');nb.setAttribute('aria-label',L('A day: the agent runs only at the amber ticks','一天：agent 只在琥珀刻度处运行'));
+ DAY.runs.forEach(r=>{const i=document.createElement('i');i.style.left=(r[0]/24*100)+'%';i.style.width=`max(3px,${((r[1]-r[0])/24*100).toFixed(2)}%)`;nb.appendChild(i);});}
 const awake=Math.round(DAY.runs.reduce((a,r)=>a+(r[1]-r[0]),0)*60);
 $('dayHead').innerHTML=LB(`In 24 hours it is actually awake for ${awake} minutes in total; the rest of the time it sleeps`,`24 小时里，它真正醒着的时间加起来只有 ${awake} 分钟，其余时间都在睡`);
 const fm=t=>`${Math.floor(t)}:${String(Math.round(t%1*60)).padStart(2,'0')}`;

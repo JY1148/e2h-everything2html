@@ -12,13 +12,14 @@ window.T=function(o){return o==null?'':typeof o==='string'?o:window.L(o.en,o.zh)
 window.TB=function(o){return o==null?'':typeof o==='string'?o:window.LB(o.en,o.zh)};})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;600&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Paper, ink and cinnabar: a ledger for an argument about money and factories. */
+/* An account book for an argument about money and factories: pale ledger-green stock with ruled lines in the masthead,
+   ink, a cinnabar seal red for the key series and ledger green for the counter-series. Serif heads, like a bound register. */
 :root{color-scheme:light dark;
- --bg:light-dark(#faf6ef,#15120e);--bg2:light-dark(#f1e9dc,#211c16);--bg3:light-dark(#e3d7c3,#2e271f);
- --ink:light-dark(#1d1a16,#f2ece2);--mute:light-dark(#6a6054,#a99e8e);--line:light-dark(#dacdb8,#3b3229);
- --red:light-dark(#b3322a,#ff7d6e);--gold:light-dark(#9a6a10,#e2b458);--teal:light-dark(#1e6a62,#62c4b5);
- --acc:var(--red);--acc-l2:var(--red);--fold-bg:var(--bg2);--hl-l2:rgba(179,50,42,.12);--mode-on-ink:light-dark(#fff,#15120e);
- --pop-acc:#b3322a;--pop-link:#8f261f;--pop-mute:#6a6054;--pop-line:#ecdfcc;--pop-x-bg:rgba(179,50,42,.07)}
+ --bg:light-dark(#EEF1EA,#101511);--bg2:light-dark(#E3E8DE,#1A211B);--bg3:light-dark(#D2D9CC,#263028);
+ --ink:light-dark(#1A221D,#EAF0E8);--mute:light-dark(#566159,#A2AEA4);--line:light-dark(#C5CEBF,#33402F);
+ --red:light-dark(#B3322A,#FF7D6E);--gold:light-dark(#8C6510,#E2B458);--teal:light-dark(#2C6A4E,#6FCB9C);
+ --acc:var(--red);--acc-l2:var(--red);--fold-bg:var(--bg2);--hl-l2:rgba(179,50,42,.12);--mode-on-ink:light-dark(#fff,#101511);
+ --pop-acc:#b3322a;--pop-link:#8f261f;--pop-mute:#566159;--pop-line:#dfe6d9;--pop-x-bg:rgba(44,106,78,.08)}
 html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
 html[data-lang=bi] [lang=zh]{display:block;opacity:.8;font-size:.92em;margin-top:.2em}
 *{box-sizing:border-box;min-width:0}
@@ -28,7 +29,6 @@ h2{font-size:clamp(24px,4.2vw,36px);max-width:26ch}h3{font-size:18px;margin:18px
 p{margin:10px 0;max-width:68ch}a{color:var(--red)}
 .w{max-width:1100px;margin:0 auto;padding:0 18px}
 section{padding:56px 0;border-top:1px solid var(--line)}
-.kick{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:8px}
 .small{font-size:13px;color:var(--mute)}.note{font-size:12px;color:var(--mute);margin-top:6px}
 button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--red)}button.on{background:var(--red);color:var(--mode-on-ink);border-color:var(--red)}
@@ -48,10 +48,10 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .tbl td:first-child{font-weight:600}
 @media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td::before{content:attr(data-l);display:block;color:var(--mute);font-size:12px;font-weight:600}}
 /* header */
-.mast{padding:40px 0 30px;border-bottom:3px double var(--ink)}
+.mast{padding:40px 0 30px;border-bottom:3px double var(--ink);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,color-mix(in srgb,var(--line) 45%,transparent) 31px 32px),linear-gradient(90deg,transparent 40px,color-mix(in srgb,var(--red) 55%,transparent) 40px 41px,transparent 41px);background-position:0 6px,0 0}
+@media(max-width:600px){.mast{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,color-mix(in srgb,var(--line) 45%,transparent) 31px 32px)}}
 .mast .by{font-size:13px;color:var(--mute);margin-bottom:14px}
 .mast h1{font-size:clamp(30px,5.6vw,54px);max-width:20ch}
-.mast h1 .r{color:var(--red)}
 .mast p{font-size:17px}
 /* structure map (section 4) */
 .map{display:flex;align-items:stretch;gap:0;margin-top:18px}
@@ -76,8 +76,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 <body>
 
 <header class="mast"><div class="w">
-  <div class="by"><span lang="en">A close reading of the Bilibili video “The RMB is appreciating, so why are China's exports still rising?” by the channel Inside Look at America · 2026-12-06 · 13 min</span><span lang="zh">解读 · B站「内部看美国」《人民币升值，中国出口为什么还在涨？》· 2026-12-06 · 13 分钟</span></div>
-  <h1><span lang="en">The yuan got stronger and exports grew faster: <span class="r">the exchange rate follows a country's strength, it doesn't set it</span></span><span lang="zh">人民币升值了，出口反而涨得更快：<span class="r">汇率是实力的结果，不是原因</span></span></h1>
+  <div class="by"><span lang="en">A close reading of “The RMB is appreciating, so why are China's exports still rising?”, a 13-minute Bilibili video from the channel Inside Look at America, published on 6 December 2026.</span><span lang="zh">解读 B 站频道「内部看美国」2026 年 12 月 6 日发布的 13 分钟视频《人民币升值，中国出口为什么还在涨？》。</span></div>
+  <h1><span lang="en">The yuan got stronger and exports grew faster: the exchange rate follows a country's strength, it doesn't set it</span><span lang="zh">人民币升值了，出口反而涨得更快：汇率是实力的结果，不是原因</span></h1>
   <p><span lang="en">The video sets out to knock down a familiar idea: that China's trade surplus exists because the yuan is too cheap, and that pushing it up, perhaps through a <span class="t" data-k="plaza2">“Plaza Accord 2.0”</span>, would fix the imbalance. Its answer has three steps. China imports dollar-priced raw materials and exports mostly <span class="t" data-k="intermediate">intermediate goods</span>, so a stronger yuan lowers its own costs and pushes costs onto the foreign factories that depend on its parts. Studies find exchange rates move trade balances only mildly and briefly. And the West's factories left because their owners chose to move them.</span><span lang="zh">这期视频要推翻一个常见说法：中国贸易顺差大，是因为人民币太便宜，只要逼它升值，比如签一个<span class="t" data-k="plaza2">“广场协议 2.0”</span>，失衡就能纠正。它的回答分三步。中国进口美元计价的原材料，出口的大多是<span class="t" data-k="intermediate">中间品</span>，所以人民币升值反而降低自己的成本，把成本压力推给依赖中国零部件的外国工厂。研究显示汇率对贸易差额的影响温和而短暂。西方的工厂之所以离开，是工厂主自己决定搬走的。</span></p>
   <div id="modebar"></div>
 </div></header>
@@ -85,7 +85,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 <div class="w e2h-argwrap"><div id="argmap"></div></div>
 
 <section id="s1"><div class="w">
-  <div class="kick"><span lang="en">The puzzle</span><span lang="zh">反常的现象</span></div>
   <h2><span lang="en">The yuan rose about 6% while exports grew more than 20%</span><span lang="zh">人民币涨了约 6%，出口却涨了 20% 以上</span></h2>
   <p><span lang="en">The textbook says a stronger currency makes a country's goods dearer abroad, so exports should shrink. The video puts this year's numbers side by side: the <span class="t" data-k="rmb">yuan rose more than 6% against the dollar</span>, to a four-year high, yet exports in the first ten months were up 22.7%, October alone was up 35.2%, and the surplus kept growing.</span><span lang="zh">教科书说，本币升值会让本国商品在国外变贵，出口就该萎缩。视频把今年的数字摆在一起：<span class="t" data-k="rmb">人民币兑美元涨了 6% 以上</span>，创 4 年新高；可前 10 个月出口增长 22.7%，单是 10 月就增长 35.2%，顺差还在扩大。</span></p>
   <p><span lang="en">The video's first, quick answer is that exporters <span class="t" data-k="hedge">hedge their currency risk</span> anyway. Its real answer is that the textbook rests on a hidden assumption: that most of a product's cost is paid at home.</span><span lang="zh">视频先给了一个简单的解释：外贸企业本来就会<span class="t" data-k="hedge">对冲汇率风险</span>。但它真正的答案是，教科书的说法藏着一个前提：产品的大部分成本发生在国内。</span></p>
@@ -97,7 +96,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 </div></section>
 
 <section id="s2"><div class="w">
-  <div class="kick"><span lang="en">Where China sits</span><span lang="zh">中国在链条上的位置</span></div>
   <h2><span lang="en">China buys raw materials in dollars and mostly sells parts, not finished goods</span><span lang="zh">中国用美元买原料，卖出去的多是零部件而不是成品</span></h2>
   <p><span lang="en">On the buying side, China is one of the world's largest buyers of crude oil, iron ore, copper, soybeans and gas, all <span class="t" data-k="usdpricing">priced in dollars</span>. The video says oil, metal ores and farm products alone made up almost 30% of its 2025 imports. On the selling side, close to half of what China exports are <span class="t" data-k="intermediate">intermediate goods</span> that other countries' factories turn into finished products, and that share keeps rising.</span><span lang="zh">在买的一边，中国是原油、铁矿石、铜、大豆、天然气的头号买家之一，这些都<span class="t" data-k="usdpricing">以美元计价</span>。视频说，仅原油、金属矿砂和农产品就占了 2025 年进口的近 30%。在卖的一边，中国出口里将近一半是<span class="t" data-k="intermediate">中间品</span>，由别国工厂接着做成成品，而且这个比例还在上升。</span></p>
   <p><span lang="en">The video's example is the <span class="t" data-k="catl">battery</span>: most of its cost is in components whose raw materials are imported or priced on world markets. When the yuan rises, those inputs get cheaper in yuan, not dearer.</span><span lang="zh">视频举的例子是<span class="t" data-k="catl">电池</span>：成本大头在组件上，而组件的原材料要么靠进口，要么按全球价格定价。人民币升值时，这些投入按人民币算是变便宜了，而不是变贵了。</span></p>
@@ -110,7 +108,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 </div></section>
 
 <section id="s3"><div class="w">
-  <div class="kick"><span lang="en">The mechanism</span><span lang="zh">机制</span></div>
   <h2><span lang="en">The more of a product's cost is imported, the less a stronger yuan raises its price</span><span lang="zh">成本里进口的部分越多，人民币升值对售价的推高就越小</span></h2>
   <p><span lang="en">Here is the video's logic as a small model. If the yuan rises, the home-made part of a product's cost gets dearer in dollars, but the imported part does not change in dollars and actually gets cheaper in yuan. So the dollar price of a product with many imported inputs rises much less than the textbook suggests. A foreign factory that buys Chinese parts, by contrast, takes on part of the increase.</span><span lang="zh">把视频的逻辑做成一个小模型：人民币升值后，产品成本里国内的部分按美元算变贵了，进口的部分按美元算没变，按人民币算反而变便宜。所以进口投入多的产品，美元售价涨得比教科书说的少得多。而买中国零部件的外国工厂，会承担一部分涨价。</span></p>
   <div id="animfx"></div>
@@ -128,7 +125,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 </div></section>
 
 <section id="s4"><div class="w">
-  <div class="kick"><span lang="en">The asymmetry</span><span lang="zh">不对称</span></div>
   <h2><span lang="en">Western factories depend on Chinese parts far more than China depends on theirs</span><span lang="zh">西方工厂对中国零部件的依赖，远大于中国对它们的依赖</span></h2>
   <p><span lang="en">The video's key point is that the dependence runs one way. China's supply chain is integrated at home, so its costs are driven by domestic prices and imported raw materials. Western manufacturers buy Chinese intermediate goods, so their costs move with Chinese prices. A stronger yuan therefore cheapens China's inputs, and the saving spreads through its chain, while foreign factories using Chinese parts face higher costs.</span><span lang="zh">视频的关键论点是：依赖是单向的。中国的供应链在国内是一体化的，所以成本主要受国内价格和进口原材料影响；西方制造商买中国的中间品，成本就跟着中国的价格走。于是人民币升值让中国的投入变便宜，这种节省会沿着国内产业链传导；而用中国零部件的外国工厂，成本反而上升。</span></p>
   <p><span lang="en">To back this up, the video plays a clip of <span class="t" data-k="huang">Jensen Huang testifying in Congress</span> a few days earlier: in his view, <span class="t" data-k="decouple">decoupling</span> from China would hand it a huge share of the world market for good.</span><span lang="zh">为了佐证，视频播放了几天前<span class="t" data-k="huang">黄仁勋在国会作证</span>的片段：在他看来，与中国<span class="t" data-k="decouple">脱钩</span>等于把很大一块世界市场永久让给中国。</span></p>
@@ -142,7 +138,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 </div></section>
 
 <section id="s5"><div class="w">
-  <div class="kick"><span lang="en">The evidence</span><span lang="zh">证据</span></div>
   <h2><span lang="en">Studies find exchange-rate gaps move trade balances only mildly and briefly</span><span lang="zh">研究发现：汇率偏离对贸易差额的影响温和而短暂</span></h2>
   <p><span lang="en">Setting China's special position aside, the video argues that history doesn't support blaming long-run imbalances on exchange rates. It cites two studies. <span class="t" data-k="nasirj">Nasir and Jackson (2019)</span> looked at major surplus and deficit economies from 2000 to 2016 and found that when exchange rates drifted from equilibrium, the effect on the <span class="t" data-k="ca">current account</span> was mild and temporary.</span><span lang="zh">即便不看中国在产业链上的特殊位置，视频认为历史数据也不支持把长期失衡归咎于汇率。它引了两项研究。<span class="t" data-k="nasirj">Nasir 和 Jackson（2019）</span>研究了 2000—2016 年几个主要的顺差和逆差经济体，发现汇率偏离均衡时，对<span class="t" data-k="ca">经常账户</span>的影响温和而且是暂时的。</span></p>
   <p><span lang="en"><span class="t" data-k="nasirl">Nasir and Leung (2021)</span> studied the US from 1994 to 2018 and found an <span class="t" data-k="jcurve">asymmetric J-curve</span>: the dollar's effect on the trade balance is unstable in direction. What drives the US balance, they found, is saving, the fiscal deficit and productivity. The video's summary: if you can't make things, no exchange rate will save you.</span><span lang="zh"><span class="t" data-k="nasirl">Nasir 和 Leung（2021）</span>研究了 1994—2018 年的美国，发现了<span class="t" data-k="jcurve">不对称的 J 曲线</span>：美元汇率对贸易差额的影响，方向并不稳定。真正决定美国贸易差额的是储蓄、财政赤字和生产率。视频的总结是：自己没有生产能力，汇率帮不了你。</span></p>
@@ -160,7 +155,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 </div></section>
 
 <section id="s6"><div class="w">
-  <div class="kick"><span lang="en">Who moved the factories</span><span lang="zh">工厂是谁搬走的</span></div>
   <h2><span lang="en">Factories didn't walk off on their own: their owners moved them, and capital moved into finance</span><span lang="zh">工厂不会自己长腿：是所有者把它们搬走的，资本也转向了金融</span></h2>
   <p><span lang="en">Why do people keep blaming the exchange rate? The video thinks the <span class="t" data-k="plaza">Plaza Accord</span> story is too memorable: it blames Japan's decline entirely on a stronger yen and ignores Japan's own structural problems. It then sees the same pattern three times. A Western manufacturing crisis in the 1970s, the “Japan threat” of the 1980s and today's <span class="t" data-k="chinashock">“China shock 2.0”</span> are all, in its view, domestic problems pinned on an outsider.</span><span lang="zh">为什么大家总盯着汇率？视频认为是<span class="t" data-k="plaza">广场协议</span>的故事太深入人心：它把日本的衰落全归于日元升值，忽略了日本自身的结构性问题。视频说同样的套路出现了三次：1970 年代的西方制造业危机、1980 年代的“日本威胁”、今天的<span class="t" data-k="chinashock">“中国冲击 2.0”</span>，在它看来都是把国内的问题推给外人。</span></p>
   <p><span lang="en">Its central question: did factories grow legs and walk from Detroit to Dongguan? The decision to move was made by boards and shareholders. As industrial profit rates fell, capital moved production to cheaper places and moved into <span class="t" data-k="finz">finance</span>. Sociologists described this in 1987 as <span class="t" data-k="orgcap">the end of organized capitalism</span>.</span><span lang="zh">它的核心问题是：工厂难道自己长了腿，从底特律走到了东莞？搬厂是跨国公司董事会和股东拍板的。工业利润率下降，资本就把生产搬到成本更低的地方，并转向<span class="t" data-k="finz">金融</span>。1987 年就有社会学家把这个过程称为<span class="t" data-k="orgcap">有组织资本主义的终结</span>。</span></p>
@@ -182,7 +176,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 </div></section>
 
 <section id="s7"><div class="w">
-  <div class="kick"><span lang="en">A test case</span><span lang="zh">对照案例</span></div>
   <h2><span lang="en">A much weaker yen did not bring Japan an export boom</span><span lang="zh">日元大幅贬值，也没给日本带来出口繁荣</span></h2>
   <p><span lang="en">If cheap currencies won trade, Japan should be booming: the yen has fallen a long way. Instead, the video notes, <span class="t" data-k="japanq3">Japan's third-quarter GDP shrank</span>, exports fell, imports rose and foreign demand subtracted from growth. The revised figures, released after the video was made, show exports fell even more.</span><span lang="zh">如果货币便宜就能赢得贸易，日本早该繁荣了，日元已经跌了很多。视频指出，<span class="t" data-k="japanq3">日本三季度 GDP 却是负增长</span>：出口下降，进口上升，外需拖累了增长。视频发布后公布的修正值显示，出口跌得更多。</span></p>
   <p><span lang="en">The video ends where it began. The yuan is rising because of what the economy can do: it held up through energy shocks and tariff wars, and its manufacturing base and capacity to innovate gave it an edge as supply chains were reorganized. An exchange rate shows a country's competitiveness; it doesn't create it. In the video's last words, what decides a country's strength is “productivity, always productivity”.</span><span lang="zh">视频最后回到开头：人民币升值，是因为经济的实力。中国经济扛住了几轮能源冲击和关税战，制造业基础和科技创新能力又让它在产业链重组中占了优势。汇率体现一个国家的竞争力，而不是决定它的竞争力。用视频最后的话说，决定国家实力的“从来都是生产力”。</span></p>
@@ -192,7 +185,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 </div></section>
 
 <section id="s8"><div class="w">
-  <div class="kick"><span lang="en">Where others disagree</span><span lang="zh">不同的看法</span></div>
   <h2><span lang="en">Critics say the yuan is still cheap once inflation and other currencies are counted</span><span lang="zh">批评者认为：算上通胀和其他货币，人民币仍然偏便宜</span></h2>
   <p><span lang="en">This section is ours, not the video's. The video measures the yuan against the dollar. Many economists look at the <span class="t" data-k="reer">real effective exchange rate</span> instead, and on that measure <span class="t" data-k="piie">some estimate the yuan is undervalued by about 20%</span>. Others agree with the video that the currency is not the main driver, but point to weak demand and high saving at home rather than to productive strength.</span><span lang="zh">这一节是我们补充的，不是视频的内容。视频看的是人民币兑美元。很多经济学家看的是<span class="t" data-k="reer">实际有效汇率</span>，按这个口径，<span class="t" data-k="piie">有人估计人民币低估了约 20%</span>。也有人同意视频说的汇率不是主因，但他们指向的是国内需求疲弱、储蓄过高，而不是生产实力。</span></p>
   <table class="tbl stack" id="views">
@@ -272,7 +264,7 @@ function chart1(w){if(!w)return;const el=$('chart1');el.innerHTML='';const nar=w
    .style('fill',d=>COL[d.g]).style('stroke',d=>d.g==='tx'?'var(--mute)':'none').style('stroke-dasharray','4 3'),
   d=>`<b>${TB(d.n)}</b><br>${d.g==='tx'?LB('Expected: down','预期：下降'):fmt(d.v)}<br>${TB(d.d)}`,{links:d=>d.k==='rmb'?[ORIG,[LK('Yicai: yuan at a 4.5-year high','第一财经：人民币创 4 年半新高'),'https://www.yicaiglobal.com/news/chinese-yuan-strengthens-against-us-dollar-to-hit-45-year-high','yicaiglobal.com']]:[ORIG,IN(LK('This page: the hidden assumption','本页：那个隐藏前提'),'#s1-more')]});
  rowLabels(g,nar,w,lw,by,bh);
- halo(g.append('text')).attr('x',d=>d.v<0?x(d.v)-6:x(d.v)+6).attr('y',by+bh/2+4).attr('text-anchor',d=>d.v<0?'end':'start').attr('font-size',13).attr('font-weight',600)
+ halo(g.append('text')).attr('x',d=>d.g==='tx'?x(0)+6:d.v<0?x(d.v)-6:x(d.v)+6).attr('y',by+bh/2+4).attr('text-anchor',d=>d.g==='tx'||d.v>=0?'start':'end').attr('font-size',13).attr('font-weight',600)
   .text(d=>d.g==='tx'?L('down?','下降？'):fmt(d.v));}
 watch($('chart1'),chart1);
 

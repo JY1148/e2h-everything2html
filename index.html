@@ -41,7 +41,6 @@ html[data-lang=zh] h1{font-family:"Noto Serif SC",serif;font-weight:900;font-siz
 .ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:22px 0 8px}
 .tile{--tc:#ffd21f;position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 16px;text-align:left;padding:18px 20px;border-radius:18px;
  background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s}
-.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc)}
 .tile:hover,.tile:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--tc) 55%,transparent)}
 .tile:focus-visible{outline:2px solid var(--tc);outline-offset:2px}
 .tile .n{grid-row:span 2;font:400 64px/.85 "Instrument Serif",serif;color:var(--tc)}
@@ -65,7 +64,6 @@ html[data-lang=zh] h1{font-family:"Noto Serif SC",serif;font-weight:900;font-siz
 .row p{margin:3px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
 .lab{display:inline-block;font-size:12px;color:var(--mute);margin-top:4px}
 .go{font-size:14px;font-weight:600;color:var(--tc);white-space:nowrap}
-.go b{display:inline-block;transition:transform .2s}.row:hover .go b{transform:translateX(4px)}
 @media(max-width:600px){.row{grid-template-columns:36px 1fr;padding:14px 2px}.ic{width:36px;height:36px}.go{display:none}.row h3{font-size:16.5px}}
 
 footer{margin-top:64px;padding:26px 0 44px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
@@ -85,7 +83,7 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
 <main id="topics"></main>
 <footer><div class="w">
   <span>e2h · everything2html</span>
-  <span><a href="https://github.com/JY1148/e2h-everything2html" target="_blank" rel="noopener"><span lang="en">Source on GitHub ↗</span><span lang="zh">GitHub 源码 ↗</span></a></span>
+  <span><a href="https://github.com/JY1148/e2h-everything2html" target="_blank" rel="noopener"><span lang="en">Source on GitHub</span><span lang="zh">GitHub 源码</span></a></span>
 </div></footer>
 
 <script src="lib/e2h-layers.js"></script>
@@ -120,7 +118,7 @@ if (!window.__e2hRouted) {
       ${g.items.map(a => { const k = KIND[a.kind] || KIND.essay; return `<a class="row" data-article="${esc(a.id)}" href="${esc(a.path)}?lang=${LANG}">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${k.i}</svg></span>
         <span><h3>${tb(a.title)}</h3><p>${tb(a.note)}</p><span class="lab">${tb(k.n)} · ${esc(a.date)}</span></span>
-        <span class="go">${tb(LK('Read', '阅读'))} <b>→</b></span></a>`; }).join('')}
+        <span class="go">${tb(LK('Read', '阅读'))}</span></a>`; }).join('')}
     </section>`).join('');
   window.E2H && E2H.fab({});
 }
