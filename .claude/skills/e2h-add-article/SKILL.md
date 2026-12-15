@@ -163,19 +163,53 @@ Rules:
 Readers grasp an argument faster when they can see it move. Every page has:
 
 1. **An argument map at the top** (`E2H.chain`). It has one box per section: a two-to-four-word label, a one-sentence takeaway (the section's finding), and a link to the section. It plays itself while on screen, and tapping a box jumps to that section. Write the takeaways last, from the finished `<h2>`s, and keep them consistent with them. Put it in `<div class="w e2h-argwrap"><div id="argmap"></div></div>`, just before the first `<section>`.
-2. **At least one mechanism animation** (`E2H.anim`) in the section that explains how something works: cause → effect, a request's path through a system, money or goods flowing, a before/after process. Boxes light up step by step, dots flow along the active arrows, and a caption says what is happening in each step. Some spec fields:
-   - `swap` relabels a box for one step, e.g. "Dearer in dollars ↑".
-   - `bad` turns boxes or arrows red, for failure or attack.
-   - `off` greys boxes out, e.g. after a kill switch.
+2. **At least one mechanism animation** (`E2H.anim`) in the section that explains how something works: cause → effect, a request's path through a system, money or goods flowing, a before/after process.
 
-   Guidelines:
-   - 4–7 steps, each caption one sentence a reader could repeat.
-   - Captions are commentary in our own words. They follow the same attribution rules as the text, so write "in Tobi's anecdote", not a bare claim.
-   - Every animation has a `note`: "Illustrative", "Simplified from the article's architecture", or which parts are made up.
-   - Give every node a narrow layout (`n:{x,y,w,h}`) and set `nh`. Check it at 390 px, where boxes in a row must not touch (leave ≥12 px between them).
-   - Box labels wrap automatically: Chinese by character (it never starts a line with closing punctuation, and never leaves one character alone on the last line), English by word. Keep labels under ~30 characters.
+#### Diagram rules
+These are adopted from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (SKILL.md, `references/animation.md`, `primitives-core.md`, `primitive-annotation.md`). The engine enforces most of them, and its geometry check fails the build for the rest.
 
-   The engine respects reduced motion (no autoplay or moving dots), pauses when off screen, and has prev / play / next controls and step dots. See `templates/article.html` for a minimal example and the four existing articles for full ones.
+**Before drawing:**
+- Ask: would the reader learn more from this than from a well-written paragraph or a three-column table? If not, don't draw.
+- **The best move is usually deletion.** Every node is a distinct idea; two nodes that always travel together are one. Every arrow carries information; if layout already says it, remove the arrow. Run the remove test on nodes, arrows and labels.
+- **Budget per diagram:** ≤9 nodes, ≤12 arrows, ≤8 steps (aim for 4–6). Over budget, split it into an overview and a detail.
+
+**What the engine does for you:**
+- **Connectors** are orthogonal with rounded corners (r = 8). There are no diagonals and no curves. Each connector takes the shortest route that crosses no other box and stays in the frame. Several connectors on one box edge get separate attach points. Parallel runs stay at least 12 px apart.
+- **Static first.** The resting frame is the complete picture: every node and every arrow, with `focus` (≤2 nodes) in the accent colour. On first sight the diagram plays its steps **once** and ends on that complete picture. It never restarts on re-entry; there is a Replay button and an R key.
+- **Reduced motion and print** show the complete picture plus a numbered list of every step's caption. So does "Expand all".
+- **Controls:**
+  - buttons: Previous, Play/Pause, Next, Replay (44 px), plus step dots and a final dot for the complete picture;
+  - keyboard: ← →, Home / End, Space, R;
+  - captions are announced only after a user action.
+- **Accessibility:** the SVG carries `role="img"` and a `<title>` (from `kick`) and `<desc>` (from `desc`, else the captions).
+
+**How to write the spec:**
+- **Accent on one element per step.** That is the step's focal node (`f`, or the last node in `on`). Other active nodes get an ink outline, not the accent.
+- **State is never colour alone.** `bad` adds a dashed red outline and a "!" badge; `off` adds a dotted outline, greys the node out and adds a "×" badge. Say what happened in the caption too.
+- **Names never change.** `swap` adds a status line under the node's name ("Wakes up", "Dearer in dollars ↑") instead of replacing it.
+
+**Geometry check** (`el.dataset.geom`, run by `check.py --browser` at 390 and 1100 px). It fails when:
+- two boxes overlap or sit closer than 8 px;
+- a box leaves the frame;
+- a box's name or any step's status doesn't fit inside it;
+- a connector passes behind a box it doesn't join;
+- two connectors run closer than 12 px;
+- a diagram is over budget.
+
+Fix findings by **restructuring** first: delete a redundant arrow, flip the flow direction, merge nodes, shorten a label. Nudge coordinates only after that.
+
+**Spec writing:**
+- 4–7 steps, each caption one sentence a reader could repeat.
+- Captions follow the same attribution rules as the text.
+- Every diagram has a `note` saying what is illustrative.
+- Give every node a narrow layout (`n:{x,y,w,h}`) and set `nh`. Three boxes in a row at 390 px need `w` ≤ 96.
+- Labels wrap automatically: Chinese by character (never starting a line with closing punctuation, never leaving one character alone), English by word. Keep names under ~30 characters and statuses under ~20.
+
+**Chart callouts** (diagram-design's annotation primitive), for the static charts:
+- at most two per chart, in the margins;
+- an italic serif phrase, a dashed leader (`4,3`), and a small landing dot on the point the `<h2>` names;
+- never a solid arrow;
+- never a label the chart should carry directly.
 
 ### 3.1 Choose a form for each insight
 Use the information type from 1.3. One main chart per section.

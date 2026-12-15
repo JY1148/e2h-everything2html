@@ -191,6 +191,17 @@ if '--browser' in sys.argv:
                 fail(f'{aid}: missing floating Home / Language buttons')
             pg.close()
         ok('floating buttons present on every article')
+        # animated diagrams: the engine's own geometry check (diagram-design connector and layout rules), at both widths
+        for aid, path in ART.items():
+            for w in (390, 1100):
+                pg = b.new_page(viewport={'width': w, 'height': 850}, is_mobile=w < 500, has_touch=w < 500)
+                pg.goto(f'http://127.0.0.1:{port}/{path}?lang=zh'); pg.wait_for_timeout(1500)
+                res = pg.evaluate("[...document.querySelectorAll('.e2h-anim')].map(e=>[e.querySelector('.an-k')?.innerText||'', e.dataset.geom||'unchecked'])")
+                for name, g in res:
+                    if g == 'unchecked': fail(f'{aid} {w}px: diagram "{name}" never drew')
+                    elif g != '[]': fail(f'{aid} {w}px: diagram "{name}": {g}')
+                pg.close()
+        ok('animated diagrams pass the geometry check at 390 and 1100 px')
         # old hub links (#id) redirect to the article
         for aid, path in ART.items():
             pg = b.new_page(viewport={'width': 1100, 'height': 850})

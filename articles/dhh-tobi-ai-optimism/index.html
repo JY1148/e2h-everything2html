@@ -381,19 +381,19 @@ E2H.anim(document.getElementById('anim2'),{kick:LK('Animated: a spec vs a hunch'
  nodes:[
   {id:'you',t:LK('You','你'),x:.12,y:.5,w:160,h:64,n:{x:.5,y:.08,w:230,h:50}},
   {id:'agent',t:LK('Agent','Agent'),x:.46,y:.5,w:160,h:64,n:{x:.5,y:.42,w:230,h:50}},
-  {id:'e1',t:LK('Caching','缓存'),x:.84,y:.16,w:170,h:48,n:{x:.17,y:.86,w:104,h:58}},
-  {id:'e2',t:LK('A better algorithm','更好的算法'),x:.84,y:.5,w:170,h:48,n:{x:.5,y:.86,w:104,h:58}},
-  {id:'e3',t:LK('Skip wasted work','砍掉无用功'),x:.84,y:.84,w:170,h:48,n:{x:.83,y:.86,w:104,h:58}}],
+  {id:'e1',t:LK('Caching','缓存'),x:.84,y:.16,w:170,h:48,n:{x:.17,y:.86,w:96,h:60}},
+  {id:'e2',t:LK('A better algorithm','更好的算法'),x:.84,y:.5,w:170,h:48,n:{x:.5,y:.86,w:96,h:60}},
+  {id:'e3',t:LK('Skip wasted work','砍掉无用功'),x:.84,y:.84,w:170,h:48,n:{x:.83,y:.86,w:96,h:60}}],
  edges:[{id:'ya',a:'you',b:'agent',bend:22},{id:'ay',a:'agent',b:'you',bend:22},
   {id:'a1',a:'agent',b:'e1',bend:10},{id:'a2',a:'agent',b:'e2',bend:10},{id:'a3',a:'agent',b:'e3',bend:10},
-  {id:'1a',a:'e1',b:'agent',bend:10},{id:'2a',a:'e2',b:'agent',bend:10}],
+  ],
  steps:[
   {cap:LK('Project-management style: you hand over a spec, “look into caching on this layer”.','项目管理式：你交出一份需求，“去看看这一层能不能加缓存”。'),on:['you','agent'],go:['ya'],swap:{you:LK('“Look into caching”','“去看看缓存”')}},
   {cap:LK('The agent does exactly that and nothing else.','agent 照单执行，别的都不碰。'),on:['agent','e1'],go:['a1'],swap:{agent:LK('Follows the spec','照单执行')}},
-  {cap:LK('You get back what you had already imagined. DHH’s complaint: why wait for that?','你拿回来的，正是你早就想好的。DHH 的抱怨是：那还等什么？'),on:['you','agent'],go:['1a','ay'],swap:{you:LK('Gets what was asked','拿到要的那些')}},
+  {cap:LK('You get back what you had already imagined. DHH’s complaint: why wait for that?','你拿回来的，正是你早就想好的。DHH 的抱怨是：那还等什么？'),on:['you','agent'],go:['ay'],swap:{you:LK('Gets what was asked','拿到要的那些')}},
   {cap:LK('PDI style: you hand over a hunch instead, “this should be faster”.','PDI 式：你改为交出一个直觉，“这个应该更快”。'),on:['you','agent'],go:['ya'],swap:{you:LK('“This should be faster”','“这个应该更快”')}},
-  {cap:LK('The agent explores the whole space, not just the path you would have picked.','agent 自己摸索整个空间，而不只是你会选的那条路。'),on:['agent','e1','e2','e3'],go:['a1','a2','a3'],swap:{agent:LK('Explores','自己摸索')}},
-  {cap:LK('It comes back with more than you asked for. Tobi’s “find the 10×” prompt came back with 6×.','带回来的比你要的更多。Tobi 那个“找出 10 倍”的 prompt，带回了 6 倍。'),on:['you','agent','e2'],go:['2a','ay'],swap:{you:LK('Gets 6× faster','拿到快 6 倍')}}]});
+  {cap:LK('The agent explores the whole space, not just the path you would have picked.','agent 自己摸索整个空间，而不只是你会选的那条路。'),on:['agent','e1','e2','e3'],f:'agent',go:['a1','a2','a3'],swap:{agent:LK('Explores','自己摸索')}},
+  {cap:LK('It comes back with more than you asked for. Tobi’s “find the 10×” prompt came back with 6×.','带回来的比你要的更多。Tobi 那个“找出 10 倍”的 prompt，带回了 6 倍。'),on:['e2','agent','you'],go:['ay'],swap:{you:LK('Gets 6× faster','拿到快 6 倍')}}]});
 requestAnimationFrame(()=>document.querySelector('header').classList.add('lit'));
 E2H.init({article:'dhh-tobi-ai-optimism',gloss:{
  dhh:{t:LK('DHH (David Heinemeier Hansson)','DHH（David Heinemeier Hansson）'),b:LK('Danish programmer who created Ruby on Rails and co-owns 37signals, the maker of Basecamp and HEY. He also leads Omarchy, a Linux distribution.','丹麦程序员，Ruby on Rails 的作者，37signals（Basecamp、HEY 的出品方）的合伙人。他还主导了 Linux 发行版 Omarchy。'),l:[ORIG,[LK('37signals','37signals'),'https://37signals.com','37signals.com']]},

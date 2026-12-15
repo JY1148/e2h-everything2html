@@ -105,7 +105,7 @@ watch($('chart1'),chart1);
 E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
  {t:LK('Label','标签'),link:'#s1',cap:LK('The section’s finding in one sentence.','这一节的结论，一句话。')}]});
 /* Mechanism animation: boxes, arrows, dots flowing along arrows, one caption per step. Narrow layout via n:{…} and nh. */
-E2H.anim(document.getElementById('anim1'),{kick:LK('Animated: how X leads to Y','动画：X 怎么导致 Y'),h:300,nh:460,note:LK('Illustrative.','示意。'),
+E2H.anim(document.getElementById('anim1'),{kick:LK('Animated: how X leads to Y','动画：X 怎么导致 Y'),h:300,nh:460,note:LK('Illustrative.','示意。'),focus:['b'],
  nodes:[{id:'a',t:LK('Cause','原因'),x:.2,y:.5,w:160,h:56,n:{x:.5,y:.15,w:240,h:50}},{id:'b',t:LK('Effect','结果'),x:.8,y:.5,w:160,h:56,n:{x:.5,y:.8,w:240,h:50}}],
  edges:[{id:'ab',a:'a',b:'b'}],
  steps:[{cap:LK('First, the cause.','先是原因。'),on:['a']},{cap:LK('Then it leads to the effect.','然后导致结果。'),on:['a','b'],go:['ab'],swap:{b:LK('Effect, now visible','结果出现')}}]});
