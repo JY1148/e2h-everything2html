@@ -8,6 +8,18 @@
 // note  : {en, zh} one-line summary
 window.ARTICLES = [
   {
+    id: "morozov-ai-revision",
+    title: { en: "Let AI find the structure", zh: "让 AI 看清结构" },
+    path: "articles/morozov-ai-revision/index.html",
+    topic: "ai-future",
+    kind: "essay",
+    date: "2026-12-07",
+    note: {
+      en: "Evgeny Morozov's X threads on writing a 406-page essay with AI: citation maps, a 500-name continuity check, and a Brazil motif traced across drafts",
+      zh: "解读 Evgeny Morozov 的 X 长帖：用 AI 写一篇 406 页长文——引文地图、500 人连戏检查、巴西母题在各版草稿里的生长"
+    }
+  },
+  {
     id: "rmb-exports",
     title: { en: "A stronger yuan, still-rising exports", zh: "人民币升值，出口还在涨" },
     path: "articles/rmb-exports/index.html",

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let AI find the structure · 让 AI 看清结构</title>
+<script>(function(){var ok=['en','zh','bi'],q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('e2h-lang')}catch(e){}
+var l=ok.indexOf(q)>-1?q:(ok.indexOf(s)>-1?s:'zh');var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='zh'?'zh-CN':'en';window.LANG=l;
+window.L=function(en,zh){return l==='zh'?zh:en};
+window.LB=function(en,zh){return l==='en'?en:l==='zh'?zh:'<span lang="en">'+en+'</span><span lang="zh">'+zh+'</span>'};
+window.T=function(o){return o==null?'':typeof o==='string'?o:window.L(o.en,o.zh)};
+window.TB=function(o){return o==null?'':typeof o==='string'?o:window.LB(o.en,o.zh)};})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans+SC:wght@700;900&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* An editor's galley proof, marked in non-photo blue: the copy-editor's pencil whose marks guide the work but never print.
+   That is Morozov's scaffolding exactly. Colour: cool proof paper #F3F5F8, ink #172033, mute #566176, rule #CBD3DE,
+   one accent, blue pencil #2B5BD7, used for passages that carry a motif; #B8442E only for a flagged error.
+   Type: Literata for reading (a book face), Archivo for headings and labels. Layout: reading column ≤68ch, figures full width, flush left.
+   Bold move: the header's through-line, Vieira Pinto's passages across the essay's 19 units, read from Morozov's own tool, filled in once. */
+:root{color-scheme:light;--bg:#F3F5F8;--bg2:#E7EBF1;--bg3:#D9DFE8;--ink:#172033;--mute:#566176;--line:#CBD3DE;--blue:#2B5BD7;--warn:#B8442E;--acc:#2B5BD7;
+ --acc-l2:#2B5BD7;--fold-bg:#E7EBF1;--hl-l2:rgba(43,91,215,.12);--mode-on-ink:#fff;--pop-acc:#2B5BD7;--pop-link:#2B5BD7;--pop-mute:#5d6678;--pop-line:#e4e8ee;--pop-x-bg:rgba(43,91,215,.07)}
+html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
+html[data-lang=bi] [lang=zh]{display:block;opacity:.8;font-size:.92em;margin-top:.2em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.72 Literata,"Noto Serif SC",Georgia,serif;overflow-x:clip}
+::selection{background:rgba(43,91,215,.18)}
+h1,h2{font-family:Archivo,"Noto Sans SC",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,62px);line-height:1.04;font-weight:800;margin:18px 0 18px;max-width:22ch}
+html[data-lang=zh] h1{font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:clamp(28px,4.6vw,48px);line-height:1.2;max-width:20ch}
+html[data-lang=bi] h1 [lang=zh]{font-family:"Noto Sans SC",sans-serif;font-size:.52em;line-height:1.4;font-weight:700}
+h2{font-size:clamp(26px,3.8vw,40px);line-height:1.1;font-weight:800;max-width:24ch;margin-bottom:6px}
+html[data-lang=zh] h2{font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:clamp(22px,3.2vw,32px);line-height:1.3}
+html[data-lang=bi] h2 [lang=zh]{font-family:"Noto Sans SC",sans-serif;font-size:.6em;line-height:1.4;font-weight:700}
+p{margin:12px 0;max-width:68ch}a{color:var(--blue);text-underline-offset:3px}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:72px 0 64px;border-top:1px solid var(--line)}
+.small{font:500 14px/1.55 Archivo,"Noto Sans SC",sans-serif;color:var(--mute);max-width:70ch}
+.note{font:500 12.5px/1.5 Archivo,"Noto Sans SC",sans-serif;color:var(--mute);margin-top:8px;max-width:80ch}
+button{font:600 14.5px/1.2 Archivo,"Noto Sans SC",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chart{margin-top:12px}.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--ink);font-family:Archivo,"Noto Sans SC",sans-serif}
+.chart .mu{fill:var(--mute)}
+.co{font-family:Literata,"Noto Serif SC",serif;font-style:italic;font-size:13.5px}
+.status{font:600 13.5px/1.4 Archivo,"Noto Sans SC",sans-serif;color:var(--mute);margin-top:6px}
+/* the through-line in the header */
+.tl{margin-top:26px;max-width:760px}
+.tl-cap{font:500 13px/1.45 Archivo,"Noto Sans SC",sans-serif;color:var(--mute);margin-bottom:8px}
+.tl-row{display:grid;grid-template-columns:repeat(19,1fr);gap:3px}
+.tl-row div{aspect-ratio:1/1.15;border-radius:3px;background:var(--bg2);display:grid;place-items:center;font:700 11.5px/1 Archivo,sans-serif;color:transparent;position:relative}
+.tl-row div.v{background:color-mix(in srgb,var(--blue) calc(var(--o)*100%),var(--bg2));color:#fff}
+.tl-row div.v.lo{color:var(--ink)}
+.tl-lab{display:grid;grid-template-columns:repeat(19,1fr);gap:3px;margin-top:4px;font:500 10.5px/1 Archivo,sans-serif;color:var(--mute);text-align:center}
+.tl-lab span.pt{font-style:italic}
+@media(prefers-reduced-motion:no-preference){.tl-row div.v{transition:background .5s ease,color .5s ease;transition-delay:calc(var(--i)*70ms)}
+ .tl:not(.lit) .tl-row div.v{background:var(--bg2);color:transparent}}
+/* statistics */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 6px}
+.stats>div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer}
+.stats b{display:block;font:800 30px/1.05 Archivo,sans-serif;color:var(--ink)}
+.stats span.u{display:block;font:500 13px/1.4 Archivo,"Noto Sans SC",sans-serif;color:var(--mute);margin-top:4px}
+/* X posts */
+figure.xp{margin:22px 0 6px;max-width:560px}
+figure.xp .slot{border:1px solid var(--line);border-radius:12px;background:#fff;min-height:120px;overflow:hidden}
+figure.xp .ph{padding:16px 18px;font:500 14px/1.55 Archivo,"Noto Sans SC",sans-serif;color:var(--mute)}
+figure.xp .ph b{display:block;color:var(--ink);font-weight:700;margin-bottom:4px}
+figure.xp .ph .stt{display:block;margin-top:8px;font-size:12.5px}
+figure.xp.ok .slot{border:0;background:none;min-height:0}figure.xp.ok .ph{display:none}
+figure.xp .emb>div{margin:0!important}
+figure.xp figcaption{font:500 13.5px/1.5 Archivo,"Noto Sans SC",sans-serif;color:var(--mute);margin-top:8px}
+figure.xp figcaption a{font-weight:700}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 22px}
+/* table */
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px}
+table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:11px 10px;border-bottom:1px solid var(--line)}
+table.cmp th{font:800 15px/1.3 Archivo,"Noto Sans SC",sans-serif;border-bottom:2px solid var(--ink)}
+table.cmp td:first-child{font:700 14.5px/1.4 Archivo,"Noto Sans SC",sans-serif;width:20%}
+table.cmp td.ai{background:rgba(43,91,215,.06)}
+@media(max-width:620px){table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%!important}table.cmp thead{display:none}
+ table.cmp tr{border-bottom:1px solid var(--line);padding:8px 0}table.cmp td{border:0;padding:5px 0}table.cmp td.ai{padding:6px 8px;border-radius:6px}
+ table.cmp td[data-h]::before{content:attr(data-h);display:block;font:700 11.5px/1.4 Archivo,"Noto Sans SC",sans-serif;color:var(--blue)}}
+ol.steps,ul.tight{margin:10px 0;padding-left:22px}ol.steps li,ul.tight li{margin:6px 0;max-width:68ch}
+.prompt{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:15px;max-width:72ch}
+.prompt b{font:700 13px/1.4 Archivo,"Noto Sans SC",sans-serif;display:block;color:var(--blue);margin-bottom:2px}
+</style>
+</head>
+<body>
+
+<header><div class="w" style="padding-top:30px">
+  <div class="small"><span lang="en">A close reading of three X threads by Evgeny Morozov, posted on 6 and 7 December 2026, about how AI helped him write and revise “Max Weber in Silicon Valley?”, a 406-page essay.</span><span lang="zh">解读 Evgeny Morozov 在 2026 年 12 月 6 日和 7 日发在 X 上的三串长帖。他讲的是 AI 怎么帮他写成、改好《Max Weber in Silicon Valley?》这篇 406 页的长文。</span></div>
+  <h1><span lang="en">Let AI find your draft’s structure; spend your own hours imagining a better one.</span><span lang="zh">让 AI 替你看清草稿的结构，你自己的时间留给想象更好的结构。</span></h1>
+  <p><span lang="en"><span class="t" data-k="morozov">Evgeny Morozov</span> spent two years building his own software for <span class="t" data-k="essay">a book-length essay</span> with 1,800+ footnotes and 500+ people in it. In three threads he shows what it did. It read his opponents’ work at scale, checked that every name was introduced properly, and mapped where a <span class="t" data-k="motif">motif</span> ran through 19 chapters and section openings. His claim is not that AI writes. It is that AI should do the pattern recognition, so the author can do the imagining.</span><span lang="zh"><span class="t" data-k="morozov">Evgeny Morozov</span> 花了两年，为<span class="t" data-k="essay">一篇书那么长的文章</span>搭了一套自己的软件。这篇文章有 1800 多个脚注，提到 500 多个人。他在三串长帖里展示这套软件做了什么：大规模读完论敌的著作，检查每个人名有没有好好介绍，画出一个<span class="t" data-k="motif">母题</span>怎样贯穿 19 个章节和篇首。他的主张不是让 AI 来写，而是让 AI 做模式识别，作者负责想象。</span></p>
+  <div class="tl" id="tl" aria-label="">
+    <div class="tl-cap"><span lang="en">The through-line: Álvaro Vieira Pinto’s passages in each of the essay’s 19 units, as counted by Morozov’s tool. 31 in all, in 14 units.</span><span lang="zh">一条贯穿线：Álvaro Vieira Pinto 在全文 19 个单元里各出现几段，数字来自 Morozov 自己的工具。共 31 段，分布在 14 个单元。</span></div>
+    <div class="tl-row" id="tlrow"></div><div class="tl-lab" id="tllab"></div>
+  </div>
+  <div id="modebar"></div>
+</div></header>
+
+<div class="w e2h-argwrap"><div id="argmap"></div></div>
+
+<section id="s1"><div class="w">
+  <h2><span lang="en">Before AI helped him write, it helped him read everything his opponents wrote</span><span lang="zh">AI 先帮他读完论敌写过的一切，然后才轮到写</span></h2>
+  <p><span lang="en">The essay argues with <span class="t" data-k="brenner">Robert Brenner</span> and <span class="t" data-k="riley">Dylan Riley</span> and their idea of <span class="t" data-k="polcap">political capitalism</span>. Morozov says he gathered 77 texts by Brenner and 96 by Riley, interviews and blog posts included, plus their interlocutors from <span class="t" data-k="arrighi">Giovanni Arrighi</span> to Richard Lachmann to Perry Anderson. He read the major works himself, but he says the nuance often sits in the obscure ones, and no one holds 173 texts in their head.</span><span lang="zh">这篇文章的论敌是 <span class="t" data-k="brenner">Robert Brenner</span> 和 <span class="t" data-k="riley">Dylan Riley</span>，以及他们提出的<span class="t" data-k="polcap">“政治资本主义”</span>。Morozov 说，他收集了 Brenner 的 77 篇文字和 Riley 的 96 篇，连访谈和博客都算上，还有他们的对话者，从 <span class="t" data-k="arrighi">Giovanni Arrighi</span> 到 Richard Lachmann 再到 Perry Anderson。重要著作他都亲自读过，但他说细微之处常常藏在冷门文章里，而没人能把 173 篇文字都装在脑子里。</span></p>
+  <p><span lang="en">So his software maps citations. It shows the <span class="t" data-k="cocite">shared citation universe</span> of two thinkers, for example what Brenner and Arrighi both cite and how differently they use it. It finds secondary literature that cites Brenner, Riley, Arrighi, Wallerstein and Anderson all at once, which he says now takes seconds. AI does the purely mechanical part, such as checking that every citation was extracted correctly. Automating that, he argues, is what lets him build richer human interpretations from a much larger pool of reading.</span><span lang="zh">所以他的软件专门处理引文。它能画出两位思想家的<span class="t" data-k="cocite">共同引文宇宙</span>，比如 Brenner 和 Arrighi 都引用了哪些书、各自怎么用。它还能找出同时引用 Brenner、Riley、Arrighi、Wallerstein 和 Anderson 的二手文献，他说现在几秒钟就能找到。纯机械的部分交给 AI，比如核对每条引文都抽取对了。他认为，正是把这些自动化，他才能从大得多的阅读范围里，做出更丰富的、属于人的解读。</span></p>
+  <div class="stats" id="stats"></div>
+  <p class="note"><span lang="en">Figures as Morozov gives them in the threads; the page count is The Ideas Letter’s PDF. Tap a figure for its source.</span><span lang="zh">数字均取自 Morozov 帖子里的说法；页数来自 The Ideas Letter 发布的 PDF。点数字可看出处。</span></p>
+  <div id="anim1"></div>
+  <figure class="xp" data-id="2129533030402531358"><div class="slot"><div class="ph"><b><span lang="en">His opening post, with four screenshots of the software</span><span lang="zh">他的开篇帖子，附四张软件截图</span></b><span lang="en">The first shows “Whom Brenner cites”: a radial map of everyone Brenner cites across 71 texts, sized by depth of engagement.</span><span lang="zh">第一张是“Brenner 引用了谁”：一张放射状地图，画出 Brenner 在 71 篇文字里引用过的所有人，圆的大小代表引用的深度。</span><span class="stt"></span></div><div class="emb"></div></div>
+    <figcaption><span lang="en">6 December, 293,600 views by the time we read it, the most-viewed of the three threads. <a href="https://x.com/evgenymorozov/status/2129533030402531358" target="_blank" rel="noopener">Open the thread on X</a></span><span lang="zh">12 月 6 日发布，我们读到时已有 29.36 万次浏览，是三串里看的人最多的一串。<a href="https://x.com/evgenymorozov/status/2129533030402531358" target="_blank" rel="noopener">在 X 上打开这串帖子</a></span></figcaption></figure>
+  <details class="fold" id="s1-more"><summary><span lang="en">More of his screenshots: shared citations, five-way intersections, schools of thought</span><span lang="zh">更多截图：共同引文、五人交集、学派交叉</span></summary>
+    <div class="xgrid">
+    <figure class="xp" data-id="2129533035616116739"><div class="slot"><div class="ph"><b><span lang="en">Whom Brenner and Lachmann both cite</span><span lang="zh">Brenner 和 Lachmann 都引用了谁</span></b><span lang="en">Each circle is a shared author, split to show how much each thinker relies on them.</span><span lang="zh">每个圆是两人共同引用的一位作者，圆被切开，显示两人各自依赖多少。</span><span class="stt"></span></div><div class="emb"></div></div>
+      <figcaption><span lang="en">The 77 and 96 texts. <a href="https://x.com/evgenymorozov/status/2129533035616116739" target="_blank" rel="noopener">Open on X</a></span><span lang="zh">77 篇和 96 篇的出处。<a href="https://x.com/evgenymorozov/status/2129533035616116739" target="_blank" rel="noopener">在 X 上打开</a></span></figcaption></figure>
+    <figure class="xp" data-id="2129533050417729909"><div class="slot"><div class="ph"><b><span lang="en">Texts that cite five thinkers at once</span><span lang="zh">同时引用五位思想家的文献</span></b><span lang="en">A ranked list of secondary literature citing Brenner, Riley, Arrighi, Wallerstein and Anderson together.</span><span lang="zh">一份排好序的二手文献清单，每篇都同时引用了 Brenner、Riley、Arrighi、Wallerstein 和 Anderson。</span><span class="stt"></span></div><div class="emb"></div></div>
+      <figcaption><span lang="en">“It takes me seconds.” <a href="https://x.com/evgenymorozov/status/2129533050417729909" target="_blank" rel="noopener">Open on X</a></span><span lang="zh">他说“几秒钟就能找到”。<a href="https://x.com/evgenymorozov/status/2129533050417729909" target="_blank" rel="noopener">在 X 上打开</a></span></figcaption></figure>
+    <figure class="xp" data-id="2129640139332960549"><div class="slot"><div class="ph"><b><span lang="en">Cross-examining schools of thought</span><span lang="zh">学派之间的交叉检验</span></b><span lang="en">His example crosses the anthropology of skill with critical studies of modernity, to find literature at their intersection.</span><span lang="zh">他的例子是把“技能人类学”和“现代性批判研究”交叉，找出两者交汇处的文献。</span><span class="stt"></span></div><div class="emb"></div></div>
+      <figcaption><span lang="en">His postscript to the thread. <a href="https://x.com/evgenymorozov/status/2129640139332960549" target="_blank" rel="noopener">Open on X</a></span><span lang="zh">这串帖子的附言。<a href="https://x.com/evgenymorozov/status/2129640139332960549" target="_blank" rel="noopener">在 X 上打开</a></span></figcaption></figure>
+    </div>
+    <p><span lang="en">The postscript generalizes the trick: a “school of thought” is a set of thinkers, so you can ask which texts cite both sets heavily. That is <span class="t" data-k="cocite">co-citation</span> analysis turned into a search tool.</span><span lang="zh">附言把这个方法推广了：一个“学派”就是一组思想家，所以可以去问，哪些文献同时大量引用这两组人。这就是把<span class="t" data-k="cocite">共被引分析</span>变成了一个检索工具。</span></p>
+  </details>
+</div></section>
+
+<section id="s2"><div class="w">
+  <h2><span lang="en">A cast of 500 needs a continuity checker, not one more reread</span><span lang="zh">五百多人的出场名单，需要的是连戏检查，而不是再读一遍</span></h2>
+  <p><span lang="en">The essay cites more than 500 people: thinkers he argues with, public figures, journalists. When he revises several chapters at once, he says, it is easy to introduce the same person twice, or not at all, and rereading the manuscript often doesn’t catch it. He sees no reason a machine shouldn’t do such consistency checks, so they are built into his software.</span><span lang="zh">文中提到了 500 多人：他与之辩论的思想家、公众人物、记者。他说，同时改好几章的时候，很容易把同一个人介绍两次，或者一次都没介绍，而重读手稿往往发现不了。他认为这种一致性检查没有理由不交给机器，所以他的软件里内置了这些检查。</span></p>
+  <p><span lang="en">The same view counts how many new people each chapter or section introduces, so the reader isn’t swamped. Having the tradeoff made explicit, he says, leads to better decisions about structure and narrative. The fix itself is the author’s call: whether to type “as the political theorist X argues” by hand or let AI insert it. He thinks AI can do it without harming the manuscript, and expects purists to disagree.</span><span lang="zh">同一个视图还会统计每章、每节新引入了多少人，免得读者应接不暇。他说，把这种取舍明明白白摆出来，他在结构和叙事上就能做更好的决定。至于怎么改，由作者决定：是自己动手加上“政治理论家 X 认为”，还是让 AI 去加。他觉得交给 AI 不会伤害手稿，也料到纯粹派会反对。</span></p>
+  <div id="anim2"></div>
+  <figure class="xp" data-id="2130050497000431749"><div class="slot"><div class="ph"><b><span lang="en">The “Citations by person” view</span><span lang="zh">“按人物看引文”视图</span></b><span lang="en">Each person mentioned in the essay, with where they are introduced and where they come back, and a flag when the handling is inconsistent.</span><span lang="zh">列出文中提到的每个人，在哪里首次介绍、在哪里再次出现；处理不一致时会标出来。</span><span class="stt"></span></div><div class="emb"></div></div>
+    <figcaption><span lang="en">7 December, second thread. <a href="https://x.com/evgenymorozov/status/2130050497000431749" target="_blank" rel="noopener">Open on X</a></span><span lang="zh">12 月 7 日，第二串。<a href="https://x.com/evgenymorozov/status/2130050497000431749" target="_blank" rel="noopener">在 X 上打开</a></span></figcaption></figure>
+  <details class="fold" id="s2-more"><summary><span lang="en">Who gets this help already, and his “big picture”</span><span lang="zh">谁早就有这种帮助，以及他的“大局观”</span></summary>
+    <p><span lang="en">He answers his own objections in four lines. Can all this be done by hand? Yes. Is it always done? No. Do prestigious publishers and academics with interns have non-AI workflows for it? Yes. Can AI make books by authors outside elite institutions more readable? Yes. The argument is about who gets a copy-editor, not about whether copy-editing matters.</span><span lang="zh">他用四句话回答了可能的质疑。这些能手工做吗？能。总是有人做吗？不是。有名的出版社、有助手的学者，有不靠 AI 的流程吗？有。AI 能让精英机构之外的作者写的书更好读吗？能。他争的是谁能有一个文字编辑，而不是文字编辑重不重要。</span></p>
+    <div class="xgrid">
+    <figure class="xp" data-id="2130050507905602030"><div class="slot"><div class="ph"><b><span lang="en">New people per chapter</span><span lang="zh">每章新出场多少人</span></b><span lang="en">The chapter-by-chapter view: who is introduced here, who returns, and a warning when a passage asks too much of the reader.</span><span lang="zh">逐章视图：这一章引入了谁、谁再次出现；某段要读者记住的人太多时会发出提醒。</span><span class="stt"></span></div><div class="emb"></div></div>
+      <figcaption><a href="https://x.com/evgenymorozov/status/2130050507905602030" target="_blank" rel="noopener"><span lang="en">Open on X</span><span lang="zh">在 X 上打开</span></a></figcaption></figure>
+    <figure class="xp" data-id="2130050513744113774"><div class="slot"><div class="ph"><b><span lang="en">The manuscript with names highlighted</span><span lang="zh">高亮人名的手稿视图</span></b><span lang="en">Running text, with each person’s name marked and the chapter’s checks listed above it.</span><span lang="zh">正文里每个人名都做了标记，本章的检查结果列在上方。</span><span class="stt"></span></div><div class="emb"></div></div>
+      <figcaption><a href="https://x.com/evgenymorozov/status/2130050513744113774" target="_blank" rel="noopener"><span lang="en">Open on X</span><span lang="zh">在 X 上打开</span></a></figcaption></figure>
+    </div>
+  </details>
+</div></section>
+
+<section id="s3"><div class="w">
+  <h2><span lang="en">Structural revision has four steps, and the hours belong to the third</span><span lang="zh">结构修订分四步，时间应该花在第三步</span></h2>
+  <p><span lang="en">Morozov splits structural revision into four parts: (a) clarity about what each section and chapter must achieve; (b) a grasp of the draft’s existing structure, such as how it handles concepts, reduces complexity and sets expectations; (c) the ability to imagine a better structure for those goals; (d) execution. For him the rewarding part is moving from (b) to (c), and (c) is by far the most creative. Given a fixed number of hours, he would spend most of them there.</span><span lang="zh">Morozov 把结构修订分成四部分：(a) 想清楚每一节、每一章要完成什么；(b) 摸清草稿现有的结构，比如概念怎么处理、复杂度怎么降下来、读者的预期怎么铺垫；(c) 能想象出一个更能服务这些目标的结构；(d) 动手执行。他觉得最有收获的是从 (b) 走到 (c)，而 (c) 是最有创造性的一步。改稿时间有限的话，他会把大部分花在这里。</span></p>
+  <p><span lang="en">That sets AI’s job: make (b) cheap and reliable, and support (d). Once the checks are dependable, he says, he can climb to a higher level of abstraction about the essay’s structure, in <span class="t" data-k="hegvyg">“good Hegelian/Vygotskian fashion”</span>. Execution, for him, means advisory notes that appear in a sidebar as he rereads a chapter. Each one names a motif, says what the paragraph could do for it, and leaves the decision to him.</span><span lang="zh">AI 的分工由此确定：让 (b) 变得又便宜又可靠，再给 (d) 搭把手。他说，检查一旦靠得住，他就能在更高的抽象层次上思考全文的结构，用他的话说是<span class="t" data-k="hegvyg">“黑格尔式、维果茨基式的”</span>上升。至于执行，就是他重读某一章时，侧边栏弹出的“建议”批注：每条点名一个母题，说明这一段能为它做什么，采不采纳由他决定。</span></p>
+  <div id="anim3"></div>
+  <figure class="xp" data-id="2130112688575693227"><div class="slot"><div class="ph"><b><span lang="en">Advisory notes in the chapter view</span><span lang="zh">章节视图里的“建议”批注</span></b><span lang="en">Chapter 13, “The Passport Estate”, with notes in the margin such as “Brazil, strengthen”, the thread they carry forward, and buttons to mark the paragraph for revision.</span><span lang="zh">第 13 章《护照庄园》，页边批注写着“巴西：加强”，标明这一段延续的是哪条线，还有把这段标记为“待修改”的按钮。</span><span class="stt"></span></div><div class="emb"></div></div>
+    <figcaption><span lang="en">7 December, third thread. <a href="https://x.com/evgenymorozov/status/2130112688575693227" target="_blank" rel="noopener">Open on X</a></span><span lang="zh">12 月 7 日，第三串。<a href="https://x.com/evgenymorozov/status/2130112688575693227" target="_blank" rel="noopener">在 X 上打开</a></span></figcaption></figure>
+</div></section>
+
+<section id="s4"><div class="w">
+  <h2><span lang="en">A motif brings focus and closes doors: choosing Brazil meant giving up Argentina</span><span lang="zh">母题带来聚焦，也关上门：选了巴西，就放弃了阿根廷</span></h2>
+  <p><span lang="en">At some point he saw that the draft already held enough Brazil to make it a motif in its own right: its political history, its fights with foreign companies, its <span class="t" data-k="dependency">dependency theorists</span>. That brought focus and constraints. A book can’t carry five such motifs, he notes. If Brazil works at the structural level, Argentina can’t, and where he once picked examples freely, he now leans toward Brazilian ones.</span><span lang="zh">写到某个阶段，他发现草稿里关于巴西的材料已经够多，足以单独成为一个母题：巴西的政治史、它和外国公司的冲突、它的<span class="t" data-k="dependency">依附理论</span>学者。这带来了聚焦，也带来了约束。他说，一本书撑不起五个这样的母题。巴西上升到结构层面，阿根廷就不行了；以前举例可以随意挑，现在他会倾向于选巴西的例子。</span></p>
+  <p><span lang="en">He gives AI three jobs here. First, to make sense, through visualizations and counts, of motifs already present in the draft as scattered elements he hasn’t yet recognized as wholes. Second, to test whether the current examples actually serve his goals, and to sharpen them. Third, to help think through which Brazilian cases are still missing for goals not yet met. The chart is his tool’s view, redrawn: 17 Brazil-related names across the 19 units, 82 passages in all.</span><span lang="zh">他在这里给 AI 派了三件事。第一，用可视化和计数，理清那些已经零散存在于草稿里、但他还没意识到是整体的母题。第二，检验现有的例子是否真正服务于他的目标，并把它们磨得更锋利。第三，帮他想清楚，为了还没达成的目标，还缺哪些巴西案例。下面这张图重画了他工具里的视图：19 个单元，17 个和巴西相关的名字，共 82 段。</span></p>
+  <div class="btns" id="m4"><button data-m="all" class="on"><span lang="en">All 17 names</span><span lang="zh">全部 17 个名字</span></button><button data-m="vp"><span lang="en">The carrier: Vieira Pinto</span><span lang="zh">贯穿者：维埃拉·平托</span></button></div>
+  <div class="status" id="st4"></div>
+  <div class="chart" id="chart4"></div>
+  <p class="note"><span lang="en">Data: read from Morozov’s screenshot of his tool, final draft (X post of 7 December 2026). Our totals match the tool’s own: 82 passages; Vieira Pinto in 31 of them, across 14 of 19 units. Columns: introduction, chapters 1 to 14, the openings of Parts II, III and IV (italic), conclusion. Tap a cell.</span><span lang="zh">数据：读自 Morozov 发布的工具截图，终稿版本（2026 年 12 月 7 日的帖子）。我们的合计与工具给出的一致：共 82 段，其中维埃拉·平托 31 段，分布在 19 个单元里的 14 个。列依次是：引言、第 1 至 14 章、第二、三、四部分的篇首（斜体）、结论。点格子可看详情。</span></p>
+  <p><span lang="en">The view produced a decision. <span class="t" data-k="vieira">Álvaro Vieira Pinto</span>, a Brazilian philosopher of technology, was already in the manuscript, but less. In the final version he is an interlocutor in almost every chapter. Morozov says he wouldn’t have arrived at that decision without the cognitive support he’d built. The essay says Vieira Pinto guides it for part of the way and that the last question it asks is his. Only four units have no Brazil at all, and the opening of Part II has Brazil without him.</span><span lang="zh">这个视图促成了一个决定。<span class="t" data-k="vieira">Álvaro Vieira Pinto</span> 是巴西的技术哲学家，原本就在手稿里出现过，只是不多。到终稿，他几乎在每一章都是对话者。Morozov 说，没有自己搭起来的这套认知支撑，他想不到这一步。文中说，维埃拉·平托陪它走了一段路，最后一个问题也是他提出的。全文只有四个单元完全没有巴西；第二部分的篇首有巴西，但没有他。</span></p>
+  <figure class="xp" data-id="2130112662491316708"><div class="slot"><div class="ph"><b><span lang="en">The original “Through-lines” view</span><span lang="zh">原版“贯穿线”视图</span></b><span lang="en">The matrix we redrew above, plus his “its carrier” panel and the same motif counted across six drafts.</span><span lang="zh">也就是上面我们重画的矩阵，外加他的“贯穿者”面板，以及同一母题在六版草稿里的计数。</span><span class="stt"></span></div><div class="emb"></div></div>
+    <figcaption><span lang="en">The image behind the two charts on this page. <a href="https://x.com/evgenymorozov/status/2130112662491316708" target="_blank" rel="noopener">Open on X</a></span><span lang="zh">本页两张图的数据都来自这张截图。<a href="https://x.com/evgenymorozov/status/2130112662491316708" target="_blank" rel="noopener">在 X 上打开</a></span></figcaption></figure>
+  <details class="fold" id="s4-more"><summary><span lang="en">More of his screenshots: every passage by what it does, places compared</span><span lang="zh">更多截图：每段的作用、各国对比</span></summary>
+    <p><span lang="en">His tool marks each passage by what it does for a motif: <span class="t" data-k="payoff">planted, carried forward, recalled, paid off</span>. The second view compares places: how many paragraphs each country gets, and whether it is treated as a motif or not.</span><span lang="zh">他的工具会按作用给每一段打标记：<span class="t" data-k="payoff">埋下、延续、召回、兑现</span>。第二个视图对比各个地方：每个国家占多少段，有没有被当作母题来经营。</span></p>
+    <div class="xgrid">
+    <figure class="xp" data-id="2130112684674949128"><div class="slot"><div class="ph"><b><span lang="en">Every passage, by what it does</span><span lang="zh">每一段，按它的作用标记</span></b><span lang="en">Arcs link the passages where a thread is planted to where it is recalled and paid off, with a tooltip on one passage from Chapter 3.</span><span lang="zh">弧线把埋下线索的段落和召回、兑现它的段落连起来，其中一个提示框显示的是第 3 章的一段。</span><span class="stt"></span></div><div class="emb"></div></div>
+      <figcaption><span lang="en">The Vieira Pinto decision. <a href="https://x.com/evgenymorozov/status/2130112684674949128" target="_blank" rel="noopener">Open on X</a></span><span lang="zh">维埃拉·平托的决定。<a href="https://x.com/evgenymorozov/status/2130112684674949128" target="_blank" rel="noopener">在 X 上打开</a></span></figcaption></figure>
+    <figure class="xp" data-id="2130112679608246754"><div class="slot"><div class="ph"><b><span lang="en">Places compared</span><span lang="zh">各地对比</span></b><span lang="en">Countries named in three or more paragraphs, chapter by chapter, with a column for whether each is followed as a motif.</span><span lang="zh">在三段以上被提到的国家，逐章列出，另有一栏标明是否作为母题来经营。</span><span class="stt"></span></div><div class="emb"></div></div>
+      <figcaption><span lang="en">Why Brazil and not Argentina. <a href="https://x.com/evgenymorozov/status/2130112679608246754" target="_blank" rel="noopener">Open on X</a></span><span lang="zh">为什么是巴西而不是阿根廷。<a href="https://x.com/evgenymorozov/status/2130112679608246754" target="_blank" rel="noopener">在 X 上打开</a></span></figcaption></figure>
+    </div>
+  </details>
+</div></section>
+
+<section id="s5"><div class="w">
+  <h2><span lang="en">In four weeks of drafts, Brazil went from 5 mentions to 117</span><span lang="zh">四周、六版草稿，巴西从被提到 5 次长到 117 次</span></h2>
+  <p><span lang="en">His tool also keeps history: the same motif, counted in every saved draft. In the draft of 9 November, Brazil was named five times, all in the introduction. By 20 November it was 16. The jump came in the following week: 87 mentions in the draft of 27 November, spread over 8 units, and the draft itself had grown from 15 units to 19. By 30 November it was 116 across 15 units, and the final draft of 1 December has 117.</span><span lang="zh">他的工具还保留了历史：同一个母题，在每一版存档草稿里各被提到几次。11 月 9 日那版，巴西只被提到 5 次，全在引言。到 11 月 20 日，是 16 次。跳变发生在接下来那一周：11 月 27 日那版有 87 次，分布在 8 个单元，草稿本身也从 15 个单元扩成了 19 个。到 11 月 30 日是 116 次、覆盖 15 个单元；12 月 1 日的终稿是 117 次。</span></p>
+  <p><span lang="en">Our reading: the motif was not sprinkled on at the end. It shows up as a step change in one week, together with a reorganized draft, which is what a structural decision looks like in the data.</span><span lang="zh">我们的解读：这个母题不是最后才撒上去的。它表现为一周之内的跳变，同时草稿也重新组织过；结构层面的决定，在数据里就是这个样子。</span></p>
+  <div class="chart" id="chart5"></div>
+  <p class="note"><span lang="en">Data: read from the “Across the drafts: Brazil” panel in Morozov’s screenshot; each cell is how often Brazil-related names appear in that unit of that draft. Drafts before 27 November had 15 units; his tool lays them on the final 19-unit grid, and so do we. Our row totals match his.</span><span lang="zh">数据：读自 Morozov 截图里的“各版草稿中的巴西”面板；每个格子是这一版草稿的这个单元里，与巴西相关的名字出现了几次。11 月 27 日之前的草稿只有 15 个单元，他的工具把它们排在终稿的 19 个单元上，我们也照此处理。我们各行的合计与他的一致。</span></p>
+</div></section>
+
+<section id="s6"><div class="w">
+  <h2><span lang="en">The machine checks; the draft and the imagination still have to be yours</span><span lang="zh">机器负责检查；草稿和想象力还得是你自己的</span></h2>
+  <p><span lang="en">Morozov doesn’t dismiss the old rituals. Some authors get this kind of feedback from editors and peers; others shelve a manuscript for months or reread it endlessly. He’d keep those rituals, but says they haven’t solved bad prose and don’t scale. He accepts that writing is thinking, and answers that thinking is also thinking, often better without detours into subjunctives and definite articles, especially for <span class="t" data-k="nonnative">non-native speakers</span>.</span><span lang="zh">Morozov 并不否定老办法。有的作者从编辑和同行那里得到这类反馈，有的把手稿搁几个月，或者没完没了地重读。他愿意保留这些习惯，但说它们既没根治烂文字，也没法规模化。“写作即思考”他同意，但他的回答是：思考本身也是思考，不必绕道去操心虚拟语气和定冠词，往往想得更好，<span class="t" data-k="nonnative">母语不是英语的作者</span>尤其如此。</span></p>
+  <p><span lang="en">His limits are just as plain. You still need a solid draft, produced after research. Structural and narrative imagination helps, and so does a faculty for abstract thinking. AI won’t give you those, he writes, and the capitalist kind might take some of them away. He ends on “contradictions throughout”.</span><span lang="zh">他讲局限也一样直白。你仍然需要一份扎实的草稿，而且要在做完研究之后写出来。结构和叙事上的想象力有帮助，抽象思维的能力也是。他写道，这些 AI 给不了你，资本主义的 AI 还可能拿走一部分。他的结语是：处处都是矛盾。</span></p>
+  <table class="cmp" id="tab6"><thead><tr><th><span lang="en">Stage</span><span lang="zh">阶段</span></th><th><span lang="en">What the software does</span><span lang="zh">软件做什么</span></th><th><span lang="en">What stays with the author</span><span lang="zh">作者自己做什么</span></th></tr></thead><tbody>
+    <tr><td><span lang="en">Research</span><span lang="zh">研究</span></td><td class="ai"><span lang="en">Extracts and verifies citations across 173 texts; maps shared citations; finds texts citing several thinkers at once</span><span lang="zh">从 173 篇文字里抽取并核对引文；画出共同引文；找出同时引用几位思想家的文献</span></td><td><span lang="en">Reads the major works; forms hunches; revises hypotheses and interpretations</span><span lang="zh">读重要著作；形成直觉；修正假设和解读</span></td></tr>
+    <tr><td><span lang="en">Consistency</span><span lang="zh">一致性</span></td><td class="ai"><span lang="en">Flags people introduced twice or never; counts new names per chapter</span><span lang="zh">标出被介绍两次或从没介绍的人；统计每章新出场的人数</span></td><td><span lang="en">Weighs the tradeoff; decides how each person is introduced</span><span lang="zh">权衡取舍；决定每个人怎么介绍</span></td></tr>
+    <tr><td><span lang="en">Structure</span><span lang="zh">结构</span></td><td class="ai"><span lang="en">Surfaces implicit motifs; tests whether examples serve the goals; suggests missing cases; leaves notes in the margin</span><span lang="zh">找出隐含的母题；检验例子是否服务目标；提示还缺的案例；在页边留下批注</span></td><td><span lang="en">Sets the goals; chooses Brazil over Argentina; imagines the better structure; accepts or ignores each note</span><span lang="zh">定目标；在巴西和阿根廷之间做选择；想象更好的结构；决定每条批注采不采纳</span></td></tr>
+    <tr><td><span lang="en">The draft</span><span lang="zh">草稿本身</span></td><td class="ai"><span lang="en">Nothing, in his account</span><span lang="zh">在他的描述里，不做</span></td><td><span lang="en">Writes a solid draft after the research</span><span lang="zh">研究做完之后，写出一份扎实的草稿</span></td></tr>
+  </tbody></table>
+  <p class="note"><span lang="en">Compiled from his three threads. The split is his; the table layout is ours.</span><span lang="zh">根据他的三串帖子整理。分工是他说的，表格是我们排的。</span></p>
+  <p><span lang="en">Many replies asked him to open-source the software. In these threads he didn’t say whether he will; he did say he might post more on the topic.</span><span lang="zh">很多回复请他把软件开源。在这几串帖子里，他没说会不会开源，只说之后可能会再发一些相关的内容。</span></p>
+  <details class="fold" id="try"><summary><span lang="en">Try the method with a general-purpose AI (our suggestions, not his)</span><span lang="zh">用通用 AI 试试这套方法（我们的建议，不是他的）</span></summary>
+    <p><span lang="en">Morozov built bespoke software. You can approximate the first steps with a long-context model and a finished draft. Do it in this order, and keep step 3 for yourself.</span><span lang="zh">Morozov 用的是自己定制的软件。用一个长上下文的模型加一份写完的草稿，也能大致做到前几步。按这个顺序来，第 3 步留给自己。</span></p>
+    <div class="prompt"><b><span lang="en">1 · Map what is already there</span><span lang="zh">1 · 画出已有的东西</span></b><span lang="en">“List every recurring person, place, concept and case in this draft. For each, give a table of how many paragraphs mention it in each chapter, and mark each mention as introduced, carried forward, recalled or paid off.”</span><span lang="zh">“列出这份草稿里反复出现的每个人物、地点、概念和案例。每一项给一张表：每章有几段提到它；并把每次出现标为首次介绍、延续、召回或兑现。”</span></div>
+    <div class="prompt"><b><span lang="en">2 · Check consistency</span><span lang="zh">2 · 检查一致性</span></b><span lang="en">“Find every person who is introduced more than once, or mentioned before being introduced. Count new names per chapter and flag paragraphs that introduce more than three.”</span><span lang="zh">“找出所有被介绍了不止一次、或在介绍之前就被提到的人。统计每章新出场的人数，标出一段里引入超过三个新人的段落。”</span></div>
+    <div class="prompt"><b><span lang="en">3 · Choose the motif yourself</span><span lang="zh">3 · 自己选母题</span></b><span lang="en">Read the tables. Pick one or two threads to promote and decide which to drop. This is step (c); don’t delegate it.</span><span lang="zh">看着这些表，挑一两条线升格，决定哪些砍掉。这就是第 (c) 步，别交出去。</span></div>
+    <div class="prompt"><b><span lang="en">4 · Test the examples</span><span lang="zh">4 · 检验例子</span></b><span lang="en">“My goal for chapter N is G, and the motif is M. For each passage that touches M, say whether it advances G, and where the thread goes missing for more than one chapter. What kind of case is missing?”</span><span lang="zh">“第 N 章的目标是 G，母题是 M。对每个涉及 M 的段落，说明它是否推进了 G；指出这条线在哪里断了一章以上。还缺什么类型的案例？”</span></div>
+    <div class="prompt"><b><span lang="en">5 · Revise with margin notes</span><span lang="zh">5 · 带着页边批注修改</span></b><span lang="en">“As I revise chapter N, suggest at most five notes, each naming the motif, the paragraph and one possible change. Don’t rewrite the text.”</span><span lang="zh">“我修改第 N 章时，最多给五条批注，每条写明母题、哪一段、一个可能的改法。不要改写正文。”</span></div>
+  </details>
+</div></section>
+
+<section id="src"><div class="w">
+  <h2 style="font-size:24px"><span lang="en">Sources</span><span lang="zh">来源</span></h2>
+  <ol style="font-size:15px;padding-left:22px">
+    <li><a href="https://x.com/evgenymorozov/status/2129533030402531358" target="_blank" rel="noopener"><span lang="en">Thread 1, research and citations (X, 6 December 2026)</span><span lang="zh">第一串：研究与引文（X，2026-12-06）</span></a></li>
+    <li><a href="https://x.com/evgenymorozov/status/2130050491044528309" target="_blank" rel="noopener"><span lang="en">Thread 2, 500+ people and consistency checks (X, 7 December 2026)</span><span lang="zh">第二串：500 多人与一致性检查（X，2026-12-07）</span></a></li>
+    <li><a href="https://x.com/evgenymorozov/status/2130112650885599531" target="_blank" rel="noopener"><span lang="en">Thread 3, structural revision and the Brazil motif (X, 7 December 2026)</span><span lang="zh">第三串：结构修订与巴西母题（X，2026-12-07）</span></a></li>
+    <li><a href="https://www.theideasletter.org/essay/max-weber-in-silicon-valley/" target="_blank" rel="noopener"><span lang="en">Evgeny Morozov, “Max Weber in Silicon Valley? Political Capitalism Against Apolitical Marxism” (The Ideas Letter 77, 3 December 2026)</span><span lang="zh">Evgeny Morozov《Max Weber in Silicon Valley? Political Capitalism Against Apolitical Marxism》（The Ideas Letter 第 77 期，2026-12-03）</span></a>, <a href="https://www.theideasletter.org/wp-content/uploads/2026/12/Max_Weber_in_Silicon_Valley_Dec_3.pdf" target="_blank" rel="noopener">PDF</a></li>
+    <li><a href="https://3quarksdaily.com/3quarksdaily/2026/12/capitalism-proper.html" target="_blank" rel="noopener"><span lang="en">“Capitalism Proper”, 3 Quarks Daily on the 406-page, 14-chapter issue</span><span lang="zh">3 Quarks Daily《Capitalism Proper》：介绍这期 406 页、14 章的特刊</span></a></li>
+    <li><a href="https://www.imperialistrealism.com/p/mutual-ruin-evgeny-morozov-on-political" target="_blank" rel="noopener"><span lang="en">“Mutual Ruin: Evgeny Morozov on Political Capitalism” (Imperialist Realism, interview)</span><span lang="zh">《Mutual Ruin: Evgeny Morozov on Political Capitalism》（Imperialist Realism 访谈）</span></a></li>
+    <li><a href="https://www.theideasletter.org/essay/a-real-political-economy-of-technology/" target="_blank" rel="noopener"><span lang="en">Aaron Benanav, “A Real Political Economy of Technology: A Rebuttal to Morozov” (The Ideas Letter)</span><span lang="zh">Aaron Benanav《A Real Political Economy of Technology: A Rebuttal to Morozov》（The Ideas Letter）</span></a></li>
+    <li><a href="https://core.ac.uk/download/401544097.pdf" target="_blank" rel="noopener"><span lang="en">“Álvaro Vieira Pinto on the concept of technology: an introductory discussion” (O que nos faz pensar, 2020)</span><span lang="zh">《Álvaro Vieira Pinto on the concept of technology: an introductory discussion》（O que nos faz pensar，2020）</span></a></li>
+  </ol>
+  <p class="small"><span lang="en">A commentary in our own words, not a translation of the threads. The original posts and their screenshots appear here through X’s own embeds and stay on X; if they don’t load, follow the links. Both charts are redrawn from numbers in Morozov’s screenshot; nothing on this page is illustrative except the two diagrams’ step order.</span><span lang="zh">本页是我们自己的解读，不是帖子的翻译。原帖和截图通过 X 官方嵌入显示，内容仍在 X 上；加载不出来时，请点链接去原帖看。两张数据图都根据 Morozov 截图里的数字重画；除了两张示意图的步骤顺序，本页没有编造的数据。</span></p>
+</div></section>
+
+<script src="../../lib/d3-7.9.0.min.js"></script>
+<script src="../../articles.js"></script>
+<script src="../../concepts.js"></script>
+<script src="../../lib/e2h-layers.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LK=(en,zh)=>({en,zh});
+const HERE=L('this page','本页');
+const X1=[LK('Thread 1 on X (6 Dec)','第一串（X，12 月 6 日）'),'https://x.com/evgenymorozov/status/2129533030402531358','x.com'];
+const X2=[LK('Thread 2 on X (7 Dec)','第二串（X，12 月 7 日）'),'https://x.com/evgenymorozov/status/2130050491044528309','x.com'];
+const X3=[LK('Thread 3 on X (7 Dec)','第三串（X，12 月 7 日）'),'https://x.com/evgenymorozov/status/2130112650885599531','x.com'];
+const XB=[LK('The Brazil screenshot on X','巴西截图（X）'),'https://x.com/evgenymorozov/status/2130112662491316708','x.com'];
+const ESS=[LK('The essay, The Ideas Letter','原文，The Ideas Letter'),'https://www.theideasletter.org/essay/max-weber-in-silicon-valley/','theideasletter.org'];
+const PDF=[LK('The essay as a PDF','原文 PDF'),'https://www.theideasletter.org/wp-content/uploads/2026/12/Max_Weber_in_Silicon_Valley_Dec_3.pdf','theideasletter.org'];
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);return ro;};
+const halo=t=>t.style('paint-order','stroke').style('stroke','var(--bg)').style('stroke-width',4).style('stroke-linejoin','round');
+
+/* The essay's 19 units, in order. p: a Part opening. */
+const U=[
+ {s:'In',n:LK('Introduction: A Name for the Present','引言：为当下命名')},
+ {s:'1',n:LK('Ch. 1, The Feudal Measure','第 1 章 封建的尺度')},
+ {s:'2',n:LK('Ch. 2, Weber’s Two Habitats','第 2 章 韦伯的两个栖息地')},
+ {s:'3',n:LK('Ch. 3, The Toll and the Driver','第 3 章 收费站与司机')},
+ {s:'II',p:1,n:LK('Part II opening: The Age of Innocence','第二部分篇首：天真年代')},
+ {s:'4',n:LK('Ch. 4, The Charter','第 4 章 特许状')},
+ {s:'5',n:LK('Ch. 5, The Frontier','第 5 章 边疆')},
+ {s:'6',n:LK('Ch. 6, The Flag','第 6 章 旗帜')},
+ {s:'7',n:LK('Ch. 7, The Breeder at the Thermostat','第 7 章 恒温器旁的育种者')},
+ {s:'III',p:1,n:LK('Part III opening: Old Powers, New Hands','第三部分篇首：旧权力，新主人')},
+ {s:'8',n:LK('Ch. 8, The Investor','第 8 章 投资者')},
+ {s:'9',n:LK('Ch. 9, The Creditor','第 9 章 债权人')},
+ {s:'10',n:LK('Ch. 10, The Manufacturer','第 10 章 制造商')},
+ {s:'11',n:LK('Ch. 11, The Rival','第 11 章 对手')},
+ {s:'IV',p:1,n:LK('Part IV opening: The Second Dependence','第四部分篇首：第二次依附')},
+ {s:'12',n:LK('Ch. 12, Rationing Time','第 12 章 定量配给时间')},
+ {s:'13',n:LK('Ch. 13, The Passport Estate','第 13 章 护照庄园')},
+ {s:'14',n:LK('Ch. 14, Apolitical Marxism','第 14 章 去政治的马克思主义')},
+ {s:'C',n:LK('Conclusion: Political Capitalism Is Capitalism Proper','结论：政治资本主义就是真正的资本主义')}];
+const NU=U.length;
+/* Brazil motif, final draft: passages per unit (index into U). Read from Morozov's screenshot; sums to 82. */
+const ROWS=[
+ {k:'vp',n:LK('Álvaro Vieira Pinto','阿尔瓦罗·维埃拉·平托'),sn:LK('Vieira Pinto','维埃拉·平托'),v:{0:4,2:1,3:1,7:1,8:2,9:1,10:1,11:2,12:2,14:1,15:3,16:1,17:5,18:6}},
+ {k:'br',n:LK('Brazil itself','巴西本身'),sn:LK('Brazil itself','巴西本身'),v:{0:4,7:2,15:2}},
+ {k:'hk',n:LK('Hickenlooper amendment','希肯卢珀修正案'),sn:LK('Hickenlooper','希肯卢珀'),v:{7:6}},
+ {k:'sb',n:LK('São Bernardo metalworkers','圣贝尔纳多金属工人'),sn:LK('São Bernardo','圣贝尔纳多'),v:{15:3,16:3}},
+ {k:'itt',n:LK('ITT','ITT'),sn:LK('ITT','ITT'),v:{3:1,7:4}},
+ {k:'sc',n:LK('Supercomputers','超级计算机'),sn:LK('Supercomputers','超级计算机'),v:{0:1,15:1,17:1,18:2}},
+ {k:'bz',n:LK('Leonel Brizola','莱昂内尔·布里佐拉'),sn:LK('Brizola','布里佐拉'),v:{0:1,7:3}},
+ {k:'ts',n:LK('Theotônio dos Santos','特奥托尼奥·多斯桑托斯'),sn:LK('dos Santos','多斯桑托斯'),v:{7:1,17:1,18:1}},
+ {k:'lu',n:LK('Lula','卢拉'),sn:LK('Lula','卢拉'),v:{15:3}},
+ {k:'px',n:LK('Pix','Pix 即时支付'),sn:LK('Pix','Pix'),v:{0:1,7:1}},
+ {k:'sa',n:LK('Saab-Scania','萨博-斯堪尼亚'),sn:LK('Saab-Scania','萨博'),v:{15:2}},
+ {k:'ia',n:LK('IARAA','IARAA'),sn:LK('IARAA','IARAA'),v:{16:1,18:1}},
+ {k:'di',n:LK('Development institute','发展研究所'),sn:LK('Dev. institute','发展研究所'),v:{4:1}},
+ {k:'re',n:LK('Recife','累西腓'),sn:LK('Recife','累西腓'),v:{2:1}},
+ {k:'sd',n:LK('State data companies','国有数据公司'),sn:LK('State data cos.','国有数据公司'),v:{15:1}},
+ {k:'ac',n:LK('Audit court','审计法院'),sn:LK('Audit court','审计法院'),v:{15:1}},
+ {k:'mst',n:LK('Landless Workers’ Movement','无地农民运动'),sn:LK('Landless (MST)','无地农民运动'),v:{18:1}}];
+const tot=r=>Object.values(r.v).reduce((a,b)=>a+b,0);
+/* Brazil across six drafts: mentions per unit, on the final 19-unit grid. Read from the same screenshot. */
+const DRAFTS=[
+ {d:LK('9 Nov','11月9日'),u:LK('1 of 15 units','15 个单元中的 1 个'),v:{0:5}},
+ {d:LK('13 Nov','11月13日'),u:LK('3 of 15 units','15 个单元中的 3 个'),v:{0:6,7:2,11:1}},
+ {d:LK('20 Nov','11月20日'),u:LK('4 of 15 units','15 个单元中的 4 个'),v:{0:6,2:1,7:2,16:7}},
+ {d:LK('27 Nov','11月27日'),u:LK('8 of 19 units','19 个单元中的 8 个'),v:{0:7,2:1,4:1,7:28,15:34,16:4,17:9,18:3}},
+ {d:LK('30 Nov','11月30日'),u:LK('15 of 19 units','19 个单元中的 15 个'),v:{0:16,2:2,3:2,4:2,7:24,8:1,9:1,10:1,11:3,12:1,14:1,15:32,16:8,17:8,18:14}},
+ {d:LK('1 Dec, final','12月1日 终稿'),s:LK('1 Dec','12月1日'),u:LK('15 of 19 units','19 个单元中的 15 个'),v:{0:17,2:2,3:2,4:2,7:24,8:1,9:1,10:1,11:3,12:1,14:1,15:32,16:8,17:8,18:14}}];
+
+/* Header through-line: fills in once when it first comes into view. */
+(function(){const vp=ROWS[0].v,row=$('tlrow'),lab=$('tllab');
+ row.innerHTML=U.map((u,i)=>{const v=vp[i]||0;return `<div class="${v?'v'+(v<3?' lo':''):''}" style="--o:${v?(.3+.7*v/6).toFixed(2):0};--i:${i}" title="${T(u.n)}: ${v}">${v||''}</div>`;}).join('');
+ lab.innerHTML=U.map(u=>`<span${u.p?' class="pt"':''}>${u.s}</span>`).join('');
+ $('tl').setAttribute('aria-label',L('Vieira Pinto passages per unit: ','维埃拉·平托在各单元的段数：')+U.map((u,i)=>`${u.s} ${vp[i]||0}`).join(', '));
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(()=>$('tl').classList.add('lit'),250);o.disconnect();}},{threshold:.5}).observe($('tl'));})();
+
+/* s1 statistics */
+const STATS=[
+ {v:'218,000',u:LK('words, by his count','个英文单词（他的说法）'),src:LK('Thread 2, first post: about 218,000 words, 400+ pages, 1,800+ footnotes.','第二串第一条：约 21.8 万词、400 多页、1800 多个脚注。'),l:X2},
+ {v:'406',u:LK('pages in the PDF','页（PDF）'),src:LK('The Ideas Letter issue 77 is this one essay: 406 pages, 14 chapters, 4 parts.','The Ideas Letter 第 77 期整期就是这一篇：406 页、14 章、4 个部分。'),l:PDF},
+ {v:'1,800+',u:LK('footnotes','个脚注'),src:LK('Threads 1 and 2.','第一串和第二串。'),l:X1},
+ {v:'500+',u:LK('people cited','个被提到的人'),src:LK('Thread 2: thinkers he argues with, public figures, journalists.','第二串：与他辩论的思想家、公众人物、记者。'),l:X2},
+ {v:'77 + 96',u:LK('texts by Brenner and by Riley','篇 Brenner 和 Riley 的文字'),src:LK('Thread 1, interviews and blog posts included, plus their interlocutors.','第一串，访谈和博客也算在内，另有他们的对话者。'),l:X1},
+ {v:'2',u:LK('years building the software','年，搭建这套软件'),src:LK('Thread 1, first post.','第一串第一条。'),l:X1}];
+(function(){const box=$('stats');box.innerHTML=STATS.map(()=>'<div tabindex="0" role="button"><b></b><span class="u"></span></div>').join('');
+ const sel=d3.select(box).selectAll('div').data(STATS);sel.select('b').text(d=>d.v);sel.select('span.u').html(d=>TB(d.u));
+ E2H.bind(sel,d=>`<b>${d.v} ${TB(d.u)}</b><div>${TB(d.src)}</div>`,{links:d=>[d.l]});})();
+
+/* s4: the Brazil matrix */
+let M4='all';
+function chart4(w){if(!w)return;const el=$('chart4');el.innerHTML='';const nar=w<640;
+ const lw=nar?92:200,tw=nar?26:46,cw=Math.max(10,Math.floor((w-lw-tw)/NU)),rh=nar?20:24,top=nar?22:26,gh=ROWS.length*rh,bot=nar?10:54,h=top+gh+bot;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',L('Brazil-related names by unit of the essay','巴西相关名字在各单元的分布'));
+ const gx=i=>lw+i*cw;
+ svg.selectAll('text.hd').data(U).join('text').attr('class','hd mu').attr('x',(d,i)=>gx(i)+cw/2).attr('y',top-8).attr('text-anchor','middle').attr('font-size',nar?9:11).attr('font-style',d=>d.p?'italic':null).text(d=>!nar||d.p||!/^\d+$/.test(d.s)||(+d.s)%2?d.s:'');
+ svg.append('text').attr('class','mu').attr('x',gx(NU)+tw-2).attr('y',top-8).attr('text-anchor','end').attr('font-size',nar?9:11).text(L('Total','合计'));
+ 
+ const op=d3.scaleLinear([1,6],[.3,1]).clamp(true);
+ const g=svg.selectAll('g.r').data(ROWS).join('g').attr('class','r').attr('transform',(d,j)=>`translate(0,${top+j*rh})`)
+  .style('opacity',d=>M4==='vp'&&d.k!=='vp'?.22:1);
+ halo(g.append('text').attr('x',lw-8).attr('y',rh/2+4).attr('text-anchor','end').attr('font-size',nar?10.5:12.5).attr('font-weight',d=>d.k==='vp'?700:500)
+  .style('fill',d=>d.k==='vp'&&M4==='vp'?'var(--blue)':'var(--ink)').text(d=>T(nar?d.sn:d.n)));
+ const cells=g.selectAll('rect.c').data(d=>U.map((u,i)=>({r:d,i,v:d.v[i]||0}))).join('rect').attr('class','c')
+  .attr('x',d=>gx(d.i)+1).attr('y',2).attr('width',cw-2).attr('height',rh-4).attr('rx',2)
+  .style('fill',d=>d.v?'var(--blue)':'var(--bg2)').style('fill-opacity',d=>d.v?op(d.v):1);
+ if(cw>=15)g.selectAll('text.n').data(d=>U.map((u,i)=>({i,v:d.v[i]||0})).filter(c=>c.v)).join('text').attr('class','n').attr('x',c=>gx(c.i)+cw/2).attr('y',rh/2+4)
+  .attr('text-anchor','middle').attr('font-size',10.5).attr('font-weight',700).attr('pointer-events','none').style('fill',c=>op(c.v)>.55?'#fff':'var(--ink)').text(c=>c.v);
+ g.append('text').attr('x',gx(NU)+tw-2).attr('y',rh/2+4).attr('text-anchor','end').attr('font-size',nar?10.5:12).attr('font-weight',700).text(d=>tot(d));
+ E2H.bind(cells,d=>`<b>${TB(d.r.n)}</b><div>${TB(U[d.i].n)}</div><div>${d.v?LB(`${d.v} passage${d.v>1?'s':''} here, ${tot(d.r)} in the whole essay.`,`这里 ${d.v} 段，全文共 ${tot(d.r)} 段。`):LB('Not in this unit.','这个单元里没有。')}</div>`,{links:()=>[XB,ESS]});
+ /* callout: the four units with no Brazil at all */
+ if(!nar){const y0=top+gh,cx=gx(1)+cw/2,y1=y0+22;
+  svg.append('line').attr('x1',cx).attr('x2',cx).attr('y1',y0+3).attr('y2',y1-4).style('stroke','var(--mute)').attr('stroke-dasharray','4,3');
+  svg.append('circle').attr('cx',cx).attr('cy',y0+3).attr('r',2.6).style('fill','var(--mute)');
+  [1,5,6,13].forEach(i=>svg.append('rect').attr('x',gx(i)+1).attr('y',top+1).attr('width',cw-2).attr('height',gh-2).attr('rx',2).style('fill','none').style('stroke','var(--mute)').attr('stroke-dasharray','2,3').attr('opacity',.5));
+  svg.append('text').attr('class','co').attr('x',cx-4).attr('y',y1+10).text(L('Chapters 1, 4, 5 and 11: no Brazil at all','第 1、4、5、11 章：完全没有巴西'));}
+ $('st4').innerHTML=M4==='vp'?LB('Showing the carrier: Vieira Pinto appears in 31 of the 82 passages, in 14 of the 19 units. The others are dimmed.','突出贯穿者：82 段中有 31 段出现维埃拉·平托，覆盖 19 个单元里的 14 个。其他行已调暗。'):LB('Showing all 17 names. Darker blue means more passages in that unit.','显示全部 17 个名字。蓝色越深，这个单元里的段落越多。');}
+watch($('chart4'),chart4);
+$('m4').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;M4=b.dataset.m;$('m4').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));chart4($('chart4').clientWidth);});
+
+/* s5: the motif across drafts */
+function chart5(w){if(!w)return;const el=$('chart5');el.innerHTML='';const nar=w<640;
+ const lw=nar?62:104,tw=nar?44:Math.min(330,Math.round(w*.3)),cw=Math.max(10,Math.floor((w-lw-tw)/NU)),rh=nar?30:34,top=nar?22:26,gh=DRAFTS.length*rh,h=top+gh+12;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',L('Brazil mentions per unit in six drafts','六版草稿中巴西在各单元被提到的次数'));
+ const gx=i=>lw+i*cw;
+ svg.selectAll('text.hd').data(U).join('text').attr('class','hd mu').attr('x',(d,i)=>gx(i)+cw/2).attr('y',top-8).attr('text-anchor','middle').attr('font-size',nar?9:11).attr('font-style',d=>d.p?'italic':null).text(d=>!nar||d.p||!/^\d+$/.test(d.s)||(+d.s)%2?d.s:'');
+ const op=d3.scaleSqrt([1,34],[.28,1]).clamp(true);
+ const g=svg.selectAll('g.r').data(DRAFTS).join('g').attr('transform',(d,j)=>`translate(0,${top+j*rh})`);
+ g.append('text').attr('x',lw-8).attr('y',rh/2+4).attr('text-anchor','end').attr('font-size',nar?10.5:12.5).attr('font-weight',(d,j)=>j===3?700:500).style('fill',(d,j)=>j===3?'var(--blue)':'var(--ink)').text(d=>T(nar&&d.s?d.s:d.d));
+ const cells=g.selectAll('rect').data(d=>U.map((u,i)=>({r:d,i,v:d.v[i]||0}))).join('rect').attr('x',d=>gx(d.i)+1).attr('y',3).attr('width',cw-2).attr('height',rh-6).attr('rx',2)
+  .style('fill',d=>d.v?'var(--blue)':'var(--bg2)').style('fill-opacity',d=>d.v?op(d.v):1);
+ if(cw>=17)g.selectAll('text.n').data(d=>U.map((u,i)=>({i,v:d.v[i]||0})).filter(c=>c.v)).join('text').attr('x',c=>gx(c.i)+cw/2).attr('y',rh/2+4).attr('text-anchor','middle').attr('font-size',10.5).attr('font-weight',700).attr('pointer-events','none').style('fill',c=>op(c.v)>.6?'#fff':'var(--ink)').text(c=>c.v);
+ const x0=gx(NU)+10,tot5=d=>Object.values(d.v).reduce((a,b)=>a+b,0);
+ if(nar){g.append('text').attr('x',w-2).attr('y',rh/2+4).attr('text-anchor','end').attr('font-size',11.5).attr('font-weight',700).text(d=>tot5(d));}
+ else{const bw=d3.scaleLinear([0,117],[0,Math.max(40,tw-150)]);
+  g.append('rect').attr('x',x0).attr('y',rh/2-6).attr('height',12).attr('rx',2).attr('width',d=>bw(tot5(d))).style('fill','var(--ink)');
+  g.append('text').attr('x',d=>x0+bw(tot5(d))+6).attr('y',rh/2+4).attr('font-size',12).attr('font-weight',700).text(d=>tot5(d)).append('tspan').attr('class','mu').attr('font-weight',500).text(d=>'  '+T(d.u));
+  /* callout: the jump between 20 and 27 Nov */
+  const yA=top+2*rh+rh/2,yB=top+3*rh+rh/2,xe=x0+bw(87)+6;
+  svg.append('circle').attr('cx',x0+bw(87)).attr('cy',yB-8).attr('r',2.6).style('fill','var(--mute)');
+  svg.append('line').attr('x1',x0+bw(87)).attr('x2',x0+bw(87)).attr('y1',yB-10).attr('y2',yA+6).style('stroke','var(--mute)').attr('stroke-dasharray','4,3');
+  svg.append('text').attr('class','co').attr('x',x0+bw(87)+6).attr('y',yA+4).text(L('16 to 87 in one week','一周内从 16 到 87'));}
+ E2H.bind(cells,d=>`<b>${TB(d.r.d)}</b><div>${TB(U[d.i].n)}</div><div>${d.v?LB(`Brazil named ${d.v} time${d.v>1?'s':''} here.`,`这里提到巴西 ${d.v} 次。`):LB('No Brazil in this unit yet.','这个单元里还没有巴西。')}</div>`,{links:()=>[XB]});}
+watch($('chart5'),chart5);
+
+/* X embeds: loaded through X's own widget when a post comes near the screen; the link stays if X can't be reached. */
+(function(){let W=null;const load=()=>W||(W=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://platform.twitter.com/widgets.js';s.async=true;s.charset='utf-8';
+  s.onload=()=>{if(window.twttr&&twttr.ready)twttr.ready(()=>res(window.twttr));else rej();};s.onerror=()=>rej();document.head.appendChild(s);setTimeout(()=>rej(),15000);}));
+ const MSG={wait:LK('Loading the post from X…','正在从 X 加载原帖……'),fail:LK('X didn’t load here. Use the link below to see the post and its screenshots.','这里加载不了 X。请点下面的链接去看原帖和截图。')};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const f=e.target,stt=f.querySelector('.stt');stt.textContent=T(MSG.wait);
+   load().then(tw=>tw.widgets.createTweet(f.dataset.id,f.querySelector('.emb'),{dnt:true,conversation:'none',theme:'light',align:'left'})).then(x=>{if(x)f.classList.add('ok');else stt.textContent=T(MSG.fail);}).catch(()=>{stt.textContent=T(MSG.fail);});
+ }),{rootMargin:'400px 0px'});
+ document.querySelectorAll('figure.xp').forEach(f=>io.observe(f));})();
+
+/* Argument map */
+E2H.chain($('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays once while on screen; tap a box to jump to that section.','在屏幕上时播放一遍；点方框可跳到对应章节。'),items:[
+ {t:LK('Read at scale','大规模阅读'),link:'#s1',cap:LK('Software maps 173 texts by his two opponents, so hunches get checked in seconds.','软件梳理两位论敌的 173 篇文字，直觉几秒钟就能验证。')},
+ {t:LK('Check the cast','核对人物'),link:'#s2',cap:LK('500+ people: a machine flags anyone introduced twice or never; the author fixes it.','500 多人：机器标出被介绍两次或从没介绍的人，作者来改。')},
+ {t:LK('Four steps','四个步骤'),link:'#s3',cap:LK('AI makes grasping the structure cheap, so the hours go to imagining a better one.','AI 让看清结构变得便宜，时间就能留给想象更好的结构。')},
+ {t:LK('Pick a motif','选定母题'),link:'#s4',cap:LK('Choosing Brazil focused the essay and ruled out Argentina; the map found its carrier.','选了巴西，文章聚焦了，阿根廷就出局了；地图找出了贯穿者。')},
+ {t:LK('Watch it grow','看它生长'),link:'#s5',cap:LK('Across six drafts the motif jumped from 16 to 87 mentions in one week.','六版草稿里，这个母题一周内从 16 次跳到 87 次。')},
+ {t:LK('Keep the imagining','想象留给自己'),link:'#s6',cap:LK('No tool supplies the draft, the imagination or the abstraction; he calls it contradictions throughout.','草稿、想象力、抽象思维，没有工具能替你；他说处处都是矛盾。')}]});
+
+/* s1 mechanism: checking a hunch against everything */
+E2H.anim($('anim1'),{kick:LK('Animated: how a hunch gets checked against 173 texts','动画：一个直觉怎样对着 173 篇文字被检验'),h:300,nh:520,focus:['ok'],
+ note:LK('Diagram of the workflow he describes in thread 1; the order of steps is our simplification.','示意图，画的是他在第一串里描述的流程；步骤顺序是我们简化的。'),
+ nodes:[
+  {id:'h',t:LK('A hunch about Brenner','关于 Brenner 的一个直觉'),x:.09,y:.5,w:150,h:64,n:{x:.5,y:.08,w:260,h:48}},
+  {id:'c',t:LK('173 texts, all citations','173 篇文字，全部引文'),x:.37,y:.5,w:170,h:64,n:{x:.5,y:.3,w:260,h:52}},
+  {id:'s',t:LK('Shared citation universe','共同引文宇宙'),x:.65,y:.2,w:170,h:56,n:{x:.25,y:.56,w:150,h:64}},
+  {id:'i',t:LK('Texts citing all five','同时引用五人的文献'),x:.65,y:.8,w:170,h:56,n:{x:.75,y:.56,w:150,h:64}},
+  {id:'ok',t:LK('Keep, revise or drop','保留、修正或放弃'),x:.91,y:.5,w:150,h:64,n:{x:.5,y:.88,w:260,h:52}}],
+ edges:[{id:'hc',a:'h',b:'c'},{id:'cs',a:'c',b:'s'},{id:'ci',a:'c',b:'i'},{id:'so',a:'s',b:'ok'},{id:'io',a:'i',b:'ok'}],
+ steps:[
+  {cap:LK('He starts with a hunch, say about how Brenner reads another historian.','他从一个直觉出发，比如 Brenner 是怎么解读另一位历史学家的。'),on:['h']},
+  {cap:LK('The software holds 77 texts by Brenner and 96 by Riley; AI checks every citation was extracted correctly.','软件里有 Brenner 的 77 篇和 Riley 的 96 篇；AI 核对每条引文都抽取对了。'),on:['h','c'],go:['hc'],swap:{c:LK('Citations verified','引文已核对')}},
+  {cap:LK('It shows what two thinkers both cite, and how differently they use it.','它显示两位思想家都引用了什么，以及各自用法有何不同。'),on:['c','s'],go:['cs']},
+  {cap:LK('It finds secondary literature citing Brenner, Riley, Arrighi, Wallerstein and Anderson at once, in seconds.','它几秒钟就找出同时引用 Brenner、Riley、Arrighi、Wallerstein 和 Anderson 的二手文献。'),on:['c','i'],go:['ci']},
+  {cap:LK('The interpretation stays his: the hunch is kept, revised or dropped, quickly and from a much larger pool.','解读仍然是他自己的：直觉被保留、修正或放弃，又快，依据的阅读面又大得多。'),on:['s','i','ok'],go:['so','io']}]});
+
+/* s2 mechanism: the continuity check */
+E2H.anim($('anim2'),{kick:LK('Animated: catching a name introduced twice','动画：抓出被介绍两次的人名'),h:330,nh:560,focus:['au'],
+ note:LK('Diagram of the checks he describes in thread 2; the layout is ours.','示意图，画的是他在第二串里描述的检查；布局是我们的。'),
+ nodes:[
+  {id:'ms',t:LK('Chapters revised at once','同时修改的几章'),x:.09,y:.5,w:150,h:64,n:{x:.5,y:.07,w:260,h:48}},
+  {id:'rg',t:LK('Registry of 500+ people','500 多人的名册'),x:.34,y:.5,w:160,h:64,n:{x:.5,y:.27,w:260,h:48}},
+  {id:'dp',t:LK('Introduced twice','介绍了两次'),x:.62,y:.16,w:160,h:56,n:{x:.17,y:.55,w:100,h:72}},
+  {id:'nv',t:LK('Never introduced','从没介绍'),x:.62,y:.5,w:160,h:56,n:{x:.5,y:.55,w:100,h:72}},
+  {id:'dn',t:LK('New names per chapter','每章新出场人数'),x:.62,y:.84,w:160,h:56,n:{x:.83,y:.55,w:100,h:72}},
+  {id:'au',t:LK('The author decides','作者来决定'),x:.9,y:.5,w:150,h:64,n:{x:.5,y:.9,w:260,h:52}}],
+ edges:[{id:'mr',a:'ms',b:'rg'},{id:'rd',a:'rg',b:'dp'},{id:'rn',a:'rg',b:'nv'},{id:'rx',a:'rg',b:'dn'},{id:'da',a:'dp',b:'au'},{id:'na',a:'nv',b:'au'},{id:'xa',a:'dn',b:'au'}],
+ steps:[
+  {cap:LK('He revises several chapters at once and passages move around.','他同时改好几章，段落挪来挪去。'),on:['ms']},
+  {cap:LK('Every name is matched against a registry of the 500+ people the essay cites.','每个人名都和全文 500 多人的名册对照。'),on:['ms','rg'],go:['mr']},
+  {cap:LK('Flag: the same person is introduced twice.','标记：同一个人被介绍了两次。'),on:['rg'],bad:['dp'],go:['rd']},
+  {cap:LK('Flag: someone is mentioned but never introduced.','标记：有人被提到了，却从没介绍过。'),on:['rg'],bad:['nv'],go:['rn']},
+  {cap:LK('It also counts new people per chapter, so a passage doesn’t ask too much of the reader.','它还统计每章新出场的人数，免得某一段让读者记住太多人。'),on:['rg','dn'],go:['rx'],swap:{dn:LK('Tradeoff made visible','取舍一目了然')}},
+  {cap:LK('Each fix, such as adding “the political theorist”, is his call.','每处怎么改，比如加上“政治理论家”这个头衔，由他决定。'),on:['dp','nv','dn','au'],go:['da','na','xa']}]});
+
+/* s3 mechanism: the four steps */
+E2H.anim($('anim3'),{kick:LK('Animated: where AI fits in structural revision','动画：AI 在结构修订里的位置'),h:300,nh:520,focus:['c'],
+ note:LK('Diagram of the four parts he names in thread 3. Which steps AI supports follows his posts; the arrows are our drawing.','示意图，画的是他在第三串里列出的四个部分。AI 支持哪几步依据他的帖子，箭头是我们画的。'),
+ nodes:[
+  {id:'a',t:LK('(a) Goals for each part','(a) 每部分的目标'),x:.1,y:.25,w:150,h:64,n:{x:.5,y:.07,w:250,h:48}},
+  {id:'b',t:LK('(b) Grasp the draft as it is','(b) 看清现有草稿'),x:.37,y:.25,w:160,h:64,n:{x:.5,y:.29,w:250,h:52}},
+  {id:'c',t:LK('(c) Imagine a better structure','(c) 想象更好的结构'),x:.64,y:.25,w:160,h:64,n:{x:.5,y:.51,w:250,h:52}},
+  {id:'d',t:LK('(d) Execute','(d) 执行'),x:.9,y:.25,w:150,h:64,n:{x:.5,y:.73,w:250,h:48}},
+  {id:'ai',t:LK('AI: maps, counts, checks, notes','AI：绘图、计数、检查、批注'),x:.37,y:.8,w:256,h:56,n:{x:.5,y:.93,w:300,h:48}}],
+ edges:[{id:'ab',a:'a',b:'b'},{id:'bc',a:'b',b:'c'},{id:'cd',a:'c',b:'d'},{id:'xb',a:'ai',b:'b'},{id:'xd',a:'ai',b:'d'}],
+ steps:[
+  {cap:LK('(a) Be clear what each section and chapter must achieve.','(a) 想清楚每一节、每一章要完成什么。'),on:['a']},
+  {cap:LK('(b) Grasp the draft as it stands. This is pattern recognition, and the software does most of it.','(b) 看清草稿现在的样子。这是模式识别，大部分交给软件。'),on:['a','b','ai'],go:['ab','xb'],f:'b'},
+  {cap:LK('(c) Moving from (b) to (c) is the creative part; he would spend most of his revision hours here.','(c) 从 (b) 走到 (c) 是最有创造性的部分；改稿的大部分时间他会花在这里。'),on:['b','c'],go:['bc'],swap:{c:LK('Most of the hours','大部分时间')}},
+  {cap:LK('(d) Execution: sidebar notes appear as he rereads; he decides whether and how to follow each.','(d) 执行：重读时侧边栏弹出批注，每条跟不跟、怎么跟，由他决定。'),on:['c','d','ai'],go:['cd','xd'],f:'d'},
+  {cap:LK('With reliable checks in place, he can think about the essay’s structure at a higher level of abstraction.','检查靠得住之后，他就能在更高的抽象层次上思考全文的结构。'),on:['c'],f:'c',swap:{c:LK('A higher level','更高的层次')}}]});
+
+E2H.init({article:'morozov-ai-revision',gloss:{
+ morozov:{t:LK('Evgeny Morozov','Evgeny Morozov'),b:LK('A Belarusian-born writer and historian of science, long known as a critic of Silicon Valley (“The Net Delusion”, “To Save Everything, Click Here”). He publishes The Syllabus. His 2022 “Critique of Techno-Feudal Reason” argued that today’s platforms are still capitalist.','白俄罗斯出生的作家、科学史学者，长期以批评硅谷著称，著有《网络妄想》《点击这里，拯救一切》。他办有 The Syllabus。2022 年的《技术封建理性批判》认为，今天的平台仍然是资本主义的。'),l:[[LK('Wikipedia','维基百科'),'https://en.wikipedia.org/wiki/Evgeny_Morozov','wikipedia.org'],[LK('On techno-feudalism (Jacobin, 2023)','谈技术封建主义（Jacobin，2023）'),'https://jacobin.com/2023/04/evgeny-morozov-critique-of-techno-feudalism-modes-of-production-capitalism','jacobin.com'],X1]},
+ essay:{t:LK('“Max Weber in Silicon Valley?”','《Max Weber in Silicon Valley?》'),b:LK('Published on 3 December 2026 as the whole of The Ideas Letter issue 77: 406 pages, 14 chapters, 4 parts. A critique of Riley and Brenner’s “political capitalism”, arguing that their account misses the state’s control over technology, which dependency theorists from the Global South saw clearly.','2026 年 12 月 3 日发表，占了 The Ideas Letter 第 77 期整期：406 页、14 章、4 个部分。它批评 Riley 和 Brenner 的“政治资本主义”，认为他们漏掉了国家对技术的控制，而来自全球南方的依附理论学者早就看清了这一点。'),l:[ESS,PDF,[LK('3 Quarks Daily on the issue','3 Quarks Daily 的介绍'),'https://3quarksdaily.com/3quarksdaily/2026/12/capitalism-proper.html','3quarksdaily.com']]},
+ motif:{t:LK('Motif','母题'),b:LK('A recurring element that carries meaning across a long work, like a leitmotif in music. In non-fiction it is a case or figure the argument keeps returning to, so the reader feels the threads connect. Morozov treats it as a structural choice with costs: one motif excludes others.','在长篇作品里反复出现、承载意义的元素，就像音乐里的主导动机。在非虚构写作里，它是论证一再回到的某个案例或人物，让读者感到线索彼此相连。Morozov 把它当成有代价的结构选择：选了一个，就排除了别的。'),l:[[LK('Leitmotif','主导动机'),'https://en.wikipedia.org/wiki/Leitmotif','wikipedia.org'],[LK('This page: the Brazil matrix','本页：巴西矩阵'),'#s4',HERE]]},
+ brenner:{t:LK('Robert Brenner','Robert Brenner'),b:LK('A UCLA economic historian, known for the “Brenner debate” on the origins of capitalism and for work on the long postwar downturn. With Dylan Riley he proposed “political capitalism”.','加州大学洛杉矶分校的经济史学家，以关于资本主义起源的“Brenner 辩论”和战后长期衰退的研究著称。他和 Dylan Riley 一起提出了“政治资本主义”。'),l:[[LK('Wikipedia','维基百科'),'https://en.wikipedia.org/wiki/Robert_Brenner','wikipedia.org'],X1]},
+ riley:{t:LK('Dylan Riley','Dylan Riley'),b:LK('A Berkeley sociologist and editor at New Left Review, who with Brenner argued that returns now come less from production than from politically secured income.','伯克利的社会学家，《新左派评论》的编辑。他和 Brenner 认为，如今的回报更少来自生产，更多来自靠政治手段保住的收入。'),l:[[LK('Wikipedia','维基百科'),'https://en.wikipedia.org/wiki/Dylan_Riley','wikipedia.org'],X1]},
+ polcap:{t:LK('Political capitalism','政治资本主义'),b:LK('Riley and Brenner’s term for an economy where, with productive investment no longer paying enough, capitalists secure returns through political means: tax cuts, bailouts, cheap money. Morozov’s essay argues the concept leaves out control over technology itself.','Riley 和 Brenner 提出的概念：生产性投资回报不够了，资本家就靠政治手段确保收益，比如减税、救助、廉价资金。Morozov 的文章认为，这个概念漏掉了对技术本身的控制。'),l:[ESS,[LK('Benanav’s rebuttal to Morozov','Benanav 对 Morozov 的反驳'),'https://www.theideasletter.org/essay/a-real-political-economy-of-technology/','theideasletter.org']]},
+ arrighi:{t:LK('Giovanni Arrighi','Giovanni Arrighi'),b:LK('A world-systems sociologist, author of “The Long Twentieth Century”. In the thread he is one of the interlocutors Morozov tracks alongside Brenner and Riley.','世界体系学派的社会学家，著有《漫长的二十世纪》。在帖子里，他是 Morozov 和 Brenner、Riley 一起追踪的对话者之一。'),l:[[LK('Wikipedia','维基百科'),'https://en.wikipedia.org/wiki/Giovanni_Arrighi','wikipedia.org']]},
+ cocite:{t:LK('Co-citation and shared citations','共被引与共同引文'),b:LK('Bibliometrics measures how related two works or authors are by what they cite in common (bibliographic coupling) or by how often others cite them together (co-citation). Morozov uses both ideas as search tools: what two thinkers both cite, and which texts cite a whole set of thinkers at once.','文献计量学用两种方式衡量两部作品或两位作者的关系：它们共同引用了什么（文献耦合），以及别人多常同时引用它们（共被引）。Morozov 把这两个思路都变成了检索工具：两位思想家都引用了什么，哪些文献同时引用一整组思想家。'),l:[[LK('Co-citation','共被引'),'https://en.wikipedia.org/wiki/Co-citation','wikipedia.org'],[LK('Bibliographic coupling','文献耦合'),'https://en.wikipedia.org/wiki/Bibliographic_coupling','wikipedia.org'],X1]},
+ hegvyg:{t:LK('“Hegelian/Vygotskian” abstraction','“黑格尔式、维果茨基式的”抽象'),b:LK('His shorthand for moving up a level once the lower level is handled. In Hegel, a stage is overcome and kept at once (Aufhebung). In Vygotsky, a learner reaches higher functions with support, the “scaffolding” around the zone of proximal development. The software is that scaffolding.','他的简称，指底层的事处理好之后，往上走一层。在黑格尔那里，一个阶段同时被超越又被保留（扬弃）；在维果茨基那里，学习者借助支撑达到更高的能力，也就是围绕“最近发展区”的“脚手架”。这套软件就是那个脚手架。'),l:[[LK('Aufheben','扬弃'),'https://en.wikipedia.org/wiki/Aufheben','wikipedia.org'],[LK('Zone of proximal development','最近发展区'),'https://en.wikipedia.org/wiki/Zone_of_proximal_development','wikipedia.org'],X3]},
+ dependency:{t:LK('Dependency theory','依附理论'),b:LK('A body of thought, much of it Latin American, arguing that peripheral economies stay dependent on the core, including through technology. Theotônio dos Santos, who appears in the Brazil matrix, was a leading figure. Morozov’s essay says mainstream Marxism must learn from it.','一套主要来自拉丁美洲的理论，认为边缘经济体会一直依附于核心，包括在技术上依附。巴西矩阵里出现的特奥托尼奥·多斯桑托斯是代表人物之一。Morozov 的文章说，主流马克思主义必须向它学习。'),l:[[LK('Wikipedia','维基百科'),'https://en.wikipedia.org/wiki/Dependency_theory','wikipedia.org'],[LK('His thread on dependency theory','他谈依附理论的帖子'),'https://x.com/evgenymorozov/status/2130514442660299109','x.com']]},
+ vieira:{t:LK('Álvaro Vieira Pinto (1909–1987)','阿尔瓦罗·维埃拉·平托（1909–1987）'),b:LK('A Brazilian philosopher, trained as a physician, who taught in Rio and went into exile after the 1964 coup. His treatise “O Conceito de Tecnologia” was finished in 1974 and published only in 2005, in two volumes. He defines technique as a way of making something, and technology as a society’s whole stock of techniques.','巴西哲学家，学医出身，在里约热内卢任教，1964 年政变后流亡。他的专著《技术的概念》1974 年写完，直到 2005 年才分两卷出版。他把“技术”定义为制作某物的方式，把“技术学”定义为一个社会所有技术的总和。'),l:[[LK('An introduction in English (PDF)','英文导读（PDF）'),'https://core.ac.uk/download/401544097.pdf','core.ac.uk'],ESS,[LK('This page: his row in the matrix','本页：他在矩阵里的那一行'),'#s4',HERE]]},
+ payoff:{t:LK('Planted, carried, recalled, paid off','埋下、延续、召回、兑现'),b:LK('His tool tags each passage by what it does for a thread. It is the setup-and-payoff discipline of fiction (Chekhov’s gun) applied to an argument: nothing introduced early should go unused, and nothing late should arrive unprepared.','他的工具按每一段对线索起的作用打标签。这是把小说里“伏笔与回收”的讲究（契诃夫之枪）用在论证上：早早埋下的东西不能白埋，后面出场的东西不能毫无铺垫。'),l:[[LK('Chekhov’s gun','契诃夫之枪'),'https://en.wikipedia.org/wiki/Chekhov%27s_gun','wikipedia.org'],[LK('The screenshot on X','X 上的截图'),'https://x.com/evgenymorozov/status/2130112684674949128','x.com']]},
+ nonnative:{t:LK('Writing in a second language','用第二语言写作'),b:LK('English is not Morozov’s first language. His point is that grammar in a second language, like articles and the subjunctive, eats attention that should go to the argument, and AI can take that load.','英语不是 Morozov 的母语。他的意思是，用第二语言写作时，冠词、虚拟语气这类语法会占掉本该用在论证上的注意力，而 AI 可以分担这部分。'),l:[X3]}
+}});
+}
+</script>
+</body>
+</html>
