@@ -387,6 +387,9 @@ Rules for script text:
 4. **Run the checks:**
    ```
    python3 tools/check.py             # static: registration, language pairing, anchors, gloss keys, design anti-patterns
+   # In Claude Code these also run as hooks (.claude/settings.json → .claude/hooks/e2h_guard.py):
+   #   Stop: static check when site files changed; PreToolUse(Bash): browser check before `git push`, force pushes refused.
+   #   A failing hook exits 2, which sends you back to fix it. Don't work around it; fix what it reports.
    python3 tools/check.py --browser   # renders every page and the home page in en/zh/bi at 390/1100, floating buttons, old #id redirects, deep links
    ```
    Fix everything until it prints `ALL CHECKS PASSED`.

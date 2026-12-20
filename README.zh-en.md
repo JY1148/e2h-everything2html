@@ -19,6 +19,7 @@ lib/e2h-layers.js           shared layer · 共享层：卡片、折叠、速读
 lib/d3-*.min.js             D3 + d3-sankey, vendored · 本地副本
 templates/article.html      starting template · 新文章模板
 tools/check.py              pre-push checks · 推送前检查
+.claude/settings.json       hooks that run the checks · 自动运行检查的 hooks
 tools/shots.py              screenshots for review · 截图人工检查
 .claude/skills/e2h-add-article/SKILL.md   how an agent adds an article · 给 agent 的新增文章指南
 AGENTS.md                   pointer to the skill · 指向 skill 的入口
@@ -56,6 +57,8 @@ The full process is in [the skill](.claude/skills/e2h-add-article/SKILL.md).
      从模板开始，在 `articles.js` 里登记。
    - Run `python3 tools/check.py --browser`, look at the page with `python3 tools/shots.py <id>`, then push.
      运行 `python3 tools/check.py --browser`，再用 `python3 tools/shots.py <id>` 截图检查页面，然后推送。
+   - In Claude Code the checks also run by themselves (`.claude/hooks/e2h_guard.py`): static check on stop, browser check before `git push`; a failure exits 2. Force pushes are refused.
+     在 Claude Code 里这些检查会自动运行：结束会话时跑静态检查，`git push` 前跑浏览器检查；不通过以退出码 2 结束。强制推送会被拒绝。
 
 ## Three levels of information · 信息分层
 

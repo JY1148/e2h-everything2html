@@ -17,6 +17,7 @@ lib/e2h-layers.js           shared layer: term cards, chart cards, folds, Skim /
 lib/d3-*.min.js             D3 and d3-sankey, vendored
 templates/article.html      starting point for a new article
 tools/check.py              checks to run before every push
+.claude/settings.json       hooks that run those checks for Claude Code sessions
 tools/shots.py              screenshots for reviewing a page by eye
 .claude/skills/e2h-add-article/SKILL.md   how an agent adds an article (start here)
 AGENTS.md                   pointer to the skill for any coding agent
@@ -45,6 +46,7 @@ The full process is in [the skill](.claude/skills/e2h-add-article/SKILL.md). In 
 4. **Ship:**
    - Copy `templates/article.html` and register the article in `articles.js`.
    - Run `python3 tools/check.py --browser`, look at the page with `python3 tools/shots.py <id>`, then push.
+   - In Claude Code the checks also run by themselves (`.claude/hooks/e2h_guard.py`): when a session tries to stop with site files changed, the static check runs; before `git push`, the browser check runs; a failure exits 2 and sends Claude back to fix it. Force pushes are refused.
 
 ## Three levels of information
 

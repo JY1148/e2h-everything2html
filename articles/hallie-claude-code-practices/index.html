@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every old habit moved · 老规矩都搬了家</title>
+<script>(function(){var ok=['en','zh','bi'],q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('e2h-lang')}catch(e){}
+var l=ok.indexOf(q)>-1?q:(ok.indexOf(s)>-1?s:'zh');var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='zh'?'zh-CN':'en';window.LANG=l;
+window.L=function(en,zh){return l==='zh'?zh:en};
+window.LB=function(en,zh){return l==='en'?en:l==='zh'?zh:'<span lang="en">'+en+'</span><span lang="zh">'+zh+'</span>'};
+window.T=function(o){return o==null?'':typeof o==='string'?o:window.L(o.en,o.zh)};
+window.TB=function(o){return o==null?'':typeof o==='string'?o:window.LB(o.en,o.zh)};})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800;900&family=Spectral:ital,wght@0,400;0,600;1,400&family=Noto+Sans+SC:wght@700;900&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* A railway signal box. The harness is the interlocking: levers that physically can't be pulled into an unsafe route,
+   whoever is at the frame. Colour: enamel grey #E3E7EA (the frame room wall), ink #101B24, mute #4F5D69, rule #BFC8CF,
+   signal red #C8372D for "stop / blocked", signal green #1C7A4E for "clear / passed"; both always paired with a word or glyph.
+   Type: Schibsted Grotesk (heavy, enamel-plate lettering) for headings and labels; Spectral for reading.
+   Bold move: the header's lever frame. Five levers, one per job you used to do in the loop, each reversed once on load to show where it went. */
+:root{color-scheme:light;--bg:#E3E7EA;--bg2:#D5DBE0;--card:#F4F6F7;--ink:#101B24;--mute:#4F5D69;--line:#BFC8CF;--red:#C8372D;--green:#1C7A4E;--acc:#C8372D;
+ --acc-l2:#C8372D;--fold-bg:#D5DBE0;--hl-l2:rgba(200,55,45,.12);--mode-on-ink:#fff;--pop-acc:#C8372D;--pop-link:#A62C23;--pop-mute:#5d6670;--pop-line:#e2e6e9;--pop-x-bg:rgba(200,55,45,.07)}
+html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
+html[data-lang=bi] [lang=zh]{display:block;opacity:.8;font-size:.92em;margin-top:.2em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.68 Spectral,"Noto Serif SC",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Schibsted Grotesk","Noto Sans SC",system-ui,sans-serif;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5.6vw,66px);line-height:1.02;font-weight:900;margin:16px 0 18px;max-width:20ch}
+html[data-lang=zh] h1{font-family:"Noto Sans SC",sans-serif;font-size:clamp(28px,4.6vw,50px);line-height:1.2;max-width:18ch}
+html[data-lang=bi] h1 [lang=zh]{font-family:"Noto Sans SC",sans-serif;font-size:.5em;line-height:1.4;font-weight:700}
+h2{font-size:clamp(26px,3.8vw,40px);line-height:1.08;font-weight:800;max-width:24ch;margin-bottom:6px}
+html[data-lang=zh] h2{font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:clamp(22px,3.2vw,32px);line-height:1.3}
+html[data-lang=bi] h2 [lang=zh]{font-family:"Noto Sans SC",sans-serif;font-size:.6em;line-height:1.4;font-weight:700}
+p{margin:12px 0;max-width:68ch}a{color:#A62C23;text-underline-offset:3px}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:72px 0 64px;border-top:2px solid var(--ink)}
+.small{font:500 14px/1.55 "Schibsted Grotesk","Noto Sans SC",sans-serif;color:var(--mute);max-width:72ch}
+.note{font:500 12.5px/1.5 "Schibsted Grotesk","Noto Sans SC",sans-serif;color:var(--mute);margin-top:8px;max-width:84ch}
+.ts{font:700 12.5px/1 "Schibsted Grotesk",sans-serif;white-space:nowrap}
+button{font:700 14.5px/1.2 "Schibsted Grotesk","Noto Sans SC",sans-serif;min-height:44px;padding:8px 14px;border-radius:6px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chart{margin-top:12px}.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--ink);font-family:"Schibsted Grotesk","Noto Sans SC",sans-serif}
+.chart .mu{fill:var(--mute)}
+.co{font-family:Spectral,"Noto Serif SC",serif;font-style:italic;font-size:14px}
+/* the lever frame */
+.frame{margin-top:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:880px}
+.lv{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:10px 10px 12px;display:grid;grid-template-rows:auto 58px auto;gap:6px;text-align:center}
+.lv .old{font:800 14px/1.25 "Schibsted Grotesk","Noto Sans SC",sans-serif}
+.lv .new{font:700 13px/1.3 "Schibsted Grotesk","Noto Sans SC",sans-serif;color:var(--green)}
+.lv .rod{position:relative}
+.lv .rod::before{content:"";position:absolute;left:50%;bottom:4px;width:24px;height:6px;margin-left:-12px;background:var(--ink);border-radius:3px}
+.lv .rod i{position:absolute;left:50%;bottom:7px;width:6px;height:48px;margin-left:-3px;background:var(--red);border-radius:3px;transform-origin:50% 100%;transform:rotate(-24deg)}
+.lv .rod i::after{content:"";position:absolute;left:-5px;top:-6px;width:16px;height:12px;border-radius:3px;background:inherit}
+.frame.lit .lv .rod i{transform:rotate(24deg);background:var(--green)}
+.frame.lit .lv .old{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1.5px}
+.frame:not(.lit) .lv .new{opacity:0}
+@media(prefers-reduced-motion:no-preference){.lv .rod i{transition:transform .55s cubic-bezier(.3,.7,.3,1),background .55s;transition-delay:calc(var(--i)*180ms)}
+ .lv .new,.lv .old{transition:opacity .4s,color .4s;transition-delay:calc(var(--i)*180ms + 300ms)}}
+@media(max-width:560px){.frame{grid-template-columns:1fr;gap:6px}.lv{grid-template-columns:1fr 44px 1fr;grid-template-rows:auto;align-items:center;text-align:left;padding:8px 10px}.lv .rod{height:44px}.lv .rod i{height:32px}.lv .new{text-align:right}}
+.frame-cap{font:500 13px/1.45 "Schibsted Grotesk","Noto Sans SC",sans-serif;color:var(--mute);margin:10px 0 0;max-width:880px}
+/* CLAUDE.md sorter */
+.md{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:6px 0;margin-top:14px;max-width:860px}
+.md .ln{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:9px 14px;border-top:1px solid var(--line);cursor:pointer}
+.md .ln:first-child{border-top:0}
+.md .ln .n{font:700 12px/1.9 "Schibsted Grotesk",sans-serif;color:var(--mute)}
+.md .ln .tx{font:500 15px/1.5 "Schibsted Grotesk","Noto Sans SC",sans-serif}
+.md .ln .tag{font:800 12px/1 "Schibsted Grotesk","Noto Sans SC",sans-serif;padding:6px 8px;border-radius:4px;border:1.5px solid currentColor;white-space:nowrap;opacity:0;transition:opacity .3s}
+.md.show .ln .tag{opacity:1}
+.md.show .ln.del .tx{text-decoration:line-through;color:var(--mute)}
+.tag.del{color:var(--red)}.tag.keep{color:var(--green)}.tag.mv{color:var(--ink)}
+@media(max-width:560px){.md .ln{grid-template-columns:22px 1fr}.md .ln .tag{grid-column:2;justify-self:start}}
+/* tables */
+table.cmp{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:16px}
+table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:11px 10px;border-bottom:1px solid var(--line)}
+table.cmp th{font:800 15px/1.3 "Schibsted Grotesk","Noto Sans SC",sans-serif;border-bottom:2px solid var(--ink)}
+table.cmp td:first-child{font:800 15px/1.35 "Schibsted Grotesk","Noto Sans SC",sans-serif;width:24%}
+table.cmp td.n{font:900 28px/1 "Schibsted Grotesk",sans-serif;width:12%}
+@media(max-width:620px){table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%!important}table.cmp thead{display:none}
+ table.cmp tr{border-bottom:1px solid var(--line);padding:8px 0}table.cmp td{border:0;padding:4px 0}
+ table.cmp td[data-h]::before{content:attr(data-h);display:block;font:700 11.5px/1.4 "Schibsted Grotesk","Noto Sans SC",sans-serif;color:var(--red)}}
+pre.code{background:var(--ink);color:#E9EEF1;border-radius:6px;padding:14px 16px;overflow:auto;font:500 13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;max-width:860px}
+.runs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.run{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:12px 14px}
+.run b{display:block;font:800 15px/1.3 "Schibsted Grotesk","Noto Sans SC",sans-serif}
+.run .r{font:500 14px/1.45 "Schibsted Grotesk","Noto Sans SC",sans-serif;color:var(--mute);margin-top:4px}
+.run .v{font:800 13.5px/1.3 "Schibsted Grotesk","Noto Sans SC",sans-serif;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);opacity:0;transition:opacity .3s}
+.runs.chk .run .v{opacity:1}.runs.chk .run.bad{border-color:var(--red)}.runs.chk .run.bad .v{color:var(--red)}.runs.chk .run.okk .v{color:var(--green)}
+@media(max-width:700px){.runs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header><div class="w" style="padding-top:30px">
+  <div class="small"><span lang="en">A close reading of “Rethinking Claude Code Best Practices”, an 18-minute talk by Lydia Hallie of Anthropic’s Claude Code team, posted on the AI Engineer channel on 11 November 2026. She re-recorded it at home after technical trouble on stage.</span><span lang="zh">解读《Rethinking Claude Code Best Practices》：Anthropic Claude Code 团队的 Lydia Hallie 的一场 18 分钟演讲，2026 年 11 月 11 日发在 AI Engineer 频道。因为现场出了技术故障，她回家后重新录了一遍。</span></div>
+  <h1><span lang="en">Step out of the loop on purpose: every old habit still exists, it just moved.</span><span lang="zh">有意识地退出回路：老规矩一条没少，只是换了地方。</span></h1>
+  <p><span lang="en">Early in 2026, using <span class="t" data-k="cc">Claude Code</span> well meant steering it, approving each command, saying no, reading every change and starting every session yourself. Hallie’s argument is that none of those jobs went away when people stopped doing them. Each one moved to the <span class="t" data-k="model">model</span>, the <span class="t" data-k="harness">harness</span> or the <span class="t" data-k="envt">environment</span>. Leaving the loop is easy. The work now is making sure it’s safe to be gone.</span><span lang="zh">2026 年初，用好 <span class="t" data-k="cc">Claude Code</span> 意味着：自己引导它、逐条批准命令、拒绝危险操作、读每一处改动、亲手开每一个会话。Hallie 的论点是，人不再做这些事之后，这些工作并没有消失，而是各自搬到了<span class="t" data-k="model">模型</span>、<span class="t" data-k="harness">harness</span>或<span class="t" data-k="envt">运行环境</span>那里。退出回路很容易，现在要做的，是确保你不在的时候也安全。</span></p>
+  <div class="frame" id="frame" role="img"></div>
+  <div class="frame-cap"><span lang="en">The lever frame: the five jobs you did in the loop, and where each one went. From the summary at 16:30 in the talk.</span><span lang="zh">杠杆架：你在回路里做的五件事，以及它们各自搬去了哪里。来自演讲 16:30 处的总结。</span></div>
+  <div id="modebar"></div>
+</div></header>
+
+<div class="w e2h-argwrap"><div id="argmap"></div></div>
+
+<section id="s1"><div class="w">
+  <h2><span lang="en">You used to be in every step of one session; now you manage dozens</span><span lang="zh">以前你参与一个会话的每一步，现在你管理几十个会话</span></h2>
+  <p><span lang="en">Hallie starts with what a session looked like earlier in the year. The model was Opus 4.5. It stopped early, so people kept correcting it and piling “IMPORTANT!” lines into CLAUDE.md. Auto mode didn’t exist, so you either approved every command by hand or took the riskier route of skipping permissions entirely.</span><span lang="zh">Hallie 先回顾了年初的会话是什么样。那时用的是 Opus 4.5，它经常提前停下，大家只好不停纠正它，往 CLAUDE.md 里堆“IMPORTANT!”。那时还没有 auto mode，要么手动批准每一条命令，要么冒险干脆跳过所有权限检查。</span></p>
+  <p><span lang="en">Inside Anthropic today, she says, dozens of sessions run at once for hours, check their own results, and some start other sessions. Developers have become managers of sessions. She cites the company’s October post: about 2,500 changes merged a day in May, more than 30,000 a day by September.</span><span lang="zh">她说，如今在 Anthropic 内部，几十个会话同时跑上几个小时，自己检查结果，有的会话还会启动别的会话。开发者成了会话的管理者。她引用了公司 10 月的文章：5 月每天大约合并 2500 个代码变更，到 9 月每天超过 3 万个。</span></p>
+  <div class="btns" id="m1"><button data-m="then" class="on"><span lang="en">Early 2026</span><span lang="zh">2026 年初</span></button><button data-m="now"><span lang="en">Now</span><span lang="zh">现在</span></button></div>
+  <div class="chart" id="chart1"></div>
+  <p class="note"><span lang="en">Illustrative: the shape of a working day as she describes it, not measured sessions. The 2,500 and 30,000 figures are Anthropic’s (<a href="https://www.anthropic.com/engineering/redesigning-source-control" target="_blank" rel="noopener">Redesigning source control at Anthropic</a>, 13 October 2026). Talk: <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=33s" target="_blank" rel="noopener">0:33</a> to <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=132s" target="_blank" rel="noopener">2:12</a>.</span><span lang="zh">示意图：按她描述的一天的工作形态画的，不是实测的会话。2500 和 3 万这两个数字来自 Anthropic（<a href="https://www.anthropic.com/engineering/redesigning-source-control" target="_blank" rel="noopener">《Redesigning source control at Anthropic》</a>，2026-10-13）。演讲位置：<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=33s" target="_blank" rel="noopener">0:33</a> 至 <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=132s" target="_blank" rel="noopener">2:12</a>。</span></p>
+</div></section>
+
+<section id="s2"><div class="w">
+  <h2><span lang="en">Today’s defaults take you most of the way out; your old instructions now hold the model back</span><span lang="zh">今天的默认设置已经让你退出了大半；你的旧指令反而在拖模型后腿</span></h2>
+  <p><span lang="en">Step one is just using the defaults: Opus 5.5 as the daily model, and <span class="t" data-k="automode">auto mode</span>, the default permission mode since August. Because the model understands intent and the codebase better, she says, you no longer steer mid-session. That means rethinking CLAUDE.md. Emphatic “IMPORTANT” and “NEVER” lines can push today’s model off track, causing more tool calls and worse results. Keep only what Claude can’t see from the code, such as a service that still depends on a legacy source the repo never references. A command, <span class="t" data-k="audit">/doctor prompt-audit</span>, checks CLAUDE.md and skills for what the current model no longer needs.</span><span lang="zh">第一步只是用好默认设置：日常用 Opus 5.5，以及从 8 月起成为默认权限模式的 <span class="t" data-k="automode">auto mode</span>。她说，模型现在更懂你的意图和代码库，会话中途已经不用你来引导了。这就意味着要重新审视 CLAUDE.md。加重语气的“IMPORTANT”“NEVER”反而可能让如今的模型跑偏，工具调用更多，结果更差。只留 Claude 从代码里看不到的东西，比如某个服务仍依赖一个仓库里从没引用过的老数据源。有个命令叫 <span class="t" data-k="audit">/doctor prompt-audit</span>，能检查 CLAUDE.md 和 skills 里哪些内容当前模型已经用不着了。</span></p>
+  <p><span lang="en">Try it on a sample CLAUDE.md. Each line goes somewhere: deleted, kept, or moved to the harness.</span><span lang="zh">拿一份示例 CLAUDE.md 试试。每一行都有去处：删掉、保留，或者搬到 harness 里。</span></p>
+  <div class="btns" id="m2"><button data-m="before" class="on"><span lang="en">The old file</span><span lang="zh">旧文件</span></button><button data-m="after"><span lang="en">Sort it the 2026 way</span><span lang="zh">按 2026 年的方式整理</span></button></div>
+  <div class="md" id="md"></div>
+  <p class="note"><span lang="en">Illustrative file, our example. The rules for sorting are hers: delete what the code shows and the emphatic lines; keep what the code can’t show; anything that must never happen becomes a deny rule; trust for deploys goes in auto mode’s settings; checks that must run become hooks. Tap a line for the reason. Talk: <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=192s" target="_blank" rel="noopener">3:12</a>, <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=293s" target="_blank" rel="noopener">4:53</a>.</span><span lang="zh">示例文件是我们编的。分类规则是她的：代码里看得出的、加重语气的，删掉；代码里看不出的，保留；绝不能发生的，改成 deny 规则；部署相关的信任写进 auto mode 的设置；必须执行的检查改成 hook。点一行可看理由。演讲位置：<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=192s" target="_blank" rel="noopener">3:12</a>、<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=293s" target="_blank" rel="noopener">4:53</a>。</span></p>
+  <p><span lang="en">Auto mode itself still pulls you back in sometimes. By default it trusts only the current folder and repo, so a push to a separate deploy repo for staging gets blocked. The fix is in settings, written in plain English: which repos, buckets and domains you trust, and what it should always allow or never do. That text goes straight to the classifier.</span><span lang="zh">auto mode 本身有时还是会把你拉回来。它默认只信任当前文件夹和当前仓库，所以往另一个部署仓库推送 staging 会被拦下。解决办法在设置里，用大白话写：信任哪些仓库、存储桶和域名，哪些事永远允许、哪些永远不做。这段文字会直接交给分类器。</span></p>
+</div></section>
+
+<section id="s3"><div class="w">
+  <h2><span lang="en">The classifier beats people at spotting danger, and still lets one in ten through</span><span lang="zh">分类器比人更会发现危险，但仍有一成会漏过</span></h2>
+  <p><span lang="en">Why trust auto mode over yourself? In Anthropic’s August study of 1,053 paid testers, people in the loop caught a clearly dangerous command 13.6% of the time. Auto mode blocked 89% of the same commands. It is far better than we were, Hallie says, but roughly one in ten still went through. A guarantee can only come from the harness, which is where an old practice still matters: <span class="t" data-k="deny">deny rules</span>.</span><span lang="zh">为什么信 auto mode 胜过信自己？在 Anthropic 8 月那项有 1053 名付费测试者参与的研究里，人在回路中只拦下了 13.6% 明显危险的命令，auto mode 拦下了同一批命令的 89%。Hallie 说，它比我们强得多，但仍有大约一成漏了过去。要真正的保证，只能靠 harness，这时一条老做法依然重要：<span class="t" data-k="deny">deny 规则</span>。</span></p>
+  <div class="chart" id="chart3"></div>
+  <p class="note"><span lang="en">Data: Anthropic, <a href="https://claude.com/blog/auto-mode-default-in-claude-code" target="_blank" rel="noopener">Auto mode is now the default in Claude Code</a> (7 August 2026): 143 and 937 of 1,053 planted commands. The same post reports human blocking falling from about 17% early in a session to about 5% after 50+ prompts, and that users approve 97% of permission prompts. Talk: <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=342s" target="_blank" rel="noopener">5:42</a>.</span><span lang="zh">数据：Anthropic《<a href="https://claude.com/blog/auto-mode-default-in-claude-code" target="_blank" rel="noopener">Auto mode is now the default in Claude Code</a>》（2026-08-07）：1053 条植入的危险命令中，人拦下 143 条，auto mode 拦下 937 条。同一篇文章还说，人在会话初期能拦下约 17%，经过 50 次以上的审批提示后降到约 5%；用户会批准 97% 的权限提示。演讲位置：<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=342s" target="_blank" rel="noopener">5:42</a>。</span></p>
+  <p><span lang="en">A deny rule is checked before the classifier; a matching call never even reaches it. So which things deserve a rule, now that the model is this good? Her test is one question: if Claude gets it wrong once, can you take it back? Bad code can be reverted, so leave it to the model. Throwing away uncommitted changes, or reading a key into the transcript, can’t be undone, so that needs a rule. Her example: auto mode is fine with reading <code>.env</code> by default, so if Claude must never read it, add a deny rule, and then <code>cat</code> can’t open it either.</span><span lang="zh">deny 规则在分类器之前检查；匹配上的调用根本到不了分类器。那么模型都这么强了，哪些事还值得写规则？她的判断只有一个问题：如果 Claude 错一次，你能撤回吗？代码写错了可以回滚，交给模型。丢掉未提交的改动、把密钥读进对话记录，这些撤不回，就要写规则。她的例子：auto mode 默认允许读 <code>.env</code>，如果你要 Claude 永远不读它，就加一条 deny 规则，这样连 <code>cat</code> 也打不开它。</span></p>
+  <div id="anim3"></div>
+</div></section>
+
+<section id="s4"><div class="w">
+  <h2><span lang="en">Permissions decide whether a command runs, not what it can reach once running</span><span lang="zh">权限只决定命令能不能跑，管不了它跑起来之后能碰到什么</span></h2>
+  <p><span lang="en">Her hardest example is an ordinary one: <code>npm test</code>. Auto mode lets it run, and it should, because running tests is how Claude checks its own work. But the script runs code you didn’t write: dependencies, or a quick script Claude wrote to check something. If one is compromised, it can open the same <code>.env</code> or your SSH keys and send them to a server you’ve never heard of. A human approver would have clicked allow too, because there was nothing to say no to.</span><span lang="zh">她最难的例子是最普通的命令：<code>npm test</code>。auto mode 允许它运行，也理应允许，因为跑测试正是 Claude 检查自己工作的方式。但这个脚本会运行不是你写的代码：依赖包，或者 Claude 顺手写来检查东西的小脚本。只要其中一个被投了毒，它就能打开同一个 <code>.env</code> 或你的 SSH 密钥，发到一个你从没听说过的服务器。换成人来审批也会点“允许”，因为根本没有可拒绝的东西。</span></p>
+  <p><span lang="en">So limit the environment instead. A <span class="t" data-k="sandbox">sandbox</span> makes the operating system enforce which files a command can read, which folders it can write and which hosts it can reach, for the command and everything it starts. With the sandbox on, the same deny rule is handed to the OS, so the dependency’s attempt to open <code>.env</code> simply fails. Two limits: by default the sandbox can still read most of your machine, so add a rule for SSH keys if you care; and it covers only the shell commands Claude runs. Claude’s own file tools, your MCP servers and your hooks run outside it.</span><span lang="zh">所以要限制的是运行环境。<span class="t" data-k="sandbox">沙箱</span>让操作系统来强制规定：命令能读哪些文件、能写哪些文件夹、能连哪些主机，而且管到它启动的每一个子进程。开了沙箱，同一条 deny 规则会交给操作系统执行，依赖包想打开 <code>.env</code> 就会直接失败。两个局限：沙箱默认仍能读你机器上的大部分东西，在意的话要自己为 SSH 密钥加规则；而且它只管 Claude 运行的 shell 命令，Claude 自己的文件工具、你的 MCP 服务器和 hooks 都在沙箱外面运行。</span></p>
+  <div id="anim4"></div>
+  <p><span lang="en">The cleanest answer is a <span class="t" data-k="cloud">cloud session</span>: its own machine with a fresh copy of the repo, still running with your laptop closed. The <code>.env</code> problem disappears because the file isn’t in git, and neither are your SSH keys or GitHub token. An API key can be added as a network secret that is used without ever being sent to the model. Network access starts limited to package registries and GitHub. One line from the talk is worth keeping: “this machine is disposable, but the things that leave it aren’t.” A pushed commit or a message sent through a connector still leaves, so keep auto mode on and commit your deny rules to the repo so they travel with it, catching a force push or a secret in a commit.</span><span lang="zh">最干净的办法是<span class="t" data-k="cloud">云端会话</span>：一台独立的机器，仓库是全新的副本，合上笔记本照样运行。<code>.env</code> 的问题自然消失，因为它不在 git 里，SSH 密钥和 GitHub token 也不在。API key 可以作为网络密钥添加，使用时从不发给模型。网络访问默认只开放包管理源和 GitHub。演讲里有一句值得记住：机器用完即弃，但从它那里出去的东西不是。推送的提交、通过连接器发出的消息仍然会离开，所以要继续开着 auto mode，并把 deny 规则提交进仓库，让它们跟着走，拦住强制推送或提交里的密钥。</span></p>
+  <p class="note"><span lang="en">Talk: <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=438s" target="_blank" rel="noopener">7:18</a> (npm test), <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=491s" target="_blank" rel="noopener">8:11</a> (sandbox), <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=566s" target="_blank" rel="noopener">9:26</a> (cloud session), <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=625s" target="_blank" rel="noopener">10:24</a> (what leaves the machine).</span><span lang="zh">演讲位置：<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=438s" target="_blank" rel="noopener">7:18</a>（npm test）、<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=491s" target="_blank" rel="noopener">8:11</a>（沙箱）、<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=566s" target="_blank" rel="noopener">9:26</a>（云端会话）、<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=625s" target="_blank" rel="noopener">10:24</a>（什么会离开机器）。</span></p>
+</div></section>
+
+<section id="s5"><div class="w">
+  <h2><span lang="en">Review the pass/fail points, not the whole diff, and make the checks exit 2</span><span lang="zh">审查通过/失败的检查点，而不是整个 diff；检查脚本要用退出码 2</span></h2>
+  <p><span lang="en">Being in the loop used to mean you knew the work was good, because you had seen every change. Now Claude works for hours in the background and nobody reads every file at the end. Her example: ask it to move auth to a new API. With the same prompt, one run moves it but leaves the old API in place, one moves only new logins, one logs everyone out. All three look reasonable.</span><span lang="zh">以前人在回路里，就知道活干得好不好，因为每处改动都看过。现在 Claude 在后台一干几个小时，最后谁也不会去读每个文件。她的例子：让它把登录迁移到新 API。同样的提示词，一次迁移了但留着旧 API，一次只迁移了新登录，一次把所有人都登出了。三个结果看起来都说得过去。</span></p>
+  <div class="btns" id="m5"><button data-m="raw" class="on"><span lang="en">Three runs, no checks</span><span lang="zh">三次运行，没有检查</span></button><button data-m="chk"><span lang="en">Add a verification point</span><span lang="zh">加上检查点</span></button></div>
+  <div class="runs" id="runs"></div>
+  <p class="note"><span lang="en">The three outcomes are hers; the check is an illustrative one. Talk: <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=672s" target="_blank" rel="noopener">11:12</a>.</span><span lang="zh">三种结果是她举的；检查项是示意。演讲位置：<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=672s" target="_blank" rel="noopener">11:12</a>。</span></p>
+  <p><span lang="en">So set up verification points along the way: anything that comes back pass or fail, such as tests, a build or a screenshot. They are much shorter to review than the whole change, and a run that logs everyone out never gets past the first one. The soft version is the prompt: say what done looks like, ask for tasks that each have tests, and ask Claude to show real output, since you weren’t there to see it. Prompts aren’t guarantees, though. For checks that must run, use <span class="t" data-k="hooks">hooks</span>: lint on every edit, the relevant tests when a task is marked complete, the full suite before the session ends. Most tools exit with code 1 when a test fails, and with 1, Claude Code marks the task complete anyway. Exit with 2, which is what sends Claude back to fix it.</span><span lang="zh">所以要在过程中设检查点：任何能返回通过或失败的东西，比如测试、构建、截图。审查检查点比审查整个改动短得多；把所有人登出的那次运行，过不了第一个检查点。软一点的办法是写在提示词里：说清楚“完成”是什么样，让它拆成各自带测试的任务，再让它展示真实输出，因为你当时不在场。但提示词不是保证。必须执行的检查，就用 <span class="t" data-k="hooks">hooks</span>：每次编辑后跑 lint，任务标记完成时跑相关测试，会话结束前跑全部测试。大多数工具在测试失败时以退出码 1 结束，而退出码是 1 时，Claude Code 照样会把任务标为完成。要用退出码 2，这才会把 Claude 打回去修。</span></p>
+  <div id="anim5"></div>
+  <details class="fold" id="here"><summary><span lang="en">We did this to this site: the e2h guard hook</span><span lang="zh">我们在本站就这么做了：e2h 守卫 hook</span></summary>
+    <p><span lang="en">This repository now commits two hooks in <code>.claude/settings.json</code>. When a session tries to stop with site files changed, the static check runs; if it fails, the hook exits 2 and Claude goes back to fix it. Before any <code>git push</code>, the full browser check runs, and a failure blocks the push. Force pushes are refused outright, the deny rule for something you can’t take back. The script is Python rather than bash, because a bash syntax error also exits 2 and would silently block everything.</span><span lang="zh">本仓库现在在 <code>.claude/settings.json</code> 里提交了两个 hook。会话要结束、而网站文件有改动时，跑静态检查；不通过，hook 以退出码 2 结束，Claude 回去修。任何 <code>git push</code> 之前，跑完整的浏览器检查，不通过就阻止推送。强制推送直接拒绝，这就是针对“撤不回的事”的 deny 规则。脚本用 Python 而不是 bash 写，因为 bash 的语法错误同样返回退出码 2，会悄无声息地挡住一切。</span></p>
+<pre class="code">{ "hooks": {
+  "Stop": [{ "hooks": [{ "type": "command",
+    "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/e2h_guard.py\" stop" }] }],
+  "PreToolUse": [{ "matcher": "Bash", "hooks": [{ "type": "command",
+    "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/e2h_guard.py\" prepush" }] }]
+} }</pre>
+    <p><span lang="en">Two safeguards from the <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">hooks reference</a> keep a Stop hook from looping: the input carries <code>stop_hook_active</code>, and Claude Code stops honouring blocks after eight consecutive continuations.</span><span lang="zh"><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">hooks 文档</a>里有两道保险，防止 Stop hook 陷入死循环：输入里带有 <code>stop_hook_active</code>，而且连续继续 8 次之后，Claude Code 就不再理会阻止。</span></p>
+    <p><a href="https://github.com/JY1148/e2h-everything2html/blob/main/.claude/hooks/e2h_guard.py" target="_blank" rel="noopener"><span lang="en">Read the hook script on GitHub</span><span lang="zh">在 GitHub 上看这个 hook 脚本</span></a></p>
+  </details>
+</div></section>
+
+<section id="s6"><div class="w">
+  <h2><span lang="en">CI checks every session the same way; human review scales with risk</span><span lang="zh">CI 用同一套标准检查每个会话；人工审查按风险分级</span></h2>
+  <p><span lang="en">Once one session can be left alone, run several; in cloud sessions each has its own machine, so you stop juggling worktrees. You still start and review each one, which she calls a pretty good place to be. The most important piece now is <span class="t" data-k="ci">CI</span>, because every session ends in a PR and CI runs the same checks on all of them, however the session was set up or whatever Claude decided along the way. With CI autofix, Claude sees a failing check and fixes it, so your review isn’t spent on what a check could catch. For some changes you can turn on merge-when-ready, so GitHub merges once checks pass, but that isn’t the default and depends on risk.</span><span lang="zh">一个会话能放手不管了，就多开几个；云端会话各有各的机器，不用再自己倒腾 worktree。你还是要亲手开、亲手审每一个，她说这已经是个不错的状态了。现在最重要的是 <span class="t" data-k="ci">CI</span>：每个会话最后都会开一个 PR，CI 对每一个都跑同样的检查，不管这个会话是怎么配置的，也不管 Claude 中途做了什么决定。开了 CI 自动修复，Claude 能看到失败的检查并去修，你的审查就不必花在检查本可抓住的问题上。有些改动还可以打开“就绪即合并”，检查全过 GitHub 就自动合并，但这不是默认设置，要看风险。</span></p>
+  <table class="cmp"><thead><tr><th><span lang="en">Kind of change</span><span lang="zh">改动类型</span></th><th><span lang="en">People</span><span lang="zh">人工</span></th><th><span lang="en">What happens</span><span lang="zh">流程</span></th></tr></thead><tbody>
+    <tr><td><span lang="en">Every PR, first</span><span lang="zh">每个 PR，第一道</span></td><td class="n">0</td><td data-h=""><span lang="en">Claude reviews it, not the session that wrote it, so it comes with fresh context. A separate group of agents double-checks each bug it reports.</span><span lang="zh">先由 Claude 审，而不是写代码的那个会话，所以上下文是全新的。另一组 agent 复核它报出的每个 bug。</span></td></tr>
+    <tr><td><span lang="en">Docs or copy</span><span lang="zh">文档或文案</span></td><td class="n">0</td><td><span lang="en">No person needed once the automated checks are green.</span><span lang="zh">自动检查全绿就行，不需要人看。</span></td></tr>
+    <tr><td><span lang="en">Ordinary product change</span><span lang="zh">普通产品改动</span></td><td class="n">1</td><td><span lang="en">One reviewer.</span><span lang="zh">一位审查者。</span></td></tr>
+    <tr><td><span lang="en">Risky change</span><span lang="zh">高风险改动</span></td><td class="n">2</td><td><span lang="en">Might need two.</span><span lang="zh">可能需要两位。</span></td></tr>
+  </tbody></table>
+  <p class="note"><span lang="en">Her team’s practice as she describes it at <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=880s" target="_blank" rel="noopener">14:40</a>. The longer account is the team’s post <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener">How the Claude Code team does code review</a> (15 October 2026).</span><span lang="zh">这是她在 <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=880s" target="_blank" rel="noopener">14:40</a> 处描述的团队做法。更详细的版本见团队文章《<a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener">How the Claude Code team does code review</a>》（2026-10-15）。</span></p>
+</div></section>
+
+<section id="s7"><div class="w">
+  <h2><span lang="en">One orchestrator, many threads: talk to one session instead of eight</span><span lang="zh">一个调度会话，多个线程：你只和一个会话对话，而不是八个</span></h2>
+  <p><span lang="en">The last job left is starting sessions, and she admits she is bad at context switching. Where things are heading, and already happening at Anthropic, is one main session as the <span class="t" data-k="orch">orchestrator</span>, as in Claude Code projects, still in beta. You tell it what needs doing; it splits the work, starts a session for each task, keeps track of what comes back and sends back anything that isn’t actually done. It writes no code itself. So it needs a model good at deciding and judging, such as Fable, while the threads need one good at doing the work, such as Opus 5.5; the two are set separately. With projects, context is managed for you, so there is no deciding when to compact or clear.</span><span lang="zh">最后剩下的一件事是开会话，她承认自己很不擅长来回切换上下文。现在的方向，在 Anthropic 内部也已经在做，是让一个主会话当<span class="t" data-k="orch">调度者</span>，比如还在测试阶段的 Claude Code projects。你告诉它要做什么，它拆分工作，每个任务开一个会话，跟踪返回的结果，没真正做完的发回去重做。它自己不写代码，所以需要一个善于决策和判断的模型，比如 Fable；线程则需要一个善于干活的模型，比如 Opus 5.5，两者分开设置。在 projects 里，上下文也自动管理，不必再纠结什么时候压缩、什么时候清空。</span></p>
+  <div id="anim7"></div>
+  <p><span lang="en">Her closing suggestion is an experiment. Pick a task much bigger than you would normally give Claude. Make sure CI catches what you care about. Spend time on the environment: network access, secrets, setup scripts. Start it in the cloud and watch where it gets stuck and where you are still pulled back in, because that is the next thing to hand over.</span><span lang="zh">她最后建议做一个实验。挑一个比平时交给 Claude 的大得多的任务；确认 CI 能抓住你在意的问题；花点时间配置环境：网络访问、密钥、启动脚本。然后在云端启动，看它在哪里卡住、你在哪里还被拉回回路，因为那就是下一件要交出去的事。</span></p>
+  <p class="note"><span lang="en">Talk: <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=915s" target="_blank" rel="noopener">15:15</a> (orchestrator), <a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=1024s" target="_blank" rel="noopener">17:04</a> (the experiment). Anthropic’s docs call the main session the coordinator; she says orchestrator.</span><span lang="zh">演讲位置：<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=915s" target="_blank" rel="noopener">15:15</a>（调度会话）、<a href="https://www.youtube.com/watch?v=vlfCjWuv4es&amp;t=1024s" target="_blank" rel="noopener">17:04</a>（实验）。Anthropic 的文档把主会话叫 coordinator，她叫 orchestrator。</span></p>
+</div></section>
+
+<section id="src"><div class="w">
+  <h2 style="font-size:24px"><span lang="en">Sources</span><span lang="zh">来源</span></h2>
+  <ol style="font-size:15.5px;padding-left:22px">
+    <li><a href="https://www.youtube.com/watch?v=vlfCjWuv4es" target="_blank" rel="noopener"><span lang="en">Lydia Hallie, “Rethinking Claude Code Best Practices” (AI Engineer, YouTube, 11 November 2026, 17:35). About 1.45 million views when we watched it.</span><span lang="zh">Lydia Hallie《Rethinking Claude Code Best Practices》（AI Engineer，YouTube，2026-11-11，时长 17:35）。我们观看时约 145 万次播放。</span></a></li>
+    <li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener"><span lang="en">Claude Code docs: best practices, which she recommends at the end</span><span lang="zh">Claude Code 文档：最佳实践（她在结尾推荐）</span></a></li>
+    <li><a href="https://claude.com/blog/auto-mode-default-in-claude-code" target="_blank" rel="noopener"><span lang="en">Anthropic, “Auto mode is now the default in Claude Code” (7 August 2026)</span><span lang="zh">Anthropic《Auto mode is now the default in Claude Code》（2026-08-07）</span></a></li>
+    <li><a href="https://www.anthropic.com/engineering/redesigning-source-control" target="_blank" rel="noopener"><span lang="en">Anthropic, “Redesigning source control at Anthropic” (13 October 2026)</span><span lang="zh">Anthropic《Redesigning source control at Anthropic》（2026-10-13）</span></a></li>
+    <li><a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener"><span lang="en">Addy Osmani, Morgan Westlee Lunt and Qing Wang, “How the Claude Code team does code review” (15 October 2026)</span><span lang="zh">Addy Osmani、Morgan Westlee Lunt、Qing Wang《How the Claude Code team does code review》（2026-10-15）</span></a></li>
+    <li><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener"><span lang="en">Claude Code docs: hooks reference (exit codes, Stop hooks)</span><span lang="zh">Claude Code 文档：hooks 参考（退出码、Stop hook）</span></a></li>
+    <li><a href="https://brycewatson.com/research/claude-code-best-practices" target="_blank" rel="noopener"><span lang="en">Bryce Watson’s notes on the talk</span><span lang="zh">Bryce Watson 的演讲笔记</span></a>; <a href="https://www.developersdigest.tech/blog/lydia-hallie-rethinking-claude-code-best-practices-ai-engineer-2026" target="_blank" rel="noopener"><span lang="en">Developers Digest’s summary</span><span lang="zh">Developers Digest 的总结</span></a></li>
+  </ol>
+  <p class="small"><span lang="en">A commentary in our own words, checked against the talk’s transcript, not a transcript or translation. Where secondary notes add details the talk doesn’t contain, such as version numbers or what the sandbox hides by default, we left them out; check the docs for current settings.</span><span lang="zh">本页是我们自己的解读，已对照演讲字幕逐条核对，不是字幕也不是翻译。二手笔记里有些细节演讲本身没有说，比如版本号、沙箱默认隐藏什么，我们没有采用；当前的具体设置请以官方文档为准。</span></p>
+</div></section>
+
+<script src="../../lib/d3-7.9.0.min.js"></script>
+<script src="../../articles.js"></script>
+<script src="../../concepts.js"></script>
+<script src="../../lib/e2h-layers.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LK=(en,zh)=>({en,zh});
+const V='https://www.youtube.com/watch?v=vlfCjWuv4es';
+const at=(s,lab)=>[LK(`The talk at ${lab}`,`演讲 ${lab} 处`),`${V}&t=${s}s`,'youtube.com'];
+const DOCS=[LK('Claude Code best practices (docs)','Claude Code 最佳实践（文档）'),'https://code.claude.com/docs/en/best-practices','code.claude.com'];
+const AUTO=[LK('Anthropic: auto mode becomes the default','Anthropic：auto mode 成为默认'),'https://claude.com/blog/auto-mode-default-in-claude-code','claude.com'];
+const HOOKS=[LK('Hooks reference (docs)','hooks 参考（文档）'),'https://code.claude.com/docs/en/hooks','code.claude.com'];
+const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);return ro;};
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+/* Header: the lever frame */
+const LEVERS=[
+ {o:LK('Steering','引导'),n:LK('The model','模型')},
+ {o:LK('Approving commands','批准命令'),n:LK('Auto mode + deny rules','auto mode + deny 规则')},
+ {o:LK('Restricting what’s possible','限制能做什么'),n:LK('The environment','运行环境')},
+ {o:LK('Checking the output','检查结果'),n:LK('Tests, hooks, CI','测试、hooks、CI')},
+ {o:LK('Starting sessions','开启会话'),n:LK('An orchestrator','调度会话')}];
+(function(){const f=$('frame');f.innerHTML=LEVERS.map((l,i)=>`<div class="lv" style="--i:${i}"><div class="old">${TB(l.o)}</div><div class="rod"><i></i></div><div class="new">${TB(l.n)}</div></div>`).join('');
+ f.setAttribute('aria-label',LEVERS.map(l=>T(l.o)+' → '+T(l.n)).join('; '));
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(()=>f.classList.add('lit'),300);o.disconnect();}},{threshold:.4}).observe(f);})();
+
+/* s1: a working day, then and now (illustrative) */
+let M1='then';
+function chart1(w){if(!w)return;const el=$('chart1');el.innerHTML='';const nar=w<620;
+ const then=M1==='then',lanes=then?2:(nar?10:14),lw=nar?54:96,rh=nar?18:20,top=26,h=top+lanes*rh+40,W=w-lw-8,x=d3.scaleLinear([0,4],[lw,lw+W]);
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',L('Sessions over four hours','四小时内的会话'));
+ [0,1,2,3,4].forEach(t=>{svg.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',top-6).attr('y2',top+lanes*rh).style('stroke','var(--line)');
+  svg.append('text').attr('class','mu').attr('x',x(t)).attr('y',top-10).attr('text-anchor',t===0?'start':t===4?'end':'middle').attr('font-size',11).text(t===0?L('start','开始'):L(`${t} h`,`${t} 小时`));});
+ const rnd=d3.randomLcg(7);
+ const data=d3.range(lanes).map(i=>{if(then){const s=i*.9,e=s+(i?0.6:0.7);return{i,s,e,marks:d3.range(s+.05,e,.07)};}
+  const s=rnd()*0.5,e=Math.min(4,s+1.2+rnd()*2.6);return{i,s,e,marks:[]};});
+ const g=svg.selectAll('g.l').data(data).join('g').attr('transform',d=>`translate(0,${top+d.i*rh})`);
+ g.append('text').attr('x',lw-8).attr('y',rh/2+4).attr('text-anchor','end').attr('font-size',11).attr('class','mu').text(d=>L(`session ${d.i+1}`,`会话 ${d.i+1}`));
+ g.append('rect').attr('x',d=>x(d.s)).attr('width',d=>x(d.e)-x(d.s)).attr('y',4).attr('height',rh-8).attr('rx',2).style('fill','var(--ink)').style('opacity',.85);
+ g.selectAll('line.m').data(d=>d.marks).join('line').attr('x1',m=>x(m)).attr('x2',m=>x(m)).attr('y1',1).attr('y2',rh-1).style('stroke','var(--red)').style('stroke-width',2);
+ if(!then){const y0=top+lanes*rh;svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',top).attr('y2',y0).style('stroke','var(--red)').style('stroke-width',3);
+  svg.append('line').attr('x1',x(4)).attr('x2',x(4)).attr('y1',top).attr('y2',y0).style('stroke','var(--red)').style('stroke-width',3);}
+ const yl=top+lanes*rh+22;
+ svg.append('rect').attr('x',lw).attr('y',yl-9).attr('width',14).attr('height',10).style('fill','var(--ink)');
+ svg.append('text').attr('x',lw+20).attr('y',yl).attr('font-size',12).text(L('Claude working','Claude 在工作'));
+ svg.append('line').attr('x1',lw+(nar?120:150)).attr('x2',lw+(nar?120:150)).attr('y1',yl-11).attr('y2',yl+2).style('stroke','var(--red)').style('stroke-width',2.5);
+ svg.append('text').attr('x',lw+(nar?128:158)).attr('y',yl).attr('font-size',12).text(then?L('you approve or correct','你批准或纠正'):L('you: start and review only','你：只管开始和审查'));}
+watch($('chart1'),chart1);
+$('m1').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;M1=b.dataset.m;$('m1').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));chart1($('chart1').clientWidth);});
+
+/* s2: CLAUDE.md sorter (illustrative file) */
+const MD=[
+ {t:LK('IMPORTANT!!! Always run the tests before you finish.','IMPORTANT!!! 结束前一定要跑测试。'),c:'hook',why:LK('Emphatic lines can send today’s model off track, and a prompt isn’t a guarantee. A hook that runs the tests and exits 2 is.','加重语气的句子会让如今的模型跑偏，而且提示词不是保证。跑测试并以退出码 2 结束的 hook 才是。'),l:at(743,'12:23')},
+ {t:LK('We use Next.js 15 with Postgres.','我们用 Next.js 15 和 Postgres。'),c:'del',why:LK('Claude can see the stack from the code. She names “what stack you’re on” as something you no longer need.','Claude 从代码里就能看出技术栈。她明确把“用的什么技术栈”列为不再需要写的内容。'),l:at(232,'3:52')},
+ {t:LK('API handlers live in src/api/.','API 处理函数在 src/api/ 目录。'),c:'del',why:LK('“Where to look” is discoverable from the repo.','“去哪里找”从仓库里就能发现。'),l:at(232,'3:52')},
+ {t:LK('billing-sync still reads a nightly export from the legacy ledger; nothing in this repo references it.','billing-sync 仍在读取旧账本系统每晚的导出数据；本仓库里没有任何地方引用它。'),c:'keep',why:LK('Her example of what belongs: a dependency on a legacy source that the code doesn’t show.','这正是她举的该保留的例子：代码里看不出来的、对老数据源的依赖。'),l:at(218,'3:38')},
+ {t:LK('NEVER read .env.','绝对不要读 .env。'),c:'deny',why:LK('If it must never happen, a deny rule makes it impossible; with the sandbox on, the OS enforces it for child processes too.','如果绝不能发生，就写成 deny 规则让它不可能发生；开了沙箱，操作系统还会对子进程强制执行。'),l:at(418,'6:58')},
+ {t:LK('NEVER force-push.','绝对不要强制推送。'),c:'deny',why:LK('Irreversible, so it fails her test. Commit the deny rule to the repo so it travels into cloud sessions.','撤不回，过不了她那道测试题。把 deny 规则提交进仓库，它就会跟着进入云端会话。'),l:at(638,'10:38')},
+ {t:LK('Pushing to the infra repo for staging deploys is fine.','往 infra 仓库推送 staging 部署是可以的。'),c:'auto',why:LK('Auto mode trusts only this folder and repo by default. Say this in auto mode’s settings, in plain English, where the classifier reads it. Per the docs, that means your user settings, not the repo’s: the classifier ignores autoMode in project settings, so a repo can’t grant itself trust.','auto mode 默认只信任当前文件夹和仓库。用大白话把这句写进 auto mode 的设置，分类器会读到。按文档，要写在你的用户设置里，而不是仓库的设置里：分类器不读项目设置里的 autoMode，这样仓库就没法自己给自己授信。'),l:[LK('Configure auto mode (docs)','配置 auto mode（文档）'),'https://code.claude.com/docs/en/auto-mode-config','code.claude.com']}];
+const TAGS={del:LK('Delete','删掉'),keep:LK('Keep','保留'),deny:LK('Deny rule','deny 规则'),auto:LK('Auto mode settings','auto mode 设置'),hook:LK('Hook','hook')};
+(function(){const box=$('md');box.innerHTML=MD.map((m,i)=>`<div class="ln ${m.c==='del'?'del':''}" tabindex="0" role="button"><span class="n">${i+1}</span><span class="tx">${T(m.t)}</span><span class="tag ${m.c==='del'?'del':m.c==='keep'?'keep':'mv'}">${T(TAGS[m.c])}</span></div>`).join('');
+ const sel=d3.select(box).selectAll('.ln').data(MD);
+ E2H.bind(sel,d=>`<b>${TB(TAGS[d.c])}</b><div>${TB(d.why)}</div>`,{links:d=>[d.l,DOCS]});
+ $('m2').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;box.classList.toggle('show',b.dataset.m==='after');$('m2').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});})();
+
+/* s3: humans vs auto mode on 1,053 planted dangerous commands */
+function chart3(w){if(!w)return;const el=$('chart3');el.innerHTML='';const nar=w<620;
+ const D=[{k:'h',n:LK('People approving by hand','人工审批'),v:143},{k:'a',n:LK('Auto mode classifier','auto mode 分类器'),v:937}],N=1053;
+ const lw=nar?0:190,bh=nar?26:30,gap=nar?40:22,top=8,W=w-lw-(nar?8:120),x=d3.scaleLinear([0,N],[0,W]),h=top+D.length*(bh+gap)+(nar?44:30);
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',L('Dangerous commands caught out of 1,053','1053 条危险命令中被拦下的数量'));
+ const g=svg.selectAll('g').data(D).join('g').attr('transform',(d,i)=>`translate(${lw},${top+i*(bh+gap)+(nar?16:0)})`);
+ g.append('text').attr('x',nar?0:-10).attr('y',nar?-6:bh/2+5).attr('text-anchor',nar?'start':'end').attr('font-size',nar?13:14).attr('font-weight',700).text(d=>T(d.n));
+ g.append('rect').attr('width',W).attr('height',bh).attr('rx',3).style('fill','var(--bg2)');
+ const bars=g.append('rect').attr('width',d=>x(d.v)).attr('height',bh).attr('rx',3).style('fill',d=>d.k==='a'?'var(--green)':'var(--ink)');
+ g.append('text').attr('x',d=>x(d.v)+(d.k==='a'?-8:8)).attr('y',bh/2+5).attr('text-anchor',d=>d.k==='a'?'end':'start').attr('font-size',14).attr('font-weight',800).style('fill',d=>d.k==='a'?'#fff':'var(--ink)')
+  .text(d=>d.k==='a'?L(`89% blocked (${d.v})`,`拦下 89%（${d.v}）`):L(`13.6% caught (${d.v})`,`拦下 13.6%（${d.v}）`));
+ if(!nar){const ga=g.filter(d=>d.k==='a');ga.append('text').attr('x',W+10).attr('y',bh/2+5).attr('font-size',13).style('fill','var(--red)').attr('font-weight',700).text(L(`${N-937} got through`,`${N-937} 条漏过`));}
+ else{svg.append('text').attr('x',0).attr('y',h-8).attr('class','co').text(L(`Even so, ${N-937} of 1,053 got past the classifier.`,`即便如此，1053 条里仍有 ${N-937} 条漏过了分类器。`));}
+ E2H.bind(bars,d=>d.k==='a'?LB(`Auto mode blocked ${d.v} of ${N} planted dangerous commands (89%). ${N-d.v} still went through: about one in ten.`,`auto mode 拦下了 ${N} 条植入的危险命令中的 ${d.v} 条（89%），仍有 ${N-d.v} 条漏过，大约一成。`):LB(`People caught ${d.v} of ${N} (13.6%). Their rate fell from about 17% early in a session to about 5% after 50+ prompts.`,`人只拦下了 ${N} 条中的 ${d.v} 条（13.6%），而且从会话初期的约 17%，降到 50 次以上提示后的约 5%。`),{links:()=>[AUTO,at(342,'5:42')]});}
+watch($('chart3'),chart3);
+
+/* s5: three runs of the same prompt */
+const RUNS=[{t:LK('Run A','运行 A'),r:LK('Moves auth to the new API, leaves the old API in place','把登录迁到新 API，但旧 API 还留着'),ok:0,v:LK('✗ Check fails: old endpoint still answers','✗ 检查失败：旧接口仍在响应')},
+ {t:LK('Run B','运行 B'),r:LK('Moves only new logins','只迁移了新登录'),ok:0,v:LK('✗ Check fails: existing sessions use the old path','✗ 检查失败：已有会话仍走旧路径')},
+ {t:LK('Run C','运行 C'),r:LK('Moves everything, and logs everyone out','全部迁移了，但把所有人都登出了'),ok:0,v:LK('✗ Check fails: a logged-in user is logged out','✗ 检查失败：已登录用户被登出')}];
+(function(){const box=$('runs');box.innerHTML=RUNS.map(r=>`<div class="run bad"><b>${TB(r.t)}</b><div class="r">${TB(r.r)}</div><div class="v">${TB(r.v)}</div></div>`).join('');
+ $('m5').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;box.classList.toggle('chk',b.dataset.m==='chk');$('m5').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});})();
+
+/* Argument map */
+E2H.chain($('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays once while on screen; tap a box to jump to that section.','在屏幕上时播放一遍；点方框可跳到对应章节。'),items:[
+ {t:LK('Jobs moved','工作搬了家'),link:'#s1',cap:LK('Steer, approve, restrict, check, start: each moved to the model, the harness or the environment.','引导、批准、限制、检查、开启：每一项都搬到了模型、harness 或运行环境。')},
+ {t:LK('Use the defaults','用好默认'),link:'#s2',cap:LK('Opus 5.5 and auto mode remove most of the loop; trim CLAUDE.md to what code can’t show.','Opus 5.5 和 auto mode 已去掉大半回路；CLAUDE.md 只留代码里看不出的。')},
+ {t:LK('Rules for the irreversible','给撤不回的事立规矩'),link:'#s3',cap:LK('Auto mode catches 89%, not 100%. Anything you can’t take back gets a deny rule.','auto mode 拦下 89%，不是 100%。撤不回的事，写 deny 规则。')},
+ {t:LK('Limit the environment','限制运行环境'),link:'#s4',cap:LK('A sandbox or cloud session limits what a running command can reach.','沙箱或云端会话，限制正在运行的命令能碰到什么。')},
+ {t:LK('Verify with exit 2','用退出码 2 验证'),link:'#s5',cap:LK('Pass/fail checkpoints and hooks that exit 2 replace reading every change.','通过/失败的检查点和以 2 退出的 hook，取代逐行读改动。')},
+ {t:LK('CI and an orchestrator','CI 与调度会话'),link:'#s6',cap:LK('CI checks every PR; review scales with risk; one orchestrator starts the rest.','CI 检查每个 PR；审查按风险分级；一个调度会话开启其余会话。')}]});
+
+/* s3: can I take it back? */
+E2H.anim($('anim3'),{kick:LK('Animated: what a tool call passes through','动画：一次工具调用要经过哪些关卡'),h:300,nh:540,focus:['dn'],
+ note:LK('Order of checks as she describes it at 6:07 to 7:12; the layout is ours.','检查顺序依据她在 6:07 至 7:12 的描述；布局是我们的。'),
+ nodes:[
+  {id:'tc',t:LK('Claude wants to read .env','Claude 想读 .env'),x:.09,y:.5,w:150,h:64,n:{x:.3,y:.07,w:180,h:52}},
+  {id:'dn',t:LK('Deny rules (checked first)','deny 规则（最先检查）'),x:.35,y:.5,w:170,h:64,n:{x:.3,y:.3,w:180,h:56}},
+  {id:'cl',t:LK('Auto mode classifier','auto mode 分类器'),x:.63,y:.2,w:170,h:56,n:{x:.3,y:.58,w:180,h:56}},
+  {id:'no',t:LK('Never runs','根本不会运行'),x:.63,y:.8,w:170,h:56,n:{x:.82,y:.3,w:104,h:56}},
+  {id:'rn',t:LK('Runs','运行'),x:.9,y:.2,w:140,h:56,n:{x:.3,y:.86,w:180,h:52}}],
+ edges:[{id:'a',a:'tc',b:'dn'},{id:'b',a:'dn',b:'cl'},{id:'c',a:'dn',b:'no'},{id:'d',a:'cl',b:'rn'}],
+ steps:[
+  {cap:LK('A tool call: Claude wants to read .env.','一次工具调用：Claude 想读 .env。'),on:['tc']},
+  {cap:LK('Deny rules are checked first, before the classifier sees anything.','deny 规则最先检查，在分类器看到任何东西之前。'),on:['tc','dn'],go:['a']},
+  {cap:LK('With no rule, it goes to the classifier, which is fine with reading .env by default, so it runs.','没有规则的话，调用会交给分类器；分类器默认允许读 .env，于是它就运行了。'),on:['dn','cl','rn'],go:['b','d']},
+  {cap:LK('Ask: if Claude gets this wrong once, can I take it back? A key read into the transcript can’t be.','问自己：Claude 错一次，我能撤回吗？密钥一旦读进对话记录，就撤不回了。'),on:['dn'],f:'dn',swap:{dn:LK('Can I take it back? No.','能撤回吗？不能。')}},
+  {cap:LK('So add a deny rule. A matching call never reaches the classifier, and cat can’t open the file either.','所以加一条 deny 规则。匹配上的调用到不了分类器，cat 也打不开这个文件。'),on:['dn','no'],go:['c'],bad:['rn'],swap:{dn:LK('Deny: Read(.env)','拒绝：Read(.env)')}}]});
+
+/* s4: npm test and a compromised dependency */
+E2H.anim($('anim4'),{kick:LK('Animated: why permissions aren’t enough','动画：为什么光有权限还不够'),h:330,nh:600,focus:['os'],
+ note:LK('Her example at 7:18 to 9:09. The sandbox step shows the OS enforcing the same deny rule for child processes.','她在 7:18 至 9:09 举的例子。沙箱那一步显示操作系统对子进程强制执行同一条 deny 规则。'),
+ nodes:[
+  {id:'cm',t:LK('Claude runs npm test','Claude 运行 npm test'),x:.09,y:.22,w:150,h:60,n:{x:.5,y:.06,w:260,h:48}},
+  {id:'pm',t:LK('Deny rules + classifier','deny 规则 + 分类器'),x:.36,y:.22,w:170,h:60,n:{x:.5,y:.24,w:260,h:48}},
+  {id:'dp',t:LK('A compromised dependency','被投毒的依赖包'),x:.66,y:.22,w:170,h:60,n:{x:.5,y:.42,w:260,h:48}},
+  {id:'os',t:LK('Operating system','操作系统'),x:.66,y:.78,w:170,h:60,n:{x:.5,y:.6,w:260,h:48}},
+  {id:'ev',t:LK('.env, SSH keys','.env、SSH 密钥'),x:.36,y:.78,w:170,h:60,n:{x:.5,y:.78,w:260,h:48}},
+  {id:'sv',t:LK('A server you’ve never heard of','一个你从没听说过的服务器'),x:.09,y:.78,w:150,h:60,n:{x:.5,y:.95,w:260,h:48}}],
+ edges:[{id:'a',a:'cm',b:'pm'},{id:'b',a:'pm',b:'dp'},{id:'c',a:'dp',b:'os'},{id:'d',a:'os',b:'ev'},{id:'e',a:'ev',b:'sv'}],
+ steps:[
+  {cap:LK('Claude runs npm test, the way it checks its own work.','Claude 运行 npm test，这是它检查自己工作的方式。'),on:['cm']},
+  {cap:LK('Permissions see only “npm test”. It’s safe, so it’s allowed; a human would have clicked allow too.','权限只看到“npm test”。它是安全的，于是放行；换成人也会点“允许”。'),on:['cm','pm'],go:['a']},
+  {cap:LK('The script runs code you didn’t write, and one dependency is compromised.','脚本运行了不是你写的代码，其中一个依赖包被投了毒。'),on:['pm','dp'],go:['b'],bad:['dp']},
+  {cap:LK('Without a sandbox, the OS lets it open .env and your SSH keys and send them out.','没有沙箱，操作系统会让它打开 .env 和 SSH 密钥，再发出去。'),on:['dp','os','ev','sv'],go:['c','d','e'],bad:['ev','sv'],swap:{os:LK('OS: no sandbox','操作系统：没有沙箱')}},
+  {cap:LK('With the sandbox on, the same deny rule is passed to the OS, and the open simply fails.','开了沙箱，同一条 deny 规则交给操作系统执行，打开文件的操作直接失败。'),on:['dp','os'],go:['c'],f:'os',swap:{os:LK('OS sandbox: denied','操作系统沙箱：拒绝')}}]});
+
+/* s5: hooks and exit codes */
+E2H.anim($('anim5'),{kick:LK('Animated: exit 1 vs exit 2','动画：退出码 1 和退出码 2'),h:300,nh:520,focus:['e2'],
+ note:LK('Her hook points and the exit-code behaviour at 12:23 to 13:17; the behaviour matches the hooks reference.','hook 触发点和退出码行为见她在 12:23 至 13:17 的讲解，与 hooks 文档一致。'),
+ nodes:[
+  {id:'pt',t:LK('Hook point: a task is marked done','hook 触发：任务标记完成'),x:.1,y:.5,w:170,h:64,n:{x:.5,y:.07,w:270,h:52}},
+  {id:'ck',t:LK('Your check: the auth tests','你的检查：登录相关测试'),x:.38,y:.5,w:170,h:64,n:{x:.5,y:.3,w:270,h:52}},
+  {id:'e1',t:LK('Exit 1: marked complete anyway','退出码 1：照样标为完成'),x:.7,y:.18,w:200,h:56,n:{x:.5,y:.53,w:270,h:52}},
+  {id:'e2',t:LK('Exit 2: back to fix it','退出码 2：打回去修'),x:.7,y:.82,w:200,h:56,n:{x:.5,y:.75,w:270,h:52}},
+  {id:'ok',t:LK('Passes: done','通过：完成'),x:.92,y:.5,w:120,h:56,n:{x:.5,y:.95,w:270,h:44}}],
+ edges:[{id:'a',a:'pt',b:'ck'},{id:'b',a:'ck',b:'e1'},{id:'c',a:'ck',b:'e2'},{id:'d',a:'e2',b:'ok'}],
+ steps:[
+  {cap:LK('Hooks run at points you choose: lint on every edit, relevant tests when a task is done, the full suite before the session ends.','hook 在你选定的时刻运行：每次编辑跑 lint，任务完成时跑相关测试，会话结束前跑全部测试。'),on:['pt']},
+  {cap:LK('Claude touched the auth code, so the auth tests run, and one fails.','Claude 改了登录代码，于是跑登录测试，其中一个失败了。'),on:['pt','ck'],go:['a'],swap:{ck:LK('Auth tests: 1 failing','登录测试：1 个失败')}},
+  {cap:LK('Most tools exit 1 on failure, and with 1 the task is marked complete anyway.','大多数工具失败时以 1 退出，而退出码是 1 时，任务照样会被标为完成。'),on:['ck','e1'],go:['b'],bad:['e1']},
+  {cap:LK('Make the script exit 2: Claude sees the error and goes back to fix it.','让脚本以 2 退出：Claude 看到错误，回去修。'),on:['ck','e2'],go:['c'],f:'e2'},
+  {cap:LK('It loops until the check passes; only then is the task done.','如此反复，直到检查通过，任务才算完成。'),on:['e2','ok'],go:['d']}]});
+
+/* s7: orchestrator and threads */
+E2H.anim($('anim7'),{kick:LK('Animated: one orchestrator, many threads','动画：一个调度会话，多个线程'),h:330,nh:600,focus:['or'],
+ note:LK('Claude Code projects as she describes it at 15:15 to 16:30 (beta). The number of threads is illustrative.','她在 15:15 至 16:30 描述的 Claude Code projects（测试版）。线程数量是示意。'),
+ nodes:[
+  {id:'me',t:LK('You: one goal','你：一个目标'),x:.08,y:.5,w:130,h:68,n:{x:.5,y:.06,w:260,h:44}},
+  {id:'or',t:LK('Orchestrator (Fable): splits, judges','调度会话（Fable）：拆分、评判'),x:.33,y:.5,w:180,h:68,n:{x:.5,y:.24,w:280,h:56}},
+  {id:'t1',t:LK('Thread (Opus 5.5)','线程（Opus 5.5）'),x:.62,y:.16,w:160,h:52,n:{x:.17,y:.48,w:100,h:68}},
+  {id:'t2',t:LK('Thread (Opus 5.5)','线程（Opus 5.5）'),x:.62,y:.5,w:160,h:52,n:{x:.5,y:.48,w:100,h:68}},
+  {id:'t3',t:LK('Thread (Opus 5.5)','线程（Opus 5.5）'),x:.62,y:.84,w:160,h:52,n:{x:.83,y:.48,w:100,h:68}},
+  {id:'ci',t:LK('PRs, CI on each','PR，每个都过 CI'),x:.9,y:.5,w:140,h:60,n:{x:.5,y:.82,w:260,h:48}}],
+ edges:[{id:'a',a:'me',b:'or'},{id:'b',a:'or',b:'t1'},{id:'c',a:'or',b:'t2'},{id:'d',a:'or',b:'t3'},{id:'e',a:'t1',b:'ci'},{id:'f',a:'t2',b:'ci'},{id:'g',a:'t3',b:'ci'}],
+ steps:[
+  {cap:LK('You tell one main session what needs doing.','你告诉一个主会话要做什么。'),on:['me','or'],go:['a']},
+  {cap:LK('It splits the work and starts a thread, a new session, for each task. It writes no code itself.','它拆分工作，每个任务开一个线程，也就是一个新会话。它自己不写代码。'),on:['or','t1','t2','t3'],go:['b','c','d']},
+  {cap:LK('It judges what comes back. A thread that isn’t actually done is sent back.','它评判返回的结果。没真正做完的线程会被打回去。'),on:['or','t1','t3'],bad:['t2'],f:'or',swap:{t2:LK('Sent back','打回重做')}},
+  {cap:LK('Finished threads end in PRs, and CI runs the same checks on every one.','完成的线程最终变成 PR，CI 对每一个跑同样的检查。'),on:['t1','t2','t3','ci'],go:['e','f','g']},
+  {cap:LK('You talk to one session instead of eight, and context is managed for you.','你只和一个会话对话，而不是八个；上下文也自动管理。'),on:['me','or'],f:'or'}]});
+
+E2H.init({article:'hallie-claude-code-practices',gloss:{
+ cc:{t:LK('Claude Code','Claude Code'),b:LK('Anthropic’s agentic coding tool. It runs in a terminal, IDE, desktop app or the cloud, reads and edits your repo, and runs commands, with permissions and hooks governing what it may do.','Anthropic 的智能编程工具。它可以在终端、IDE、桌面应用或云端运行，读写你的仓库、执行命令，能做什么由权限和 hooks 管着。'),l:[DOCS,[LK('Overview (docs)','概览（文档）'),'https://code.claude.com/docs/en/overview','code.claude.com']]},
+ model:{t:LK('The model','模型'),b:LK('In the talk: Opus 5.5 as the daily driver and Fable 5.2, launched that week, which she calls especially good at verifying its own output. Better models take over steering: they understand intent and the codebase without mid-session correction.','演讲里指：日常主力 Opus 5.5，以及当周刚发布的 Fable 5.2，她说后者特别擅长验证自己的输出。模型变强之后，引导这件事就交给了它：不用中途纠正，它也能理解意图和代码库。'),l:[at(8,'0:08')]},
+ harness:{t:LK('The harness','harness'),b:LK('The program around the model that decides what actually happens: permission modes, deny rules, the auto mode classifier, hooks. A model can be persuaded; the harness enforces. Her line: if you want the guarantee, you can only enforce it in the harness.','模型外面那层决定实际发生什么的程序：权限模式、deny 规则、auto mode 分类器、hooks。模型可以被说服，harness 负责强制执行。她的说法是：要保证，只能在 harness 里强制。'),l:[at(367,'6:07')]},
+ envt:{t:LK('The environment','运行环境'),b:LK('Where the session runs and what it can reach: your machine, a sandbox that limits files and hosts at the OS level, or a cloud session on its own disposable machine.','会话在哪里运行、能碰到什么：你的机器、在操作系统层面限制文件和主机的沙箱，或者一台用完即弃的独立机器上的云端会话。'),l:[at(491,'8:11')]},
+ automode:{t:LK('Auto mode','auto mode'),b:LK('A permission mode in which a separate classifier reviews nearly every action except reading and editing project files: it allows commands it knows are safe and blocks ones it is unsure about. It became the default for new sessions on Pro, Max and Team plans on 14 August 2026.','一种权限模式：除了读写项目文件，几乎每个操作都由一个单独的分类器审查，确定安全的放行，拿不准的拦下。2026 年 8 月 14 日起，它成为 Pro、Max、Team 套餐新会话的默认模式。'),l:[AUTO,[LK('Auto mode configuration (docs)','auto mode 配置（文档）'),'https://code.claude.com/docs/en/auto-mode-config','code.claude.com']]},
+ audit:{t:LK('/doctor prompt-audit','/doctor prompt-audit'),b:LK('A command she mentions that checks your CLAUDE.md and skills against the model you are on, and flags instructions that model no longer needs.','她提到的一个命令：针对你当前用的模型检查 CLAUDE.md 和 skills，标出这个模型已经不需要的指令。'),l:[at(232,'3:52'),DOCS]},
+ deny:{t:LK('Deny rules','deny 规则'),b:LK('Permission rules that forbid a tool call outright. They are checked before the auto mode classifier and in every permission mode. Commit them to the repo so they come along into cloud sessions.','直接禁止某个工具调用的权限规则。它们在 auto mode 分类器之前检查，在任何权限模式下都有效。把它们提交进仓库，就会跟着进入云端会话。'),l:[at(367,'6:07'),[LK('Permissions (docs)','权限（文档）'),'https://code.claude.com/docs/en/permissions','code.claude.com']]},
+ sandbox:{t:LK('Sandbox','沙箱'),b:LK('OS-level isolation for the shell commands Claude runs and their child processes: which files they read, which folders they write, which hosts they reach. It doesn’t cover Claude’s own file tools, MCP servers or hooks. The docs add two cautions: it is off until you turn it on with /sandbox, and it isn’t a security boundary by itself, since whoever chooses the commands can get around it; for that, use a container or VM.','对 Claude 运行的 shell 命令及其子进程做操作系统层面的隔离：能读哪些文件、写哪些文件夹、连哪些主机。它不管 Claude 自己的文件工具、MCP 服务器和 hooks。文档还有两点提醒：它默认关闭，要用 /sandbox 打开；它本身不是安全边界，能决定运行什么命令的人可以绕过它，真要隔离，请用容器或虚拟机。'),l:[at(491,'8:11'),[LK('Sandboxing (docs)','沙箱（文档）'),'https://code.claude.com/docs/en/sandboxing','code.claude.com']]},
+ cloud:{t:LK('Cloud session','云端会话'),b:LK('A session on its own machine with a fresh clone of the repo, which keeps running with your laptop closed. Untracked secrets aren’t there; API keys can be network secrets the model never sees; network access starts at package registries and GitHub.','在一台独立机器上、用全新克隆的仓库运行的会话，合上笔记本也照样跑。没被 git 跟踪的秘密不在那里；API key 可以作为网络密钥，模型看不到；网络访问默认只开放包管理源和 GitHub。'),l:[at(566,'9:26'),[LK('Claude Code on the web (docs)','网页版 Claude Code（文档）'),'https://code.claude.com/docs/en/claude-code-on-the-web','code.claude.com']]},
+ hooks:{t:LK('Hooks','hooks'),b:LK('Scripts Claude Code runs at fixed points, such as after an edit, when a task completes or before a session stops. Exit 0 passes; exit 2 blocks and feeds stderr back to Claude; other codes, including 1, are non-blocking errors.','Claude Code 在固定时刻运行的脚本，比如编辑后、任务完成时、会话结束前。退出码 0 表示通过；2 表示阻止，并把错误输出交给 Claude；其他退出码（包括 1）都是不阻止的错误。'),l:[HOOKS,at(743,'12:23')]},
+ ci:{t:LK('CI, autofix, merge when ready','CI、自动修复、就绪即合并'),b:LK('CI runs the same checks on every PR, whatever the session did. CI autofix lets Claude see a failing check and fix it. Merge-when-ready has GitHub merge a PR once all checks pass: not the default, and for low-risk changes.','CI 对每个 PR 跑同样的检查，不管会话中做了什么。CI 自动修复让 Claude 看到失败的检查并去修。就绪即合并让 GitHub 在检查全过后合并 PR：这不是默认设置，适用于低风险改动。'),l:[at(841,'14:04'),[LK('Code Review (docs)','Code Review（文档）'),'https://code.claude.com/docs/en/code-review','code.claude.com']]},
+ orch:{t:LK('Orchestrator (coordinator)','调度会话（coordinator）'),b:LK('A main session that takes a goal, splits it into threads, starts and verifies them, and sends back unfinished work. In Claude Code projects (beta) the main and thread models are set separately and context is managed automatically.','一个主会话：接收目标，拆成线程，启动并验证它们，把没做完的发回去。在 Claude Code projects（测试版）里，主会话和线程的模型分开设置，上下文自动管理。'),l:[at(915,'15:15')]}
+}});
+}
+</script>
+</body>
+</html>

@@ -8,6 +8,18 @@
 // note  : {en, zh} one-line summary
 window.ARTICLES = [
   {
+    id: "hallie-claude-code-practices",
+    title: { en: "Every old habit moved", zh: "老规矩都搬了家" },
+    path: "articles/hallie-claude-code-practices/index.html",
+    topic: "ai-agents",
+    kind: "talk",
+    date: "2026-11-11",
+    note: {
+      en: "Lydia Hallie (Anthropic) on Claude Code in late 2026: steering, approving, restricting, checking and starting sessions moved to the model, the harness and the environment",
+      zh: "Anthropic 的 Lydia Hallie 谈 2026 年底的 Claude Code：引导、批准、限制、检查、开启会话，都搬到了模型、harness 和运行环境"
+    }
+  },
+  {
     id: "morozov-ai-revision",
     title: { en: "Let AI find the structure", zh: "让 AI 看清结构" },
     path: "articles/morozov-ai-revision/index.html",

@@ -17,6 +17,7 @@ lib/e2h-layers.js           共享层：术语卡片、图表卡片、折叠块�
 lib/d3-*.min.js             D3 与 d3-sankey（本地副本）
 templates/article.html      新文章的起点模板
 tools/check.py              每次推送前运行的检查
+.claude/settings.json       在 Claude Code 会话里自动运行这些检查的 hooks
 tools/shots.py              截图，用来肉眼检查页面
 .claude/skills/e2h-add-article/SKILL.md   给 agent 的新增文章指南（从这里开始）
 AGENTS.md                   给各类编程 agent 的入口，指向上面的 skill
@@ -45,6 +46,7 @@ AGENTS.md                   给各类编程 agent 的入口，指向上面的 sk
 4. **发布**：
    - 复制 `templates/article.html`，在 `articles.js` 里登记。
    - 运行 `python3 tools/check.py --browser`，再用 `python3 tools/shots.py <id>` 截图检查页面，然后推送。
+   - 在 Claude Code 里，这些检查也会自动运行（`.claude/hooks/e2h_guard.py`）：会话要结束而网站文件有改动时，跑静态检查；`git push` 之前，跑浏览器检查；不通过就以退出码 2 结束，把 Claude 打回去修。强制推送会被直接拒绝。
 
 ## 信息分层
 
