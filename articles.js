@@ -8,6 +8,18 @@
 // note  : {en, zh} one-line summary
 window.ARTICLES = [
   {
+    id: "debt-swap",
+    title: { en: "The bill moved", zh: "账单换了地方" },
+    path: "articles/debt-swap/index.html",
+    topic: "economy",
+    kind: "video",
+    date: "2026-12-23",
+    note: {
+      en: "A Bilibili explainer on China’s local debt swap: hidden debt halved, local budgets squeezed, and the cost passed to households and future taxpayers",
+      zh: "解读 B站视频：化债两年，隐性债务减半，地方两头受挤，成本传导到居民和未来的纳税人"
+    }
+  },
+  {
     id: "secondhand-time",
     title: { en: "Secondhand time", zh: "二手时间" },
     path: "articles/secondhand-time/index.html",
