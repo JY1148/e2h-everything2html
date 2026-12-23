@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secondhand time · 二手时间</title>
+<script>(function(){var ok=['en','zh','bi'],q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('e2h-lang')}catch(e){}
+var l=ok.indexOf(q)>-1?q:(ok.indexOf(s)>-1?s:'zh');var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='zh'?'zh-CN':'en';window.LANG=l;
+window.L=function(en,zh){return l==='zh'?zh:en};
+window.LB=function(en,zh){return l==='en'?en:l==='zh'?zh:'<span lang="en">'+en+'</span><span lang="zh">'+zh+'</span>'};
+window.T=function(o){return o==null?'':typeof o==='string'?o:window.L(o.en,o.zh)};
+window.TB=function(o){return o==null?'':typeof o==='string'?o:window.LB(o.en,o.zh)};})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;600&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Plan.
+   Colour: phone-screen grey at night. Neutral paper #ECEEF1 / ink #1D2127 / mute #5E6671 / line #CDD2D9;
+     one accent, "red fruit" #C2283B, for what the reader must look at; slate #3D5A73 for the comparison series;
+     manila #E6D7B0 only on the price tag.
+   Type: Newsreader (+ Noto Serif SC) for the claims, IBM Plex Sans (+ Noto Sans SC) for reading and charts.
+   Layout: narrow reading column (68ch), figures run the full 1100 px, flush left.
+   The one bold move: a secondhand price tag hung off the masthead. Its "price" is real data: free, paid in
+     125 minutes a day (Hongguo's average daily use per user, QuestMobile). Everything else stays quiet. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ECEEF1,#121418);--bg2:light-dark(#E1E4E9,#1B1E24);--bg3:light-dark(#CFD4DB,#2A2F37);
+ --ink:light-dark(#1D2127,#E9ECF0);--mute:light-dark(#5E6671,#A3ABB6);--line:light-dark(#CDD2D9,#343A44);
+ --red:light-dark(#C2283B,#FF7182);--slate:light-dark(#3D5A73,#8DB2D3);--tag:#E6D7B0;--tagink:#3B3424;
+ --acc:var(--red);--acc-l2:var(--red);--fold-bg:var(--bg2);--hl-l2:rgba(194,40,59,.12);--mode-on-ink:light-dark(#fff,#121418);
+ --pop-acc:#c2283b;--pop-link:#9c1f30;--pop-mute:#5e6671;--pop-line:#e3e6ea;--pop-x-bg:rgba(61,90,115,.08)}
+html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
+html[data-lang=bi] [lang=zh]{display:block;opacity:.8;font-size:.92em;margin-top:.2em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;line-height:1.14;margin:0}
+h2{font-size:clamp(24px,4vw,34px);max-width:24ch;margin-bottom:14px}
+p{margin:10px 0;max-width:68ch}a{color:var(--red)}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:72px 0 48px;border-top:1px solid var(--line)}
+.small{font-size:13px;color:var(--mute)}.note{font-size:12.5px;color:var(--mute);margin-top:8px;max-width:80ch}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--red)}button.on{background:var(--red);color:var(--mode-on-ink);border-color:var(--red)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.chart{margin-top:22px}.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--ink);font-family:"IBM Plex Sans","Noto Sans SC",sans-serif}
+.chart .ax text{fill:var(--mute);font-size:11px}.chart .ax line,.chart .ax path{stroke:var(--line)}
+.chart .call{font-family:Newsreader,"Noto Serif SC",serif;font-style:italic;font-size:14px;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:18px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--mute);font-weight:600;font-size:13px}.tbl td:first-child{font-weight:600}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td::before{content:attr(data-l);display:block;color:var(--mute);font-size:12px;font-weight:600}}
+/* masthead and the price tag */
+.mast{padding:44px 0 34px;border-bottom:1px solid var(--line)}
+.mast .grid{display:grid;grid-template-columns:1fr 230px;gap:28px;align-items:start}
+.mast .by{font-size:14px;color:var(--mute);margin-bottom:16px;max-width:70ch}
+.mast h1{font-size:clamp(30px,5.2vw,52px);max-width:21ch}
+.mast p{font-size:17px}
+.tag{position:relative;margin-top:30px;background:var(--tag);color:var(--tagink);border-radius:6px 6px 6px 6px;padding:28px 18px 18px;transform:rotate(3deg);
+ clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%);font-size:13.5px;line-height:1.45}
+.tag::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px rgba(59,52,36,.35)}
+.tag .tn{font-family:Newsreader,"Noto Serif SC",serif;font-size:21px;font-weight:600;line-height:1.15;margin-bottom:10px}
+.tag .pr{border-top:1px dashed rgba(59,52,36,.45);padding-top:8px;margin-top:8px}
+.tag s{opacity:.6}.tag b{font-size:28px;font-family:Newsreader,"Noto Serif SC",serif;line-height:1.1;display:block;margin-top:2px}
+.tag .src{font-size:11.5px;opacity:.8;margin-top:8px}
+@media(max-width:760px){.mast .grid{grid-template-columns:1fr}.tag{max-width:260px;margin-top:6px}}
+/* section 4: three faces of one exit */
+.faces{margin-top:24px}
+.faces .hub{border:1.5px solid var(--red);border-radius:10px;padding:12px 16px;text-align:center;font-family:Newsreader,"Noto Serif SC",serif;font-size:19px;cursor:pointer}
+.faces .stems{display:grid;grid-template-columns:repeat(3,1fr);height:26px}
+.faces .stems i{border-left:1.5px solid var(--mute);margin-left:50%}
+.faces .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.faces .fc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;background:var(--bg)}
+.faces .fc:hover,.faces .hub:hover{background:var(--bg2)}
+.faces .fc .wh{font-size:12.5px;color:var(--mute)}.faces .fc .nm{font-family:Newsreader,"Noto Serif SC",serif;font-size:19px;line-height:1.25;margin:2px 0 6px}
+.faces .fc .ds{font-size:14px;line-height:1.5}
+@media(max-width:700px){.faces .stems{display:none}.faces .row3{grid-template-columns:1fr;margin-top:10px;border-left:1.5px solid var(--mute);padding-left:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="mast"><div class="w"><div class="grid"><div>
+  <div class="by"><span lang="en">A close reading of “After people exit grand narratives, only secondhand time remains”, a 21-minute Bilibili video from the channel Salt Can’t Be Eaten as a Meal, published on 7 December 2026.</span><span lang="zh">解读 B 站 UP 主「盐不能当饭吃」2026 年 12 月 7 日发布的 21 分钟视频《人们退出宏大叙事后 仅剩二手时间》。</span></div>
+  <h1><span lang="en">Hours spent on free short dramas are “secondhand time”: what is left when people stop working for the grand narrative</span><span lang="zh">刷免费短剧的时间是“二手时间”：人们不再为宏大叙事卖力之后，剩下的就是它</span></h1>
+  <p><span lang="en">The speaker starts from <span class="t" data-k="hongguo">Hongguo</span>, ByteDance’s free short-drama app, and argues it is not a passing craze but a symptom. People are withdrawing from competition at work and from public life, and the hours they get back are <span class="t" data-k="secondhand">“secondhand”</span>: theirs at last, but cheap. He ties this to <span class="t" data-k="tangping">lying flat</span> and to fatigue with grand narratives, and describes a folk philosophy of <span class="t" data-k="rizi">“day-to-day people”</span> that has grown out of it. He ends with a role he says decent people can still play: the absurd clown.</span><span lang="zh">视频从字节跳动的免费短剧 App <span class="t" data-k="hongguo">红果</span>说起，认为它不是一时的热潮，而是一种症状：人们正在退出职场竞争和公共生活，拿回来的时间是<span class="t" data-k="secondhand">“二手”的</span>，终于属于自己，却已经不值钱。UP 主把它和<span class="t" data-k="tangping">躺平</span>、对宏大叙事的厌倦连在一起，讲了由此长出来的一套<span class="t" data-k="rizi">“日子人”</span>的民间哲学。最后他提出，体面的人还能扮演一个角色：荒诞的小丑。</span></p>
+  <div id="modebar"></div>
+ </div>
+ <aside class="tag" aria-label="Price tag">
+  <div class="tn"><span lang="en">Secondhand time</span><span lang="zh">二手时间</span></div>
+  <div><span lang="en">Price: <s>membership fee</s> free</span><span lang="zh">价格：<s>会员费</s> 免费</span></div>
+  <div class="pr"><span lang="en">Paid in</span><span lang="zh">实际支付</span><b><span lang="en">125 min a day</span><span lang="zh">每天 125 分钟</span></b></div>
+  <div class="src"><span lang="en">Hongguo’s average daily use per user, February 2026 (QuestMobile)</span><span lang="zh">红果用户人均单日使用时长，2026 年 2 月（QuestMobile）</span></div>
+ </aside>
+</div></div></header>
+
+<div class="w e2h-argwrap"><div id="argmap"></div></div>
+
+<section id="s1"><div class="w">
+  <h2><span lang="en">A free short-drama app now draws more daily users than China’s four big video platforms combined</span><span lang="zh">一个免费短剧 App 的日活，已经超过四大长视频平台之和</span></h2>
+  <p><span lang="en">The video opens with a statistic: a handful of ByteDance apps take <span class="t" data-k="bd40">over 40% of the time</span> people spend online. The figure holds up, with one caveat about what it is a share of. Hongguo alone had 168 million daily users in July 2026, more than Tencent Video, iQIYI, Youku and Mango TV put together, and its users spend about two hours a day in it. Short dramas and short videos supplied <span class="t" data-k="growth">more than all the growth</span> in time spent online, while long-form video lost hours.</span><span lang="zh">视频一开头给了个数字：字节旗下几个 App 占了<span class="t" data-k="bd40">网民 40% 以上的使用时长</span>。这个数字基本属实，只是要说清是什么的 40%。仅红果一家，2026 年 7 月日活就达 1.68 亿，超过腾讯视频、爱奇艺、优酷、芒果 TV 四家之和，用户每天要在里面待两个小时左右。上网时长的增长，<span class="t" data-k="growth">全部来自短剧和短视频还有余</span>，长视频的时长则在流失。</span></p>
+  <p><span lang="en">The speaker’s reading: in an age of hot topics that are watched and forgotten in a day, this is normal. Hongguo time costs nothing, asks for no effort and no participation. It is, he says, a kind of exit.</span><span lang="zh">UP 主的解读是：在热点一天一换、看完就忘的时代，这再正常不过。红果时间不花钱、不操心、不参与，在他看来，这本身就是一种退出。</span></p>
+  <div class="chart" id="chart1"></div>
+  <div class="legend" id="leg1"></div>
+  <p class="note"><span lang="en">Data: QuestMobile, daily active users in July 2026, as reported by Jiemian (September 2026); the four platforms’ figures are approximate. The video gives no platform figures, only the “over 40%” share.</span><span lang="zh">数据：QuestMobile，2026 年 7 月日活，据界面新闻 2026 年 9 月报道；四家平台为约数。视频本身没给各平台数字，只说了“40% 多”。</span></p>
+  <details class="fold" id="s1-more"><summary><span lang="en">Detail: what the “40%” is a share of</span><span lang="zh">细节：“40%”是什么的 40%</span></summary>
+    <p><span lang="en">QuestMobile measures ByteDance’s share of the total time spent in China’s top 50 apps, not in the whole mobile internet. That share rose from 33.3% in June 2025 to 40.1% in June 2026, while Tencent’s fell from 31.9% to 29.7%. In July 2026 five ByteDance apps (Douyin, Douyin Lite, Hongguo, Toutiao and Fanqie Novels) held 40.9%.</span><span lang="zh">QuestMobile 统计的是字节系在中国 Top50 App 总使用时长中的份额，而不是整个移动互联网。这个份额从 2025 年 6 月的 33.3% 升到 2026 年 6 月的 40.1%，腾讯系则从 31.9% 降到 29.7%。2026 年 7 月，字节旗下五款 App（抖音、抖音极速版、红果、今日头条、番茄免费小说）合计占 40.9%。</span></p>
+  </details>
+</div></section>
+
+<section id="s2"><div class="w">
+  <h2><span lang="en">“Secondhand time” is time that has lost its value, first at work and then in leisure</span><span lang="zh">“二手时间”是贬了值的时间：先在工作里贬值，再到消遣里贬值</span></h2>
+  <p><span lang="en">The speaker starts from a paradox. In the boom years our time was not really ours: it was hooked into producing, selling and trading, where value was made, and we spent money on treats to recover for the next day. Now many people are less busy, by choice or not, and their time is finally their own. Yet it feels like something done to them.</span><span lang="zh">UP 主从一个悖论说起。红利期、上升期，我们的时间其实不完全属于自己：它挂在生产、流通、交易这些产生价值的环节上，我们花钱买吃买玩来补偿自己，第二天接着去挣。现在很多人主动或被动地没那么忙了，时间终于由自己掌控，却反而觉得是一种被动的无奈。</span></p>
+  <p><span lang="en">He calls it secondhand because it has lost its value. What defines Hongguo time is not that it is entertainment but that it is cheap. The loss of value started where people earn: income fell, while mortgages and debts did not, so the first cuts were to things that are not strictly necessary, such as entertainment and the life of the mind. Cheap, constant stimulation fills the gap. The result, he says, mirrors the economy: weak supply and weak demand at once.</span><span lang="zh">他说这是二手的，因为它贬值了。红果时间最大的特点不是消遣，而是低价。时间的贬值先发生在生产端：收入下降，房贷和债务却是刚性的，于是先压缩不那么必要的开支，比如娱乐和精神消费。持续、廉价的短刺激填满了这段空白。结果就像经济本身：供需两不旺。</span></p>
+  <div id="anim1"></div>
+  <details class="fold" id="s2-more"><summary><span lang="en">Detail: why cheap stimulation doesn’t fill the gap</span><span lang="zh">细节：廉价刺激为什么填不满</span></summary>
+    <p><span lang="en">The speaker adds that people were not necessarily rich in spirit when they were rich in things; spending let them believe they were. Today’s lying flat, he argues, is not simply negative: people are starting to ask why they should keep letting the old rules, values and way of dividing the rewards drive them, when the return never seems worth the effort and they keep feeling robbed.</span><span lang="zh">他补充说，物质富足的时候，精神也未必富足，只是消费让我们误以为如此。他认为今天的躺平并不消极：人们开始想，凭什么要继续被原有的规则、价值观和分配方式驱使，投入产出比总是不合适，总有被剥夺感。</span></p>
+  </details>
+</div></section>
+
+<section id="s3"><div class="w">
+  <h2><span lang="en">Once enough people step back, stepping back stops being shameful</span><span lang="zh">退出的人一多，退出就不再丢人</span></h2>
+  <p><span lang="en">At first, he says, the few people forced to lie flat were criticised, and others put them down to feel superior. As more people were pushed out, and others ran the numbers on effort versus <span class="t" data-k="roi">return</span> and chose to stop, they started to defend their position, and opinion tilted. Fewer people blame others because too many are in the same place.</span><span lang="zh">他说，起初只有少数人不得不躺平，别人会批评他们、踩一脚来显示优越感。越来越多人被动出局，另一些人算过<span class="t" data-k="roi">投入产出比</span>后主动不再投入，人一多，就开始为自己的立场辩护，舆论也就倾斜了：指责别人的人少了，因为太多人都这样。</span></p>
+  <p><span lang="en">He describes 2026 as feeling very different from 2023–25. Then many people still thought things would be fine if they held on for two more years, and some even competed harder to get ahead early. Now, he says, people judge that the future won’t reward them, and they give up with a clear conscience. Recognition has replaced mockery.</span><span lang="zh">他说 2026 年的感觉和 2023 到 2025 年很不一样。那时还有人觉得再忍两年就好了，甚至有人想提前抢跑、再卷一把。现在人们对未来的判断变了，放弃得心安理得。共鸣取代了嘲笑。</span></p>
+  <table class="tbl stack" id="then">
+    <thead><tr><th><span lang="en">As the speaker tells it</span><span lang="zh">按 UP 主的说法</span></th><th><span lang="en">2023–25</span><span lang="zh">2023—2025 年</span></th><th><span lang="en">2026</span><span lang="zh">2026 年</span></th></tr></thead>
+    <tbody>
+      <tr><td><span lang="en">Who is stepping back</span><span lang="zh">谁在退出</span></td><td><span lang="en">A few, mostly people who had no choice</span><span lang="zh">少数人，多是不得不退的</span></td><td><span lang="en">Many: pushed out, or choosing to stop after weighing effort against reward</span><span lang="zh">很多人：被动出局的，加上算过投入产出比后主动不干的</span></td></tr>
+      <tr><td><span lang="en">How others react</span><span lang="zh">别人怎么看</span></td><td><span lang="en">Criticism and put-downs</span><span lang="zh">批评、踩一脚</span></td><td><span lang="en">Recognition: “they hit problems effort couldn’t fix”</span><span lang="zh">共鸣：“他们也遇到了努力解决不了的问题”</span></td></tr>
+      <tr><td><span lang="en">What people expect</span><span lang="zh">对未来的预期</span></td><td><span lang="en">Hold on two more years; some compete harder to get ahead</span><span lang="zh">再忍两年就好；有人提前抢跑再卷一把</span></td><td><span lang="en">The future won’t pay off, so giving up, for now, is reasonable</span><span lang="zh">未来不会更好，暂时放弃也心安理得</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note"><span lang="en">The speaker’s own impressions, not survey data. For what surveys say, see the last section.</span><span lang="zh">这是 UP 主自己的观感，不是调查数据。调查怎么说，见最后一节。</span></p>
+</div></section>
+
+<section id="s4"><div class="w">
+  <h2><span lang="en">Lying flat, short-drama hours and fatigue with grand narratives are three faces of one exit</span><span lang="zh">躺平、红果时间和反宏大叙事，是同一种退出的三个面</span></h2>
+  <p><span lang="en">The speaker’s central claim is that these three are one thing. <span class="t" data-k="grand">Grand narratives</span> cover over people’s concrete hardships. The bigger the story and the smaller the individual’s dignity, the wider the gap, until people stop wanting to hear it: they never took part in the grand story, yet some of its cost lands on them.</span><span lang="zh">UP 主的核心论点是：这三者是一体的三面。<span class="t" data-k="grand">宏大叙事</span>覆盖了人们具体的困境。叙事越宏大、小民的尊严越渺小，中间的落差就越大，以后人们就不愿再提：宏大的事我没参与，代价却可能有我一份。</span></p>
+  <p><span lang="en">His example is a film he calls “The Most Beautiful Retrograde”, made in an earlier era and then pulled without fuss. It matches <span class="t" data-k="film">“The Doctors in White”</span>, a pandemic film that quietly vanished from its November 2026 release date. Cinemas, he says, have to connect with people’s lives; why pay for tickets and parking to be told what should move you? His reply to such films: fine, you weren’t the ones going the wrong way, we were; but can we just not play? People are tired of being <span class="t" data-k="sjz">lectured with values</span>, he says. They are not looking for an excuse; they are fed up.</span><span lang="zh">他举的例子是一部他叫作《最美逆行者》的电影，早些年拍完，这次要上映，又悄无声息地撤了。对得上的是<span class="t" data-k="film">《白衣逆行者》</span>，一部抗疫题材电影，2026 年 11 月的上映日没有任何动静。他说院线电影得接地气、为观众发声，不然凭什么花票价、停车费跑去电影院，接受一套和体感不符的叙事？他对这类电影的回答是：好，你们没逆行，是我们逆行了；但我们不玩了行不行？人们反感<span class="t" data-k="sjz">上价值</span>，不是在找借口，只是烦了。</span></p>
+  <div id="faces" class="faces"></div>
+  <p class="note"><span lang="en">A diagram of the speaker’s argument, not data. The grouping into three faces is his; the labels are our summary. Tap a box for details.</span><span lang="zh">这是 UP 主论点的示意图，不是数据。“三个面”的说法是他的，方框里的字是我们的概括。点方框看细节。</span></p>
+</div></section>
+
+<section id="s5"><div class="w">
+  <h2><span lang="en">The “day-to-day people” are defending a private space from petty power, not giving up</span><span lang="zh">“日子人”不是在放弃，而是在守住一块不被小权力侵扰的私人空间</span></h2>
+  <p><span lang="en">Out of all this, he says, a “theory of day-to-day people” has assembled itself, built by nobody, summed up from how people actually behave. It is more than lying flat or cheap leisure. It is a refusal to take part that defends one’s own position: having already withdrawn from so much, people won’t accept anyone overriding their last private space or how they spend it. Either offer a solution, he says, or stop judging.</span><span lang="zh">他说，由此慢慢形成了一套“日子人理论”：不是谁搭建的，是大家用行为总结出来的。它不只是躺平或低价消遣，而是一种不参与，更是对自身处境的捍卫：已经退出了那么多，你不能再把什么东西凌驾于他最后的个人空间和消遣选择之上。要么给个解决方案，要么别随意指摘。</span></p>
+  <p><span lang="en">Much of the passive lying flat, he argues, comes from unfairness in ordinary work: <span class="t" data-k="xiaogui">the King of Hell is easier to deal with than his imps</span>. Small holders of power demand clock-ins, reports and fixed procedures, in private firms, state firms and local offices alike. Most people <span class="t" data-k="gou">keep their heads down</span>; some have no room to. His example is the <span class="t" data-k="bai">Yan’an University piano teacher</span>: someone doing his job well, made to carry an extra bowl of water as he worked, such as <span class="t" data-k="hx">industry funding quotas</span> and paper counts. That, the speaker says, only distorts the system.</span><span lang="zh">他认为，很多被动躺平来自日常工作中的不公：<span class="t" data-k="xiaogui">阎王好见，小鬼难缠</span>。手握一点资源和决定权的小权力者，要求打卡、汇报、按某个流程在某时某点做完某事，民企、国企、基层都一样。大多数人选择<span class="t" data-k="gou">苟着</span>，但有人连苟的空间都没有。他举的例子是<span class="t" data-k="bai">延安大学的钢琴老师</span>：本来在自己位置上干得好好的，却非要他手里再端一碗水，比如<span class="t" data-k="hx">横向经费指标</span>、论文和考评。UP 主说，这只是对制度的扭曲。</span></p>
+  <div class="chart" id="chart5"></div>
+  <p class="note"><span lang="en">Illustrative. The items are the ones the speaker names; the blocks are equal and measure nothing. The case details come from news reports, not from the video.</span><span lang="zh">示意图。各项是 UP 主点到的，方块大小相同，不代表任何数量。案例细节来自新闻报道，不是视频内容。</span></p>
+</div></section>
+
+<section id="s6"><div class="w">
+  <h2><span lang="en">For decent people, he proposes a role between complying and becoming “the danger”: the absurd clown</span><span lang="zh">对体面人，他提出了服从与“成为危险”之间的一个角色：荒诞的小丑</span></h2>
+  <p><span lang="en">The last part is addressed to decent, rule-abiding, honest people, once society’s backbone, whose inner rules made them, drove them and also bound them. Besides non-cooperation and full withdrawal, he says, there is another role: the <span class="t" data-k="clown">absurd clown</span>, dishevelled and grotesque in the street, holding up a mirror. The best comedy has tragedy at its core: a decent person standing helpless on today’s stage is already comic, because whatever he does, the rules punish him. That, he says, is why his own videos swing between serious, hard material and absurd bits.</span><span lang="zh">最后一部分说给体面的人、守规矩的人、老实人听：他们曾是社会的中流砥柱，内心的框架和规矩成就了他们，也鞭策、约束了他们。他说，除了非暴力不合作、彻底退出，还有一个角色：<span class="t" data-k="clown">荒诞的小丑</span>，在街头衣衫不整、丑态百出，像一面镜子。最好的喜剧内核一定是悲剧：一个体面人站在今天的舞台上手足无措，本身就有强烈的喜剧效果，因为他做什么，规则都立刻惩罚他。他说这也是他自己的视频为什么看着“很分裂”，硬核内容和离谱段子来回跳。</span></p>
+  <p><span lang="en">He also warns against the opposite extreme: total engagement aimed at changing everything, summed up in a line he saw online, <span class="t" data-k="danger">“I am not the one in danger; I am the danger.”</span> That path, he says, is narrower and more extreme; reform is better. And he closes on the decent people: the era laughs at their undignified position without seeing that they are the ones still holding things up.</span><span lang="zh">他也提醒了相反的极端：极强的参与感、一心要改变一切，网上一句古文概括为<span class="t" data-k="danger">“非吾危矣，吾乃危者”</span>：我不是承担风险的那个人，我就是风险本身。他说那是一条更窄、更极端的路，真不如改良。最后他落在体面人身上：时代笑话他们如今不体面的处境，却没想过他们一直在兜底。</span></p>
+  <div class="chart" id="chart6"></div>
+  <p class="note"><span lang="en">A diagram of the speaker’s argument, not data. The ordering is ours; the verdicts are his.</span><span lang="zh">UP 主论点的示意图，不是数据。排列顺序是我们的，评价是他的。</span></p>
+  <details class="fold" id="s6-more"><summary><span lang="en">Detail: the dinner invitation, and the sponsored segment</span><span lang="zh">细节：临时叫上的饭局，以及广告段落</span></summary>
+    <p><span lang="en">The speaker uses a dinner to make the point about joining in late: a dinner you are called to at the last minute is different from one where you got an invitation and were asked what you’d like to eat. The last-minute invitation usually means you’re paying. So being at the table isn’t always good news.</span><span lang="zh">UP 主用饭局打比方：临时叫上你的饭局，和一开始就发请柬、问你想吃点啥的饭局，是截然不同的两件事。临时叫你去的，一般是让你买单。所以不是什么时候上桌都是好事。</span></p>
+    <p><span lang="en">From about 18:05 to the end, the video is a sponsored segment for a toothbrush brand, presented as a company that doesn’t make staff work overtime. This page leaves it out.</span><span lang="zh">从约 18:05 到结尾是一段牙刷品牌的商业推广，讲的是这家公司不加班的工作氛围。本页没有收录这部分。</span></p>
+  </details>
+</div></section>
+
+<section id="s7"><div class="w">
+  <h2><span lang="en">Others agree that something has shifted, but explain the short-drama boom and the mood with other causes</span><span lang="zh">别人也看到了变化，但对短剧热和这种情绪给出了别的解释</span></h2>
+  <p><span lang="en">This section is ours, not the video’s. The speaker reads Hongguo’s rise and the spread of lying flat as signs of a society stepping back. Industry analysts point to a free product reaching people who never paid for video. Surveys of young people, mostly older than the speaker’s 2026, find many still striving, and some research links lying flat to lower life satisfaction. Others agree with him that the change runs deep.</span><span lang="zh">这一节是我们补充的，不是视频内容。UP 主把红果的崛起和躺平的流行，读作一个社会正在退出。行业分析则指出，这是一个免费产品触达了从不为视频付费的人群。对青年的调查（多数早于 UP 主说的 2026 年）发现很多人仍在努力，也有研究发现躺平与更低的生活满意度相关。也有人和他一样，认为这种变化很深。</span></p>
+  <table class="tbl stack" id="views">
+    <thead><tr><th><span lang="en">Question</span><span lang="zh">问题</span></th><th><span lang="en">The video</span><span lang="zh">视频的看法</span></th><th><span lang="en">Other views</span><span lang="zh">其他看法</span></th></tr></thead>
+    <tbody>
+      <tr><td><span lang="en">Why is Hongguo so big?</span><span lang="zh">红果为什么这么大？</span></td><td><span lang="en">People have stepped back, and their time has become cheap.</span><span lang="zh">人们退出了，时间变得廉价。</span></td><td><span lang="en">Analysts credit the free, ad-funded model, which reached people outside video memberships: users over 50 are about 13% of Hongguo’s base, people born in the 1970s and 1980s make up 47% of short-drama app users, and 63% live in second- to fourth-tier cities. China’s new five-year plan also names micro-dramas as a cultural format to develop.</span><span lang="zh">分析人士归功于“免费 + 广告”模式，它触达了长视频会员体系之外的人：红果 50 岁以上用户约占 13%，短剧 App 用户中 70 后、80 后合计占 47%，二至四线城市占 63%。“十五五”规划纲要也首次写入了微短剧这一新型文化业态。</span></td></tr>
+      <tr><td><span lang="en">Is stepping back now the mainstream mood?</span><span lang="zh">退出已经是主流情绪了吗？</span></td><td><span lang="en">Yes: 2026 is a tipping point, and recognition has replaced mockery.</span><span lang="zh">是：2026 年是质变点，共鸣取代了嘲笑。</span></td><td><span lang="en">A Fudan-led analysis of young Weibo users found the share opposing lying flat rose from 45% (2010–16) to 74% (2017–21); in 2022, 56% of those who took a side opposed it. These are older data; we found no comparable 2026 survey.</span><span lang="zh">复旦等机构对青年微博用户的分析发现，反对躺平的比例从 45%（2010—2016）升到 74%（2017—2021）；2022 年表明态度的人中 56% 反对。这些是较早的数据，我们没找到可比的 2026 年调查。</span></td></tr>
+      <tr><td><span lang="en">Is it good for people?</span><span lang="zh">这对人有好处吗？</span></td><td><span lang="en">It defends a private space; it is not simply negative.</span><span lang="zh">它在捍卫私人空间，并不消极。</span></td><td><span lang="en">A 2026 study of Chinese students linked endorsing lying flat to lower life satisfaction. Commentators read “just living day to day” as the latest in a run of self-chosen labels that let young people claim an identity.</span><span lang="zh">2026 年一项针对中国学生的研究发现，认同躺平与更低的生活满意度相关。也有评论把“纯过日子”看作青年自创的一连串生活标签中最新的一个，用来安放自我认同。</span></td></tr>
+      <tr><td><span lang="en">What is driving it?</span><span lang="zh">背后的原因是什么？</span></td><td><span lang="en">Petty power, unfair rules and broken expectations.</span><span lang="zh">小权力、不公的规则、破灭的预期。</span></td><td><span lang="en">The demographer Yi Fuxian points to youth unemployment and the one-child generation, and calls lying flat partly a privilege of those who can lean on parents. Youth unemployment stood at 16.5% in December 2025. A National University of Singapore brief agrees with the speaker that this is a deep generational shift, not a passing mood.</span><span lang="zh">人口学者易富贤指向青年失业和独生子女一代，认为躺平在一定程度上是能靠父母的人的特权。2025 年 12 月青年失业率为 16.5%。新加坡国立大学的一份简报和 UP 主一样，认为这是一代人深层的观念转变，而不是一时情绪。</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note"><span lang="en">Summaries in our own words; see the sources below.</span><span lang="zh">均为我们的概括，出处见下方来源。</span></p>
+</div></section>
+
+<section id="src"><div class="w">
+  <h2 style="font-size:24px"><span lang="en">Sources</span><span lang="zh">来源</span></h2>
+  <ol style="font-size:14px;padding-left:20px">
+    <li><a href="https://www.bilibili.com/video/BV1U4kXzXEWh/">Salt Can’t Be Eaten as a Meal (Bilibili), video BV1U4kXzXEWh, 7 December 2026</a></li>
+    <li><a href="https://m.jiemian.com/article/15085639.html">Jiemian: Hongguo’s daily users vs the four long-video platforms (September 2026)</a></li>
+    <li><a href="https://www.36kr.com/p/3923078888910208">36Kr: ByteDance at 40.1% of time in the top 50 apps (August 2026)</a></li>
+    <li><a href="https://wallstreetcn.com/articles/3781399">Wallstreetcn: Nomura on QuestMobile, ByteDance at 40.9% in July 2026</a></li>
+    <li><a href="https://www.cls.cn/detail/2523578">Cailian Press: QuestMobile autumn report, growth in time online (November 2026)</a></li>
+    <li><a href="https://tech.ifeng.com/c/8s9rqgU0rA1">ifeng: Hongguo passes 300 million monthly users, 125 minutes a day (April 2026)</a></li>
+    <li><a href="https://www.36kr.com/p/4058359100691337">36Kr: “The Doctors in White” vanishes from its release date (November 2026)</a></li>
+    <li><a href="https://news.ifeng.com/c/8xpRubtDKX5">China Newsweek via ifeng: the Yan’an University letter (November 2026)</a></li>
+    <li><a href="https://www.guancha.cn/ZhengZhi/2026_11_04_906994.shtml">Guancha: industry research funding quotas (November 2026)</a></li>
+    <li><a href="https://news.ifeng.com/c/8w5bkGtDZgP">ifeng: “just living day to day” as this year’s persona (2026)</a></li>
+    <li><a href="https://cj.sina.com.cn/articles/view/1726918143/66eeadff02001wnry">Sina: young people’s rotating life labels (November 2026)</a></li>
+    <li><a href="https://finance.sina.cn/stock/jdts/2026-10-12/detail-iniuxrzi5387201.d.html">NetEase Tech via Sina: who watches Hongguo (October 2026)</a></li>
+    <li><a href="https://fddi.fudan.edu.cn/c1/29/c18985a442665/page.htm">Fudan Development Institute: young netizens’ social attitudes, 2009–2021</a></li>
+    <li><a href="https://fddi.fudan.edu.cn/79/cb/c18986a489931/page.htm">Fudan Development Institute: the 2022 report</a></li>
+    <li><a href="https://www.psypost.org/new-research-suggests-the-lying-flat-lifestyle-actively-decreases-long-term-happiness">PsyPost: lying flat and life satisfaction (February 2026)</a></li>
+    <li><a href="https://www.project-syndicate.org/commentary/china-demographic-reckoning-lying-flat-youth-unemployment-low-family-formation-by-yi-fuxian-2026-05">Yi Fuxian, Project Syndicate (May 2026)</a></li>
+    <li><a href="https://www.nippon.com/en/in-depth/d01203/">Nippon.com: youth unemployment and lying flat</a></li>
+    <li><a href="https://research.nus.edu.sg/eai/wp-content/uploads/2025/05/EAIBB-No.-1829-Chinese-youth-work-ethics-synopsis_exsum.pdf">NUS East Asian Institute: Behind “lying flat”</a></li>
+  </ol>
+  <p class="small"><span lang="en">This page is our commentary, not a translation of the video. We worked from Bilibili’s full AI-generated Chinese subtitles for the video (648 lines, 0:00 to 20:42 of 20:44, no gaps), checked for completeness. The sponsored segment at the end is left out. Charts marked “illustrative” or “a diagram of the argument” contain no data.</span><span lang="zh">本页为解读，不是视频的翻译。我们依据的是 B 站为该视频生成的完整 AI 中文字幕（648 句，覆盖 0:00 至 20:42，视频总长 20:44，中间无断档），已核对完整性。结尾的商业推广未收录。标“示意”或“论点示意图”的图不含数据。</span></p>
+</div></section>
+
+<script src="../../lib/d3-7.9.0.min.js"></script>
+<script src="../../articles.js"></script>
+<script src="../../concepts.js"></script>
+<script src="../../lib/e2h-layers.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LK=(en,zh)=>({en,zh});
+const HERE=L('this page','本页');
+const ORIG=[LK('Original video (Bilibili)','原视频（B站）'),'https://www.bilibili.com/video/BV1U4kXzXEWh/','bilibili.com'];
+const AT=(s,o)=>[o,`https://www.bilibili.com/video/BV1U4kXzXEWh/?t=${s}`,'bilibili.com'];
+const IN=(o,h)=>[o,h,HERE];
+const watch=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);return ro;};
+function lines(s,n){const cjk=/[\u3400-\u9fff]/.test(s);const parts=cjk?[...s]:s.split(' ');const out=[];let cur='';
+ for(const p of parts){const nx=cur?(cjk?cur+p:cur+' '+p):p;if((cjk?nx.length*1.8:nx.length)>n&&cur){out.push(cur);cur=p;}else cur=nx;}if(cur)out.push(cur);return out;}
+function txt(sel,s,n,lh=14){sel.text(null);lines(s,n).forEach((l,i)=>sel.append('tspan').attr('x',sel.attr('x')).attr('dy',i?lh:0).text(l));}
+const halo=t=>t.style('paint-order','stroke').style('stroke','var(--bg)').style('stroke-width',4).style('stroke-linejoin','round');
+const QM=[LK('Jiemian: QuestMobile daily users','界面新闻：QuestMobile 日活数据'),'https://m.jiemian.com/article/15085639.html','jiemian.com'];
+
+/* ---------- 1. Hongguo vs the four long-video platforms ---------- */
+const DAU=[
+ {k:'tx',v:50,c:'var(--slate)',n:LK('Tencent Video','腾讯视频')},
+ {k:'iq',v:45,c:'color-mix(in srgb,var(--slate) 75%,var(--bg))',n:LK('iQIYI','爱奇艺')},
+ {k:'yk',v:30,c:'color-mix(in srgb,var(--slate) 52%,var(--bg))',n:LK('Youku','优酷')},
+ {k:'mg',v:30,c:'color-mix(in srgb,var(--slate) 32%,var(--bg))',n:LK('Mango TV','芒果 TV')}];
+const fmtM=v=>L(`${v} million`,v>=100?`${(v/100).toFixed(2)} 亿`:`${v*100} 万`);
+function chart1(w){if(!w)return;const el=$('chart1');el.innerHTML='';const nar=w<640,lw=nar?0:250,rh=nar?72:52,top=nar?28:10,h=2*rh+top+30;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',L('Hongguo had 168 million daily users in July 2026; the four long-video platforms together had about 155 million.','2026 年 7 月红果日活 1.68 亿，四家长视频平台合计约 1.55 亿。'));
+ const x=d3.scaleLinear([0,180],[lw,w-(nar?64:110)]);
+ svg.append('g').attr('class','ax').attr('transform',`translate(0,${h-22})`).call(d3.axisBottom(x).tickValues(nar?[0,50,100,150]:[0,25,50,75,100,125,150,175]).tickFormat(v=>v===0?'0':L(v+'m',v>=100?(v/100)+'亿':v*100+'万')).tickSizeOuter(0));
+ const by=nar?36:12,bh=24;
+ const rows=[{k:'hg',n:LK('Hongguo, free short dramas','红果免费短剧')},{k:'four',n:LK('Four long-video platforms, together','四家长视频平台合计')}];
+ rows.forEach((r,i)=>{const y0=top+i*rh;
+  halo(svg.append('text').attr('x',nar?0:lw-12).attr('y',nar?y0+by-10:y0+by+bh/2+5).attr('text-anchor',nar?'start':'end').attr('font-size',14).attr('font-weight',r.k==='hg'?600:400)).text(T(r.n));
+  if(r.k==='hg'){E2H.bind(svg.append('rect').datum(r).attr('x',x(0)).attr('y',y0+by).attr('width',x(168)-x(0)).attr('height',bh).attr('rx',2).style('fill','var(--red)'),
+    ()=>`<b>${LB('Hongguo: 168 million daily users','红果：日活 1.68 亿')}</b><br>${LB('July 2026, up 107% on a year earlier. Users spent about 125 minutes a day in it (February 2026).','2026 年 7 月，同比增长 107%。用户人均单日使用约 125 分钟（2026 年 2 月）。')}`,{links:()=>[QM,ORIG]});
+   halo(svg.append('text').attr('x',x(168)+6).attr('y',y0+by+bh/2+5).attr('font-size',13).attr('font-weight',600)).text(fmtM(168));}
+  else{let acc=0;const segs=DAU.map(d=>{const o={...d,x0:acc};acc+=d.v;return o;});
+   E2H.bind(svg.selectAll('rect.s').data(segs).join('rect').attr('class','s').attr('x',d=>x(d.x0)).attr('y',y0+by).attr('width',d=>x(d.x0+d.v)-x(d.x0)-1).attr('height',bh).style('fill',d=>d.c),
+    d=>`<b>${TB(d.n)}</b><br>${LB(`About ${d.v} million daily users, July 2026`,`2026 年 7 月日活约 ${d.v*100} 万`)}`,{links:()=>[QM]});
+   halo(svg.append('text').attr('x',x(155)+6).attr('y',y0+by+bh/2+5).attr('font-size',13)).text(fmtM(155));}});
+ /* callout: dashed leader to the end of the Hongguo bar */
+ /* callout: a dashed marker where all four platforms together end, in the gap between the two bars */
+ if(!nar){const xs=x(155),y1=top+by+bh+3,y2=top+rh+by-3;
+  svg.append('path').attr('d',`M${xs},${y1} L${xs},${y2}`).style('stroke','var(--mute)').style('stroke-dasharray','4,3');
+  svg.append('circle').attr('cx',xs).attr('cy',y1).attr('r',2.5).style('fill','var(--mute)');
+  halo(svg.append('text').attr('class','call').attr('x',xs-8).attr('y',(y1+y2)/2+5).attr('text-anchor','end')).text(L('all four together end here; one app goes further','四家加起来到这里为止，一个 App 走得更远'));}
+ $('leg1').innerHTML=[{c:'var(--red)',n:LK('Hongguo','红果')},...DAU].map(s=>`<span><i style="background:${s.c}"></i>${T(s.n)}</span>`).join('');}
+watch($('chart1'),chart1);
+
+/* ---------- 5. the bowl of water (illustrative stack) ---------- */
+const LOAD=[
+ {k:'core',base:true,n:LK('The job itself: teaching piano well','本职：把钢琴课教好'),d:LK('What the teacher was there to do. The speaker’s point is that he was doing it well.','老师本来要做的事。UP 主强调他本来干得好好的。')},
+ {k:'clock',n:LK('Clock in','打卡'),d:LK('Named by the speaker as a typical demand from small holders of power.','UP 主点到的小权力者的典型要求。')},
+ {k:'report',n:LK('Report on schedule','按时汇报'),d:LK('Named by the speaker.','UP 主点到的。')},
+ {k:'proc',n:LK('Follow the set procedure, step by step','按规定流程一步步走'),d:LK('“Do this at this time, in this form”; the speaker says a little power is enough to hold you up this way.','“必须在某时某点用某种形式做某事”；UP 主说，一点点权力就能这样卡住你。')},
+ {k:'money',n:LK('Bring in industry funding or sponsorship','拉横向经费、拉赞助'),d:LK('The letter attributed to the teacher objected to across-the-board quotas for industry-funded research. Reports describe teachers paying in their own money to meet them.','据报道，署名老师的那封信反对“一刀切”的横向科研经费指标。有报道称，有老师自掏腰包来凑指标。'),hx:true},
+ {k:'paper',n:LK('Papers and assessment forms','论文与考评'),d:LK('Paper-count targets in performance reviews, also named in the letter.','聘期考核里的论文数量指标，信中也提到了。'),hx:true}];
+function chart5(w){if(!w)return;const el=$('chart5');el.innerHTML='';const nar=w<640,bw=Math.min(w,560),bh=nar?40:36,gap=6,h=LOAD.length*(bh+gap)+40;
+ const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',L('Illustrative stack: the job itself at the bottom, five added requirements on top.','示意：底下是本职工作，上面叠着五项额外要求。'));
+ const items=[...LOAD].reverse();
+ const g=svg.selectAll('g.b').data(items).join('g').attr('class','b').attr('transform',(d,i)=>`translate(0,${i*(bh+gap)})`);
+ E2H.bind(g.append('rect').attr('x',0).attr('y',0).attr('width',bw).attr('height',d=>d.base?bh+8:bh).attr('rx',4)
+   .style('fill',d=>d.base?'var(--slate)':'var(--bg)').style('stroke',d=>d.base?'none':'var(--red)').style('stroke-dasharray',d=>d.base?null:'5,3').style('stroke-width',1.5),
+  d=>`<b>${TB(d.n)}</b><br>${TB(d.d)}`,{links:d=>d.hx?[[LK('China Newsweek via ifeng','《中国新闻周刊》（凤凰网）'),'https://news.ifeng.com/c/8xpRubtDKX5','ifeng.com'],ORIG]:[AT(570,LK('Video at 9:30','视频 9:30 处')),ORIG]});
+ g.append('text').attr('x',14).attr('y',d=>(d.base?bh+8:bh)/2+5).attr('font-size',14).attr('font-weight',d=>d.base?600:400).style('fill',d=>d.base?'var(--bg)':'var(--ink)').style('pointer-events','none').text(d=>T(d.n));
+ const yb=(items.length-1)*(bh+gap);
+ if(!nar){svg.append('path').attr('d',`M${bw+14},4 L${bw+14},${yb-8}`).style('stroke','var(--mute)').style('stroke-dasharray','4,3');
+  svg.append('text').attr('class','call').attr('x',bw+24).attr('y',(yb)/2).text(L('the extra bowl of water','手里再端的那碗水'));}
+ else{svg.append('text').attr('class','call').attr('x',0).attr('y',h-8).text(L('everything above the blue block is the extra bowl of water','蓝色块以上，都是手里再端的那碗水'));}}
+watch($('chart5'),chart5);
+
+/* ---------- 4. three faces of one exit (HTML) ---------- */
+const HUB={n:LK('Stepping back','退出'),d:LK('The speaker’s umbrella for all three: withdrawing from competition, from work’s demands and from public life, by choice or because there is no other option.','UP 主统摄三者的说法：从竞争、从工作的要求、从公共生活里撤出来，有主动的，也有不得不的。')};
+const FACES=[
+ {k:'flat',wh:LK('At work','在工作中'),n:LK('Lying flat','躺平'),ds:LK('Stop putting in effort when effort no longer pays.','投入不再有回报，就不再投入。'),d:LK('The speaker calls today’s lying flat “not negative”: people asking why the old rules and the old way of dividing rewards should keep driving them.','UP 主说今天的躺平“并不消极”：人们在问，凭什么还要被原有的规则和分配方式驱使。'),t:120},
+ {k:'hg',wh:LK('In leisure','在消遣中'),n:LK('Short-drama hours','红果时间'),ds:LK('Fill the freed hours with free, constant stimulation.','用免费、持续的短刺激填满空出来的时间。'),d:LK('Cheap, effortless, no participation needed: the speaker’s definition of Hongguo time.','不花钱、不操心、不参与：UP 主对红果时间的定义。'),t:0},
+ {k:'grand',wh:LK('In public life','在公共生活中'),n:LK('Tiring of grand narratives','反宏大叙事'),ds:LK('Stop listening to big stories that cover over your own hardship.','不再听那些覆盖了自己困境的宏大故事。'),d:LK('The speaker: people now dislike being “lectured with values”; they are not making excuses, they are fed up.','UP 主说：人们反感“上价值”，不是找借口，是烦了。'),t:330}];
+function drawFaces(){const el=$('faces');el.innerHTML='';const r=d3.select(el);
+ const hub=r.append('div').attr('class','hub').attr('tabindex',0).datum(HUB).html(`<span>${T(HUB.n)}</span>`);
+ E2H.bind(hub,d=>`<b>${TB(d.n)}</b><br>${TB(d.d)}`,{links:()=>[AT(330,LK('Video at 5:30','视频 5:30 处')),ORIG]});
+ r.append('div').attr('class','stems').html('<i></i><i></i><i></i>');
+ const row=r.append('div').attr('class','row3');
+ const fc=row.selectAll('div.fc').data(FACES).join('div').attr('class','fc').attr('tabindex',0)
+  .html(d=>`<div class="wh">${T(d.wh)}</div><div class="nm">${T(d.n)}</div><div class="ds">${T(d.ds)}</div>`);
+ E2H.bind(fc,d=>`<b>${TB(d.n)}</b> · ${TB(d.wh)}<br>${TB(d.d)}`,{links:d=>[AT(d.t,LK(`Video at ${Math.floor(d.t/60)}:${String(d.t%60).padStart(2,'0')}`,`视频 ${Math.floor(d.t/60)}:${String(d.t%60).padStart(2,'0')} 处`)),ORIG]});}
+drawFaces();
+
+/* ---------- 6. a spectrum of responses ---------- */
+const RESP=[
+ {k:'comply',n:LK('Keep playing the decent role','继续扮演老实人'),v:LK('What the system wants: keep contributing as before.','体系希望的：照旧做贡献。'),mark:'none'},
+ {k:'gou',n:LK('Keep your head down','苟着'),v:LK('What most people choose, he says, to avoid petty power.','他说大多数人这样选，为了躲开小权力。'),mark:'none'},
+ {k:'rizi',n:LK('Withdraw into day-to-day life','退回去过日子'),v:LK('Non-participation that defends a private space.','不参与，捍卫私人空间。'),mark:'none'},
+ {k:'clown',n:LK('Play the absurd clown','扮演荒诞的小丑'),v:LK('His proposal for decent people: a mirror held up to society.','他给体面人的提议：给社会举一面镜子。'),mark:'yes'},
+ {k:'danger',n:LK('“I am the danger”','“吾乃危者”'),v:LK('Total engagement to change everything; narrower and more extreme. “Reform is better.”','一心改变一切的极强参与；更窄、更极端。“真不如改良。”'),mark:'no'}];
+function chart6(w){if(!w)return;const el=$('chart6');el.innerHTML='';const nar=w<700;
+ const lk=d=>[AT(d.k==='danger'?1050:d.k==='clown'?750:d.k==='gou'?600:d.k==='rizi'?480:930,LK('Jump to this point in the video','跳到视频这一段')),IN(LK('This page: details','本页：细节'),'#s6-more')];
+ const card=d=>`<b>${TB(d.n)}</b><br>${TB(d.v)}`;
+ if(nar){const rh=74,h=RESP.length*rh+10,svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+  svg.append('line').attr('x1',14).attr('x2',14).attr('y1',16).attr('y2',(RESP.length-1)*rh+16).style('stroke','var(--line)').style('stroke-width',2);
+  const g=svg.selectAll('g').data(RESP).join('g').attr('transform',(d,i)=>`translate(0,${i*rh+16})`);
+  E2H.bind(g.append('circle').attr('cx',14).attr('cy',0).attr('r',d=>d.mark==='yes'?10:7).style('fill',d=>d.mark==='yes'?'var(--red)':'var(--bg)').style('stroke',d=>d.mark==='no'?'var(--red)':'var(--ink)').style('stroke-dasharray',d=>d.mark==='no'?'3,2':null).style('stroke-width',1.5),card,{links:lk});
+  g.append('text').attr('x',34).attr('y',5).attr('font-size',15).attr('font-weight',d=>d.mark==='yes'?600:400).text(d=>T(d.n));
+  g.append('text').attr('x',34).attr('y',24).attr('font-size',12.5).style('fill','var(--mute)').each(function(d){txt(d3.select(this),T(d.v),Math.floor((w-40)/7),15);});
+  return;}
+ const h=160,svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`);
+ const x=d3.scalePoint(RESP.map(d=>d.k),[0,w]).padding(.5);const y=64;const cw=x.step()-16;
+ svg.append('line').attr('x1',x('comply')).attr('x2',x('danger')).attr('y1',y).attr('y2',y).style('stroke','var(--line)').style('stroke-width',2);
+ svg.append('text').attr('x',x('comply')-cw/2).attr('y',18).attr('font-size',12).style('fill','var(--mute)').text(L('less push-back','越少反抗'));
+ svg.append('text').attr('x',x('danger')+cw/2).attr('y',18).attr('text-anchor','end').attr('font-size',12).style('fill','var(--mute)').text(L('more push-back','越多反抗'));
+ const g=svg.selectAll('g.st').data(RESP).join('g').attr('class','st').attr('transform',d=>`translate(${x(d.k)},${y})`);
+ E2H.bind(g.append('circle').attr('r',d=>d.mark==='yes'?11:8).style('fill',d=>d.mark==='yes'?'var(--red)':'var(--bg)').style('stroke',d=>d.mark==='no'?'var(--red)':'var(--ink)').style('stroke-dasharray',d=>d.mark==='no'?'3,2':null).style('stroke-width',1.5),card,{links:lk});
+
+ g.append('text').attr('x',0).attr('y',34).attr('text-anchor','middle').attr('font-size',14).attr('font-weight',d=>d.mark==='yes'?600:400).each(function(d){txt(d3.select(this),T(d.n),Math.floor(cw/7.6),17);});
+ g.append('text').attr('x',0).attr('y',80).attr('text-anchor','middle').attr('font-size',12).style('fill','var(--mute)').text(d=>d.mark==='yes'?L('his proposal','他的提议'):d.mark==='no'?L('“reform is better”','“不如改良”'):'');
+ svg.append('text').attr('class','call').attr('x',x('clown')).attr('y',y-24).attr('text-anchor','middle').text(L('a mirror, not a weapon','是镜子，不是武器'));}
+watch($('chart6'),chart6);
+
+/* mobile table labels from the visible headers */
+document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>th.innerText.replace(/\s+/g,' ').trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=hs[i]||''));});
+
+/* argument map */
+E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
+ {t:LK('Cheap hours','廉价时长'),link:'#s1',cap:LK('A free short-drama app now draws more daily users than China’s four big video platforms combined.','一个免费短剧 App 的日活，已超过四大长视频平台之和。')},
+ {t:LK('Secondhand','二手'),link:'#s2',cap:LK('Secondhand time is time that has lost its value, first at work and then in leisure.','二手时间是贬了值的时间：先在工作里贬值，再到消遣里贬值。')},
+ {t:LK('Tipping point','质变'),link:'#s3',cap:LK('Once enough people step back, stepping back stops being shameful.','退出的人一多，退出就不再丢人。')},
+ {t:LK('One exit','同一种退出'),link:'#s4',cap:LK('Lying flat, short-drama hours and fatigue with grand narratives are three faces of one exit.','躺平、红果时间和反宏大叙事，是同一种退出的三个面。')},
+ {t:LK('Day-to-day','日子人'),link:'#s5',cap:LK('Day-to-day people are defending a private space from petty power, not giving up.','日子人不是放弃，是在守住不被小权力侵扰的私人空间。')},
+ {t:LK('The clown','小丑'),link:'#s6',cap:LK('For decent people, he proposes the absurd clown, between complying and becoming “the danger”.','对体面人，他提出服从与“成为危险”之间的角色：荒诞的小丑。')},
+ {t:LK('Other views','另一面'),link:'#s7',cap:LK('Others see the shift too, but explain it with other causes.','别人也看到了变化，但给出了别的解释。')}]});
+
+/* mechanism: how time loses its value */
+E2H.anim(document.getElementById('anim1'),{kick:LK('Animated: how time becomes secondhand','动画：时间怎么变成二手的'),h:330,nh:600,dur:3800,focus:['cheap'],
+ note:LK('A diagram of the speaker’s argument, not data.','UP 主论点的示意图，不是数据。'),
+ nodes:[
+  {id:'boom',t:LK('Busy years: time sold to work','忙碌期：时间挂在工作上'),x:.16,y:.2,w:200,h:62,n:{x:.5,y:.07,w:270,h:56}},
+  {id:'pay',t:LK('Work pays less','收入下降'),x:.5,y:.2,w:200,h:62,n:{x:.5,y:.24,w:270,h:56}},
+  {id:'fixed',t:LK('Mortgage and debts stay fixed','房贷和债务是刚性的'),x:.84,y:.2,w:200,h:62,n:{x:.5,y:.41,w:270,h:56}},
+  {id:'cut',t:LK('Cut what isn’t essential: fun, culture','先砍非必需：娱乐、精神消费'),x:.84,y:.75,w:200,h:62,n:{x:.5,y:.58,w:270,h:56}},
+  {id:'cheap',t:LK('Hours filled with free, constant stimulation','用免费、持续的短刺激填满时间'),x:.5,y:.75,w:200,h:62,n:{x:.5,y:.76,w:270,h:56}},
+  {id:'weak',t:LK('Weak supply, weak demand','供需两不旺'),x:.16,y:.75,w:200,h:62,n:{x:.5,y:.93,w:270,h:56}}],
+ edges:[{id:'bp',a:'boom',b:'pay'},{id:'pf',a:'pay',b:'fixed'},{id:'fc',a:'fixed',b:'cut'},{id:'cc',a:'cut',b:'cheap'},{id:'cw',a:'cheap',b:'weak'}],
+ steps:[
+  {cap:LK('In the busy years, time is hooked into producing and trading; spending on treats restores you for the next day.','忙碌期，时间挂在生产和交易上；花钱买吃买玩，第二天接着去挣。'),on:['boom'],swap:{boom:LK('Not really yours','并不属于自己')}},
+  {cap:LK('Then work pays less. Time loses value first where people earn.','然后收入下降。时间先在挣钱的地方贬值。'),on:['boom','pay'],go:['bp'],swap:{pay:LK('Time devalued ↓','时间贬值 ↓')}},
+  {cap:LK('Spending has to shrink, but the mortgage and the debts don’t.','开支只能压缩，房贷和债务却压不下来。'),on:['pay','fixed'],go:['pf'],swap:{fixed:LK('Can’t be cut','砍不掉')}},
+  {cap:LK('So the first cuts fall on what isn’t strictly necessary: entertainment and the life of the mind.','于是先砍的是不那么必要的：娱乐和精神消费。'),on:['fixed','cut'],go:['fc'],bad:['cut']},
+  {cap:LK('The freed hours go to free, constant stimulation. Its point is not fun but cheapness: secondhand time.','空出来的时间交给免费、持续的短刺激。它的特点不是好玩，而是便宜：二手时间。'),on:['cut','cheap'],go:['cc'],f:'cheap',swap:{cheap:LK('Secondhand time','二手时间')}},
+  {cap:LK('The result, the speaker says, mirrors the economy: weak supply and weak demand, in the mind too.','UP 主说，结果就像经济一样：供需两不旺，精神上也是。'),on:['cheap','weak'],go:['cw'],bad:['weak']}]});
+
+E2H.init({article:'secondhand-time',gloss:{
+ hongguo:{t:LK('Hongguo free short dramas','红果免费短剧'),b:LK('ByteDance’s free, ad-funded short-drama app, launched in August 2023. QuestMobile counted 304 million monthly users in February 2026 and 356 million in May, and 168 million daily users in July, more than double a year earlier. Users averaged about 125 minutes a day in the app.','字节跳动的免费短剧 App，2023 年 8 月上线，靠广告变现。QuestMobile 数据：2026 年 2 月月活 3.04 亿，5 月 3.56 亿；7 月日活 1.68 亿，同比翻了一倍多。用户人均每天使用约 125 分钟。'),l:[[LK('ifeng: 300 million monthly users','凤凰网：月活破 3 亿'),'https://tech.ifeng.com/c/8s9rqgU0rA1','ifeng.com'],QM,ORIG]},
+ secondhand:{t:LK('“Secondhand time”','“二手时间”'),b:LK('The speaker’s term for time that has lost its value and is spent as cheap entertainment. The phrase is also the title of Svetlana Alexievich’s 2013 oral history of life after the Soviet Union; the video doesn’t mention her.','UP 主的说法，指贬了值、被当作廉价消遣用掉的时间。这个词也是 S. 阿列克谢耶维奇 2013 年那本关于苏联解体后生活的口述史的书名；视频没有提到她。'),l:[AT(31,LK('Video at 0:31','视频 0:31 处')),[LK('Wikipedia: Secondhand Time (the book)','维基百科：《二手时间》（书）'),'https://en.wikipedia.org/wiki/Secondhand_Time','wikipedia.org'],IN(LK('This page: the mechanism','本页：机制'),'#s2')]},
+ tangping:{t:LK('Lying flat','躺平'),b:LK('A phrase that spread in 2021 from an online post titled “Lying flat is justice”, which called for not buying a home or a car, not marrying, not having children and consuming little. Official media criticised it at the time; the Communist Youth League said the state takes the underlying problems seriously.','2021 年从一篇名为《躺平即是正义》的网帖流行开来，主张不买房、不买车、不结婚、不生娃、低消费。当时官媒曾发文批评；共青团表示国家高度重视“躺平”反映的深层问题。'),l:[[LK('CNA: the Youth League on lying flat','中央社：共青团谈躺平'),'https://www.cna.com.tw/news/acn/202204210223.aspx','cna.com.tw'],IN(LK('This page: other views','本页：其他看法'),'#s7')]},
+ rizi:{t:LK('“Day-to-day people”','“日子人”'),b:LK('A self-description on Chinese social media: people who say they are just getting on with daily life and have stopped chasing outside standards of success. In late 2026 “just living day to day” became one of the year’s labels. The speaker builds a whole “theory” on it.','中文社交媒体上的自我描述：只想好好过日子、不再追求外部成功标准的人。2026 年下半年，“纯过日子人”成了年度标签之一。UP 主在此基础上讲了一整套“日子人理论”。'),l:[[LK('ifeng: “just living day to day”','凤凰网：纯过日子人'),'https://news.ifeng.com/c/8w5bkGtDZgP','ifeng.com'],IN(LK('This page: the theory','本页：日子人理论'),'#s5')]},
+ bd40:{t:LK('ByteDance’s 40%','字节的 40%'),b:LK('QuestMobile puts ByteDance’s share of time spent in China’s top 50 apps at 40.1% in June 2026, up from 33.3% a year earlier, and 40.9% for five ByteDance apps in July. It is a share of the top 50 apps, not of all time online.','QuestMobile 数据：2026 年 6 月字节系在中国 Top50 App 总使用时长中占 40.1%，一年前是 33.3%；7 月字节旗下五款 App 合计占 40.9%。分母是 Top50 App，不是全部上网时间。'),l:[[LK('36Kr: 40.1% in June','36氪：6 月 40.1%'),'https://www.36kr.com/p/3923078888910208','36kr.com'],[LK('Wallstreetcn: 40.9% in July','华尔街见闻：7 月 40.9%'),'https://wallstreetcn.com/articles/3781399','wallstreetcn.com'],IN(LK('This page: detail','本页：细节'),'#s1-more')]},
+ growth:{t:LK('Where the extra hours came from','新增时长从哪来'),b:LK('QuestMobile’s autumn 2026 report found short-drama and short-video apps accounted for 111.5% of the growth in total time spent online by September 2026: they grew by more than the whole market did, while long-form video lost 1.38 billion hours.','QuestMobile 2026 秋季报告：截至 2026 年 9 月，短剧和短视频对移动互联网使用时长增长的贡献率达 111.5%，增量超过整体，长视频则流失了 13.8 亿小时。'),l:[[LK('Cailian Press: the autumn report','财联社：秋季报告'),'https://www.cls.cn/detail/2523578','cls.cn']]},
+ roi:{t:LK('Effort versus return','投入产出比'),b:LK('The speaker’s yardstick throughout. A partnership lasts, he says, only when everyone who puts something in gets a matching share; when growth runs out or the split is unfair, someone decides it isn’t worth it, while the side that gains most wants everyone to carry on.','UP 主贯穿全片的尺子。他说，合作要长久，得每一方投入都有对应的分红；增量不够或分配不均时，总有一方觉得不值得，而分得多的一方自然希望你继续做下去。'),l:[AT(180,LK('Video at 3:00','视频 3:00 处')),ORIG]},
+ grand:{t:LK('Grand narrative','宏大叙事'),b:LK('A term popularised by the philosopher Jean-François Lyotard (1979) for overarching stories that claim to explain history. In Chinese online use it usually means the big national story told from above. The speaker’s complaint is that it covers over people’s concrete hardships without solving them.','哲学家利奥塔 1979 年让这个词流行起来，指声称能解释历史的总体性大故事。在中文网络语境里，多指自上而下讲述的国家大叙事。UP 主的不满是：它覆盖了人们具体的困境，却解决不了。'),l:[[LK('Wikipedia: Metanarrative','维基百科：元叙事'),'https://en.wikipedia.org/wiki/Metanarrative','wikipedia.org'],AT(330,LK('Video at 5:30','视频 5:30 处'))]},
+ film:{t:LK('“The Doctors in White”','《白衣逆行者》'),b:LK('The video calls the film “The Most Beautiful Retrograde”; the case it describes matches “The Doctors in White”, a pandemic drama directed by Herman Yau and starring Andy Lau. First planned for August 2025, it was set for 6 November 2026, but on the day there were no screenings and no announcement of a withdrawal.','视频里说的是《最美逆行者》；它描述的情况对得上《白衣逆行者》，邱礼涛执导、刘德华主演的抗疫题材电影。原计划 2025 年 8 月上映，后定档 2026 年 11 月 6 日，但上映当天既无排片，也没有官宣撤档。'),l:[[LK('36Kr: the silent withdrawal','36氪：不官宣的撤档'),'https://www.36kr.com/p/4058359100691337','36kr.com'],AT(360,LK('Video at 6:00','视频 6:00 处'))]},
+ sjz:{t:LK('“Lecturing with values”','“上价值”'),b:LK('Slang for tacking a moral lesson or a patriotic message onto something, such as a film or a story. The speaker says people now reject it not to excuse themselves but because they are tired of it.','网络用语，指给一件事（比如电影、故事）硬加上道德说教或宏大意义。UP 主说人们现在反感它，不是为自己找借口，而是烦了。'),l:[AT(450,LK('Video at 7:30','视频 7:30 处')),ORIG]},
+ xiaogui:{t:LK('“The King of Hell is easier than his imps”','“阎王好见，小鬼难缠”'),b:LK('A Chinese saying: the top authority can be reasoned with, but the minor officials who control the details make life hard. The speaker uses it for the small holders of power in everyday work who can hold you up with procedures.','俗语：大人物好说话，管具体事的小角色反而难对付。UP 主用它形容日常工作中那些能用流程卡住你的小权力者。'),l:[AT(540,LK('Video at 9:00','视频 9:00 处')),ORIG]},
+ gou:{t:LK('“Keeping your head down”','“苟着”'),b:LK('Slang for getting by quietly and avoiding trouble rather than fighting it. The speaker says most people choose this, but some have no room to.','网络用语，指低调地熬着、躲开麻烦，而不是硬碰。UP 主说大多数人这样选，但有人连苟的空间都没有。'),l:[AT(600,LK('Video at 10:00','视频 10:00 处')),ORIG]},
+ bai:{t:LK('The Yan’an University case','延安大学的事件'),b:LK('Bai Baoguo, an associate professor who had taught piano at Yan’an University’s Lu Xun Academy of Arts for more than thirty years, died in October 2026. A letter he wrote, released by a former student with his family’s consent, criticised across-the-board quotas for industry-funded research, paper-count targets and unfair assessment. Shaanxi’s education department set up a joint investigation. The video mentions the case only briefly.','白保国，延安大学鲁迅艺术学院副教授，教钢琴三十余年，2026 年 10 月离世。他的学生经家属同意公开了他写的信，信中批评“一刀切”的横向科研经费指标、论文数量考核和考核不公。陕西省教育厅已会同有关方面成立联合调查组。视频只简短提到了这件事。'),l:[[LK('China Newsweek via ifeng','《中国新闻周刊》（凤凰网）'),'https://news.ifeng.com/c/8xpRubtDKX5','ifeng.com'],[LK('Sina: the university’s response','新浪：校方回应'),'https://news.sina.cn/gn/2026-11-04/detail-inixpvvc8165935.d.html','sina.cn']]},
+ hx:{t:LK('Industry funding quotas','横向经费指标'),b:LK('“Horizontal” research funding comes from companies rather than government grants. Some universities set targets for it per teacher and count it in contract reviews. Reports describe teachers inventing collaborations and paying in their own money to meet the target, which a piano teacher can hardly meet any other way.','“横向”科研经费指来自企业而非政府立项的经费。一些高校把它分解到每位教师，计入聘期考核。有报道称，有教师虚构合作、自掏腰包“过水”来凑指标；钢琴老师很难有别的办法完成。'),l:[[LK('Guancha: how the quotas work','观察者网：指标怎么来的'),'https://www.guancha.cn/ZhengZhi/2026_11_04_906994.shtml','guancha.cn']]},
+ clown:{t:LK('The absurd clown','荒诞的小丑'),b:LK('The speaker’s proposal for decent, rule-abiding people: besides quiet non-cooperation or full withdrawal, deliberately play the grotesque fool in public, so that the absurdity of their situation shows. He links it to the older internet term “people in it for the laughs” (lezi ren), but wants more from it than a joke.','UP 主给体面、守规矩的人的提议：除了沉默的不合作和彻底退出，还可以故意在公共场合扮演丑态百出的小丑，让处境的荒诞显露出来。他把它和早先的网络词“乐子人”联系起来，但认为不该只是玩笑。'),l:[AT(750,LK('Video at 12:30','视频 12:30 处')),IN(LK('This page: the spectrum','本页：几种回应'),'#chart6')]},
+ danger:{t:LK('“I am the danger”','“吾乃危者”'),b:LK('A line in classical-style Chinese that the speaker says he saw online: it isn’t that I am in danger; I am the danger. It mirrors Walter White’s famous line in Breaking Bad. The speaker uses it for an extreme, change-everything stance and says reform is better.','UP 主说是在网上看到的一句古文：不是我身处危险，我就是危险本身。它和美剧《绝命毒师》里沃尔特·怀特那句著名台词如出一辙。UP 主用它指一心改变一切的极端姿态，并说真不如改良。'),l:[AT(1050,LK('Video at 17:30','视频 17:30 处')),ORIG]}
+}});
+}
+</script>
+</body>
+</html>

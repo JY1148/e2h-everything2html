@@ -8,6 +8,18 @@
 // note  : {en, zh} one-line summary
 window.ARTICLES = [
   {
+    id: "secondhand-time",
+    title: { en: "Secondhand time", zh: "二手时间" },
+    path: "articles/secondhand-time/index.html",
+    topic: "economy",
+    kind: "video",
+    date: "2026-12-23",
+    note: {
+      en: "A Bilibili commentary: hours on free short dramas as “secondhand time”, lying flat as an exit, the “day-to-day people”, and the absurd clown",
+      zh: "解读 B站评论视频：刷红果是“二手时间”，躺平是一种退出，还有“日子人”和荒诞的小丑"
+    }
+  },
+  {
     id: "hallie-claude-code-practices",
     title: { en: "Every old habit moved", zh: "老规矩都搬了家" },
     path: "articles/hallie-claude-code-practices/index.html",
