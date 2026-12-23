@@ -319,7 +319,7 @@ function chart6(w){if(!w)return;const el=$('chart6');el.innerHTML='';const nar=w
 watch($('chart6'),chart6);
 
 /* mobile table labels from the visible headers */
-document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>th.innerText.replace(/\s+/g,' ').trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=hs[i]||''));});
+document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>{const e=th.querySelector('[lang=en]'),z=th.querySelector('[lang=zh]');return !e?th.textContent.trim():LANG==='en'?e.textContent:LANG==='zh'?z.textContent:e.textContent+' · '+z.textContent;});t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=hs[i]||''));});
 
 /* argument map */
 E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[

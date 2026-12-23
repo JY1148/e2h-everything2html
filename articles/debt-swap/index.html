@@ -52,7 +52,7 @@ button:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
 @media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td::before{content:attr(data-l);display:block;color:var(--mute);font-size:12px;font-weight:600}}
 /* masthead and the envelope */
 .mast{padding:44px 0 34px;border-bottom:1px solid var(--line)}
-.mast .grid{display:grid;grid-template-columns:1fr 260px;gap:30px;align-items:start}
+.mast .grid{display:grid;grid-template-columns:1fr 270px;gap:30px;align-items:start}
 .mast .by{font-size:14px;color:var(--mute);margin-bottom:16px;max-width:70ch}
 .mast h1{font-size:clamp(30px,5.2vw,52px);max-width:21ch}
 .mast p{font-size:17px}
@@ -76,15 +76,58 @@ button:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
 .three .h{font-family:"Source Serif 4","Noto Serif SC",serif;font-size:19px;line-height:1.25;margin:6px 0}
 .three .d{font-size:14px;line-height:1.5}
 @media(max-width:760px){.three{grid-template-columns:1fr}}
+
+/* ---- pilot: playbook-style frame (studied from claude.com's AI-native SDLC playbook) ----
+   header with a one-line dek and a metadata list; a numbered contents rail on the left; one reading column;
+   two-digit section numbers; every section ends with the same two blocks, "Check" and "What to watch";
+   a worked example and a before/after table up front; sources as a resource list. */
+.w,.frame{max-width:1180px}
+.mast .dek{font-size:19px;line-height:1.45;margin:16px 0 0;max-width:46ch;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:0;margin:20px 0 18px;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:720px}
+.meta div{padding:9px 18px 9px 0;margin-right:18px;font-size:13px;line-height:1.35}
+.meta dt{color:var(--mute);font-size:11.5px}.meta dd{margin:2px 0 0;font-weight:600}
+.frame{margin:0 auto;padding:0 18px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px}
+main{counter-reset:sec;min-width:0}main .w{max-width:none;padding:0}
+.toc{position:sticky;top:20px;align-self:start;padding-top:64px;font-size:13.5px;line-height:1.35}
+.toc .th{font-weight:600;font-size:13px;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:28px 1fr;padding:8px 0;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{color:var(--ink)}.toc a.on{color:var(--ink);font-weight:600}
+.toc .n{color:var(--grn);font-variant-numeric:tabular-nums;font-weight:600}
+section.n{counter-increment:sec}
+section.n h2::before{content:counter(sec,decimal-leading-zero);display:block;font:600 15px/1 "Work Sans","Noto Sans SC",sans-serif;color:var(--grn);margin-bottom:12px;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.frame{display:block}.toc{position:static;padding-top:28px}.toc ol{columns:2;column-gap:20px}.toc a{break-inside:avoid}}
+@media(max-width:520px){.toc ol{columns:1}}
+/* the two closing blocks of every section */
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.sub>div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.sub h3{font:600 15px/1.3 "Work Sans","Noto Sans SC",sans-serif;margin:0 0 8px}
+.sub ul{margin:0;padding:0;list-style:none}.sub li{font-size:14px;line-height:1.5;margin:0 0 8px}
+.st{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:99px;margin-right:6px;border:1px solid currentColor;vertical-align:1px}
+.st.ok{color:var(--grn)}.st.fix{color:var(--och)}.st.no{color:var(--mute)}
+.sub dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;line-height:1.5}
+.sub dt{font-weight:600}.sub dd{margin:0}
+@media(max-width:760px){.sub{grid-template-columns:1fr}}
+/* worked example and the before/after table */
+.ex{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg2)}
+.ex h3{font-family:"Source Serif 4","Noto Serif SC",serif;font-size:20px;font-weight:600;line-height:1.25;margin:0}
+.ex .sc{font-style:italic;color:var(--mute);font-size:13.5px;margin:4px 0 0}
+.ex .tbl{background:var(--bg);border-radius:6px}.ex .tbl td:nth-child(3){font-weight:600}
+.ex .end{font-size:14.5px;margin-top:12px}
+.shift td:nth-child(3){font-weight:600}
+.res{list-style:none;padding:0;margin:0;font-size:14.5px}.res li{padding:10px 0;border-bottom:1px solid var(--line)}
+.res a{text-decoration:none;font-weight:600}.res a:hover{text-decoration:underline}.res .u{font-size:12px;color:var(--mute);margin-top:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <header class="mast"><div class="w"><div class="grid"><div>
-  <div class="by"><span lang="en">A close reading of “Did debt resolution succeed in 2026? Why are local governments still short of money?”, a 23-minute Bilibili video from the channel Database Kira, published on 9 December 2026.</span><span lang="zh">解读 B 站 UP 主「数据库kira」2026 年 12 月 9 日发布的 23 分钟视频《2026化债成功了没？为什么地方还缺钱？普通人的苦日子才刚开始？》。</span></div>
+
   <h1><span lang="en">China’s hidden local debt has halved in two years, but the bill was moved, not paid</span><span lang="zh">地方隐性债务两年减半，但这张账单是换了地方，不是还清了</span></h1>
-  <p><span lang="en">Since late 2024 Beijing has been swapping the expensive, off-books debt of local <span class="t" data-k="lgfv">financing vehicles</span> for cheap, long, official bonds. The speaker calls it a stage-by-stage success: the fuse of a financial crisis has been partly pulled. But local governments are squeezed from both sides, the tools left all push the cost somewhere else, and that somewhere, he argues, is ordinary households: lower deposit rates, dearer water and gas, fewer jobs, and a bill posted to future taxpayers.</span><span lang="zh">从 2024 年底开始，中央把地方<span class="t" data-k="lgfv">城投</span>名下高息、不入账的债务，换成低息、长期、纳入预算的政府债券。UP 主认为这算阶段性成功：系统性金融风险的引线被拆掉了一部分。但地方两头受挤，剩下的工具都只是把成本挪到别处，而这个“别处”，在他看来就是普通人：更低的存款利率、更贵的水电气、更少的岗位，以及一张寄给未来纳税人的账单。</span></p>
+  <p class="dek"><span lang="en">A close reading of a Bilibili explainer on two years of local debt resolution: what was achieved, what it cost, and who pays.</span><span lang="zh">解读一期 B 站视频：化债两年，做成了什么，花了什么代价，最后谁来付。</span></p>
+  <dl class="meta"><div><dt><span lang="en">Source</span><span lang="zh">来源</span></dt><dd><span lang="en">Bilibili video</span><span lang="zh">B 站视频</span></dd></div><div><dt><span lang="en">Channel</span><span lang="zh">UP 主</span></dt><dd><span lang="en">Database Kira</span><span lang="zh">数据库kira</span></dd></div><div><dt><span lang="en">Published</span><span lang="zh">发布</span></dt><dd><span lang="en">9 Dec 2026</span><span lang="zh">2026-12-09</span></dd></div><div><dt><span lang="en">Length</span><span lang="zh">时长</span></dt><dd><span lang="en">23 min</span><span lang="zh">23 分钟</span></dd></div><div><dt><span lang="en">Reading time</span><span lang="zh">阅读</span></dt><dd><span lang="en">About 12 min</span><span lang="zh">约 12 分钟</span></dd></div><div><dt><span lang="en">Topic</span><span lang="zh">分类</span></dt><dd><span lang="en">Economy</span><span lang="zh">经济</span></dd></div></dl>
+
   <div id="modebar"></div>
  </div>
  <aside class="env" aria-label="The bill">
@@ -95,29 +138,40 @@ button:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
  </aside>
 </div></div></header>
 
+<div class="frame"><nav class="toc" aria-label="Contents"><div class="th"><span lang="en">Contents</span><span lang="zh">目录</span></div><ol><li><a href="#intro"><span class="n"></span><span><span lang="en">What the video argues</span><span lang="zh">视频在说什么</span></span></a></li><li><a href="#s1"><span class="n">01</span><span><span lang="en">Halved</span><span lang="zh">减半</span></span></a></li><li><a href="#s2"><span class="n">02</span><span><span lang="en">The broken loop</span><span lang="zh">循环断了</span></span></a></li><li><a href="#s3"><span class="n">03</span><span><span lang="en">Squeezed</span><span lang="zh">两头挤</span></span></a></li><li><a href="#s4"><span class="n">04</span><span><span lang="en">The toolbox</span><span lang="zh">工具箱</span></span></a></li><li><a href="#s5"><span class="n">05</span><span><span lang="en">Households</span><span lang="zh">居民</span></span></a></li><li><a href="#s6"><span class="n">06</span><span><span lang="en">Back door shut</span><span lang="zh">后门堵上</span></span></a></li><li><a href="#s7"><span class="n">07</span><span><span lang="en">Verdict</span><span lang="zh">结论</span></span></a></li><li><a href="#s8"><span class="n"></span><span><span lang="en">Other views</span><span lang="zh">另一面</span></span></a></li><li><a href="#src"><span class="n"></span><span><span lang="en">Sources</span><span lang="zh">来源</span></span></a></li></ol></nav><main>
+<section id="intro" style="border-top:0;padding-top:56px"><div class="w">
+  <h2><span lang="en">The debt was made cheaper and longer, not smaller</span><span lang="zh">债变便宜了、变长了，但没有变少</span></h2>
+  <p><span lang="en">Since late 2024 Beijing has been swapping the expensive, off-books debt of local <span class="t" data-k="lgfv">financing vehicles</span> for cheap, long, official bonds. The speaker calls it a stage-by-stage success: the fuse of a financial crisis has been partly pulled. But local governments are squeezed from both sides, the tools left all push the cost somewhere else, and that somewhere, he argues, is ordinary households: lower deposit rates, dearer water and gas, fewer jobs, and a bill posted to future taxpayers.</span><span lang="zh">从 2024 年底开始，中央把地方<span class="t" data-k="lgfv">城投</span>名下高息、不入账的债务，换成低息、长期、纳入预算的政府债券。UP 主认为这算阶段性成功：系统性金融风险的引线被拆掉了一部分。但地方两头受挤，剩下的工具都只是把成本挪到别处，而这个“别处”，在他看来就是普通人：更低的存款利率、更贵的水电气、更少的岗位，以及一张寄给未来纳税人的账单。</span></p>
+  <table class="tbl stack shift" id="shift"><thead><tr><th><span lang="en">As the speaker describes it</span><span lang="zh">按 UP 主的描述</span></th><th><span lang="en">Before the swap</span><span lang="zh">置换前</span></th><th><span lang="en">After the swap</span><span lang="zh">置换后</span></th></tr></thead><tbody><tr><td><span lang="en">Whose books</span><span lang="zh">记在谁的账上</span></td><td><span lang="en">The financing vehicle’s, off the government’s books</span><span lang="zh">城投的，不在政府账上</span></td><td><span lang="en">The province’s, inside the budget</span><span lang="zh">省级政府的，纳入预算</span></td></tr><tr><td><span lang="en">Interest</span><span lang="zh">利率</span></td><td><span lang="en">High; some non-standard deals over 10%</span><span lang="zh">高；有的非标融资超过 10%</span></td><td><span lang="en">About 2%</span><span lang="zh">2% 左右</span></td></tr><tr><td><span lang="en">Term</span><span lang="zh">期限</span></td><td><span lang="en">Short</span><span lang="zh">短</span></td><td><span lang="en">Mostly 10 years or more</span><span lang="zh">大多 10 年以上</span></td></tr><tr><td><span lang="en">Paid from</span><span lang="zh">靠什么还</span></td><td><span lang="en">Land sales and the vehicle’s own projects</span><span lang="zh">卖地收入和城投自己的项目</span></td><td><span lang="en">The provincial budget, backed in the end by the centre’s credit</span><span lang="zh">省级预算，最终由中央信用兜底</span></td></tr><tr><td><span lang="en">How it fails</span><span lang="zh">风险的样子</span></td><td><span lang="en">Sudden defaults; pass-the-parcel</span><span lang="zh">短期暴雷，击鼓传花</span></td><td><span lang="en">A slow, chronic burden spread over decades</span><span lang="zh">分摊到几十年的慢性负担</span></td></tr></tbody></table>
+  <p class="note"><span lang="en">The speaker’s framing; the figures are checked section by section below.</span><span lang="zh">UP 主的概括；具体数字在下面各节逐一核对。</span></p>
+</div></section>
+
 <div class="w e2h-argwrap"><div id="argmap"></div></div>
 
-<section id="s1"><div class="w">
+<section id="s1" class="n"><div class="w">
   <h2><span lang="en">Hidden debt has more than halved since 2023, because it was swapped into official bonds</span><span lang="zh">隐性债务比 2023 年少了一半多，因为它被换成了政府债券</span></h2>
   <p><span lang="en">The speaker starts with the scorecard. On paper, nearly half the old <span class="t" data-k="hidden">hidden debt</span> was absorbed in about two years; over a thousand financing vehicles left the government-financing list; Guangdong, Beijing, Shanghai and Xinjiang declared their hidden debt cleared. The official numbers agree: the Ministry of Finance put hidden debt at 14.3 trillion yuan at the end of 2023 and 6.5 trillion at the end of 2025, and by September 2026 the number of financing platforms was down 92% from March 2023.</span><span lang="zh">UP 主先摆成绩单：明面上，原先的<span class="t" data-k="hidden">隐性债务</span>两年左右消化了将近一半，1000 多家城投退出了融资平台，广东、北京、上海、新疆宣布隐性债务清零。官方数字也是这样：财政部口径的隐性债务，2023 年末 14.3 万亿元，2025 年末降到 6.5 万亿元；截至 2026 年 9 月末，融资平台数量比 2023 年 3 月末压降了 92%。</span></p>
   <p><span lang="en">His first point is what the word means. <span class="t" data-k="huazhai">Debt resolution</span> is not repaying debt. It turns debt that is high-interest, short and off the government’s books into debt that is low-interest, long and inside the budget. His analogy: a rich family’s child who borrowed for a string of start-ups, now hounded daily, whose elders gather every IOU into one account and lean on the costliest lenders to cut their rates.</span><span lang="zh">他的第一个要点是“化债”的意思。<span class="t" data-k="huazhai">化债</span>不等于还债，而是把高利率、短期限、不在政府账本上的债，换成低利率、长期限、纳入预算管理的债。他的比方是：富二代为创业借遍了钱，天天被讨债，家里长辈把所有欠款汇成一个账户，再让高息的债主主动降息。</span></p>
   <div class="chart" id="chart1"></div>
   <div class="legend" id="leg1"></div>
   <p class="note"><span lang="en">Data: Ministry of Finance, as reported by Securities Times and Cailian Press (November–December 2026). The 2026 bar is an industry forecast, not an official figure.</span><span lang="zh">数据：财政部，据证券时报网、财联社 2026 年 11—12 月报道。2026 年为行业机构预测，不是官方数字。</span></p>
+  <aside class="ex" id="ex1"><h3><span lang="en">Worked example: one 100-yuan debt, before and after the swap</span><span lang="zh">算一笔账：100 元债务，置换前后</span></h3><p class="sc"><span lang="en">Round numbers for illustration, not a real loan; the 2% is about what the first refinancing bonds paid.</span><span lang="zh">示意用的整数，不是真实贷款；2% 大约是第一批再融资债的利率。</span></p><table class="tbl stack" id="extbl"><thead><tr><th></th><th><span lang="en">Before</span><span lang="zh">置换前</span></th><th><span lang="en">After</span><span lang="zh">置换后</span></th></tr></thead><tbody><tr><td><span lang="en">Borrower</span><span lang="zh">借款人</span></td><td><span lang="en">Financing vehicle</span><span lang="zh">城投</span></td><td><span lang="en">Provincial government</span><span lang="zh">省级政府</span></td></tr><tr><td><span lang="en">Rate</span><span lang="zh">利率</span></td><td><span lang="en">6% a year</span><span lang="zh">年息 6%</span></td><td><span lang="en">2% a year</span><span lang="zh">年息 2%</span></td></tr><tr><td><span lang="en">Term</span><span lang="zh">期限</span></td><td><span lang="en">3 years</span><span lang="zh">3 年</span></td><td><span lang="en">10 years</span><span lang="zh">10 年</span></td></tr><tr><td><span lang="en">Interest each year</span><span lang="zh">每年利息</span></td><td><span lang="en">6 yuan</span><span lang="zh">6 元</span></td><td><span lang="en">2 yuan</span><span lang="zh">2 元</span></td></tr><tr><td><span lang="en">Owed at the end</span><span lang="zh">到期还本</span></td><td><span lang="en">100 yuan</span><span lang="zh">100 元</span></td><td><span lang="en">100 yuan</span><span lang="zh">100 元</span></td></tr><tr><td><span lang="en">On the budget</span><span lang="zh">是否入预算</span></td><td><span lang="en">No</span><span lang="zh">否</span></td><td><span lang="en">Yes</span><span lang="zh">是</span></td></tr></tbody></table><p class="end"><span lang="en">Interest falls by two-thirds and the deadline moves seven years out. The 100 yuan is still owed, now by the province.</span><span lang="zh">利息少了三分之二，还款期推后七年。那 100 元仍然要还，只是换成了省里来还。</span></p></aside>
   <details class="fold" id="s1-more"><summary><span lang="en">Detail: the 6+4+2 package, year by year</span><span lang="zh">细节：6+4+2，一年一年看</span></summary>
     <p><span lang="en">2024 was about building the framework. In November the National People’s Congress approved the <span class="t" data-k="sixfourtwo">6+4+2 package</span>, and the first <span class="t" data-k="refi">special refinancing bonds</span> went out that month at about 2%, replacing debt that in some non-standard deals cost over 10%. The Ministry of Finance estimated five years of swaps would save local governments about 600 billion yuan in interest. The central bank added a new liquidity tool, the <span class="t" data-k="repo">outright reverse repo</span>, and promised emergency loans to the hardest-hit regions if needed.</span><span lang="zh">2024 年是搭框架。11 月全国人大常委会批准了 <span class="t" data-k="sixfourtwo">6+4+2</span> 一揽子方案，当月第一批<span class="t" data-k="refi">特殊再融资债</span>就发了出去，利率大多在 2% 左右，而被替换的债务里有些非标融资超过 10%。财政部估算，五年置换下来大约能给地方省下 6000 亿元利息。央行推出了新工具<span class="t" data-k="repo">买断式逆回购</span>补充流动性，并表态必要时对重点地区提供应急流动性贷款。</span></p>
     <p><span lang="en">2025 was the year of strong medicine: about 3.6 trillion yuan of debt-related bonds, issued as fast as possible because every day of delay meant more high interest. For the first time, special bonds could be spent on clearing government arrears to companies; by the end of November over 1.2 trillion yuan owed to small firms had been paid. 2026 finished the 6-trillion quota, and 86% of new special bonds went back to building projects.</span><span lang="zh">2025 年是下猛药：化债相关债券发了约 3.6 万亿元，能发多快发多快，因为拖一天就多付一天高息。专项债第一次可以用来清偿拖欠企业的账款，到 11 月底累计清偿中小企业账款超过 1.2 万亿元。2026 年把 6 万亿额度收官，新增专项债有 86% 重新投向项目建设。</span></p>
   </details>
+  <div class="sub"><div><h3><span lang="en">Check</span><span lang="zh">核对</span></h3><ul><li><b class="st ok"><span lang="en">Confirmed</span><span lang="zh">已核实</span></b><span lang="en">The 92% fall in platforms and the 14.3 → 6.5 trillion fall in hidden debt match the State Council’s report and Ministry of Finance figures.</span><span lang="zh">融资平台压降 92%、隐性债务从 14.3 万亿降到 6.5 万亿，与国务院报告和财政部数字一致。</span></li><li><b class="st fix"><span lang="en">Corrected</span><span lang="zh">有更正</span></b><span lang="en">In 6+4+2, the part repaid on the original contracts is the 2 trillion of shantytown debt, not the 4 trillion of special bonds.</span><span lang="zh">6+4+2 中按原合同偿还的是 2 万亿元棚改隐性债务，不是 4 万亿元专项债。</span></li></ul></div><div><h3><span lang="en">What to watch</span><span lang="zh">接下来看什么</span></h3><dl><dt><span lang="en">Leading</span><span lang="zh">先行</span></dt><dd><span lang="en">Monthly issuance of special refinancing bonds; the 2027 quota announced at the March NPC.</span><span lang="zh">特殊再融资债的月度发行；3 月全国人大公布的 2027 年额度。</span></dd><dt><span lang="en">Lagging</span><span lang="zh">滞后</span></dt><dd><span lang="en">The Ministry of Finance’s year-end hidden-debt figure, and the platform count at the 30 June 2027 deadline.</span><span lang="zh">财政部年末隐性债务数字，以及 2027 年 6 月 30 日截止时的平台数量。</span></dd></dl></div></div>
 </div></section>
 
-<section id="s2"><div class="w">
+<section id="s2" class="n"><div class="w">
   <h2><span lang="en">The land-for-infrastructure loop ran for twenty years, until land stopped selling</span><span lang="zh">“卖地—城投—基建”的循环转了二十年，直到地卖不动了</span></h2>
   <p><span lang="en">Why was there so much hidden debt? For over two decades, the speaker explains, local governments sold land, put cash and land into their financing vehicles, which mortgaged the land to borrow, spent the money on infrastructure, which lifted land prices, which made the next land sale pay. As long as land kept rising, the loop paid for itself.</span><span lang="zh">为什么会有这么多隐性债务？UP 主解释：过去二十多年，地方卖地拿钱，再把钱和土地注入城投；城投拿土地抵押融资，钱投进基建；基建拉动地价，地价涨了再继续卖地。只要地价一直涨，这个循环就能一直转下去。</span></p>
   <p><span lang="en">After the property market turned in 2021, land stopped selling. Old debts came due and could only be rolled into new ones, a game of pass-the-parcel with interest piling up until someone was left holding it. The swap was Beijing’s answer.</span><span lang="zh">2021 年房地产下行后，地卖不动了。城投的旧债到期，只能借新还旧，击鼓传花，利息越滚越大，传到最后总有人接盘。债务置换就是中央开出的药方。</span></p>
   <div id="anim1"></div>
+  <div class="sub"><div><h3><span lang="en">Check</span><span lang="zh">核对</span></h3><ul><li><b class="st ok"><span lang="en">Confirmed</span><span lang="zh">已核实</span></b><span lang="en">The land-finance loop is the standard account; there are no figures in this part to check.</span><span lang="zh">“土地财政”循环是通行的解释；这一部分没有需要核对的数字。</span></li></ul></div><div><h3><span lang="en">What to watch</span><span lang="zh">接下来看什么</span></h3><ul><li><span lang="en">Covered in the sections that follow.</span><span lang="zh">见后面几节。</span></li></ul></div></div>
 </div></section>
 
-<section id="s3"><div class="w">
+<section id="s3" class="n"><div class="w">
   <h2><span lang="en">Local governments are squeezed between debts to clear and revenue that keeps shrinking</span><span lang="zh">地方两头受挤：一头要化债，一头收入在缩水</span></h2>
   <p><span lang="en">The debt still has to be serviced and the lights kept on. Every province’s 2026 budget repeats the instruction to <span class="t" data-k="tight">“live on a tight budget”</span>. In the first half of 2026, the speaker says, local general spending grew 0.6% while central spending grew 6.5%: the centre expanding, the localities shrinking. Some places froze hiring or cut year-end bonuses and allowances. Central money for schools, health insurance and pensions still rose, but poorer places struggle to deliver it.</span><span lang="zh">债要还，日常开支也不能停。2026 年每个省的预算报告里都写了<span class="t" data-k="tight">“过紧日子”</span>。UP 主说，2026 年上半年地方一般公共预算支出只增长 0.6%，中央本级支出增长 6.5%：中央在扩张，地方在收缩。有的地方冻结招聘、压缩编制，体制内也出现年终奖缩水、津补贴调减。中央在教育、医保、养老上的投入还在增加，但越是财力薄弱的地方，越难落实。</span></p>
   <p><span lang="en">The biggest hole is <span class="t" data-k="landrev">land sales</span>. They peaked at 8.7 trillion yuan in 2021 and were 4.15 trillion in 2025, the fourth straight double-digit fall. This matters beyond the books: by law a share of land income goes to education, farm irrigation, city infrastructure and affordable housing. Local governments tried to fill the gap with <span class="t" data-k="nontax">non-tax revenue</span>, leasing and selling state assets, and the speaker notes it jumped 25.4% in 2024 and then stalled. The easy fruit has been picked.</span><span lang="zh">最大的窟窿是<span class="t" data-k="landrev">土地出让收入</span>。它在 2021 年达到 8.7 万亿元的高点，2025 年是 4.15 万亿元，连续第四年两位数下跌。这不只是账面上的事：按规定，土地出让收益要计提教育资金、农田水利建设资金，城市基础设施和保障房的钱也有很大一块出自这里。地方想用<span class="t" data-k="nontax">非税收入</span>补缺口，盘活出租出售国有资产；UP 主指出，2024 年非税收入暴增 25.4%，随后就失速了。好摘的果子已经摘完了。</span></p>
@@ -126,9 +180,10 @@ button:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
   <details class="fold" id="s3-more"><summary><span lang="en">Detail: the video’s 2026 land numbers are out of date</span><span lang="zh">细节：视频里 2026 年的土地数字已经过时</span></summary>
     <p><span lang="en">The video cites a 24.4% fall in the first quarter and a full-year estimate of about 3.8 trillion. Later data are worse: January to August brought in 1.38 trillion yuan, down 28.6%. Reporters and economists attribute part of the drop to supply rules, not just weak demand: new construction land is no longer meant for commercial housing, and county-level state firms can no longer prop up land auctions.</span><span lang="zh">视频引用的是一季度下降 24.4%、全年预估 3.8 万亿元左右。后来的数据更差：1—8 月土地出让收入 1.38 万亿元，同比下降 28.6%。有记者和学者认为，一部分原因在供给端而不只是需求疲软：新增建设用地原则上不再用于经营性房地产开发，区县国企也难以再托底拍地。</span></p>
   </details>
+  <div class="sub"><div><h3><span lang="en">Check</span><span lang="zh">核对</span></h3><ul><li><b class="st ok"><span lang="en">Confirmed</span><span lang="zh">已核实</span></b><span lang="en">2025 land revenue of 4.15 trillion, down 14.7%, the fourth straight double-digit fall.</span><span lang="zh">2025 年土地出让收入 4.15 万亿元，下降 14.7%，连续第四年两位数下跌。</span></li><li><b class="st fix"><span lang="en">Corrected</span><span lang="zh">有更正</span></b><span lang="en">2026 is worse than the video says: January–August down 28.6%, against the first-quarter −24.4% it cites.</span><span lang="zh">2026 年比视频说的更差：1—8 月同比下降 28.6%，视频引用的是一季度的 −24.4%。</span></li><li><b class="st no"><span lang="en">Not checked</span><span lang="zh">未核实</span></b><span lang="en">Local spending +0.6% against central +6.5% in the first half, and Jiangxi’s office-budget cuts.</span><span lang="zh">上半年地方支出 +0.6%、中央本级 +6.5%，以及江西办公费压减的数字。</span></li></ul></div><div><h3><span lang="en">What to watch</span><span lang="zh">接下来看什么</span></h3><dl><dt><span lang="en">Leading</span><span lang="zh">先行</span></dt><dd><span lang="en">The Ministry of Finance’s monthly fiscal release (mid-month): land-use-right revenue and non-tax revenue.</span><span lang="zh">财政部每月中旬发布的财政收支：土地出让收入、非税收入。</span></dd><dt><span lang="en">Lagging</span><span lang="zh">滞后</span></dt><dd><span lang="en">Provincial budget reports each March: last year’s land revenue and this year’s target.</span><span lang="zh">每年 3 月各省预算报告：上年土地收入和当年目标。</span></dd></dl></div></div>
 </div></section>
 
-<section id="s4"><div class="w">
+<section id="s4" class="n"><div class="w">
   <h2><span lang="en">Every tool still in the box either buys time or borrows the centre’s credit, and both pass the cost on</span><span lang="zh">工具箱里剩下的每一样，要么是拿时间换空间，要么是借中央的信用，代价都会往下传</span></h2>
   <p><span lang="en">The speaker lays out what is left. None is free, and the costs, he says, all travel downwards.</span><span lang="zh">UP 主把剩下的工具摊开来看。没有一样是免费的，代价最终都会往下传。</span></p>
   <table class="tbl stack" id="tools">
@@ -143,34 +198,35 @@ button:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
   </table>
   <p><span lang="en">His summary: every tool is a variant of two moves. One trades time for room, stretching short-term pain into a chronic burden. The other puts the centre’s credit behind local debt, turning a local problem into a national one. Neither makes the debt smaller; it just finds a borrower with a better credit rating.</span><span lang="zh">他的总结：所有工具本质上都是两种操作的变体。一种是用时间换空间，把短期的痛苦拉长成慢性负担；另一种是用中央信用给地方债务兜底，把地方的问题升格成全国的问题。债并没有变少，只是换了一个信用更好的人来背。</span></p>
   <p class="note"><span lang="en">Figures as given in the video; we have not checked the quota and special-bond estimates.</span><span lang="zh">数字为视频所述；债务限额和特别国债的估计我们未核实。</span></p>
+  <div class="sub"><div><h3><span lang="en">Check</span><span lang="zh">核对</span></h3><ul><li><b class="st ok"><span lang="en">Confirmed</span><span lang="zh">已核实</span></b><span lang="en">The 3% deficit line is a convention from the EU’s Maastricht rules, not a hard limit.</span><span lang="zh">3% 赤字线来自欧盟马斯特里赫特条约的惯例，不是硬约束。</span></li><li><b class="st no"><span lang="en">Not checked</span><span lang="zh">未核实</span></b><span lang="en">The 600-billion unused quota, the 39 trillion of interest-bearing vehicle debt, and the 1-trillion-a-year room for special treasury bonds.</span><span lang="zh">6000 亿元剩余限额、39 万亿元城投有息债务、每年 1 万亿元特别国债空间。</span></li></ul></div><div><h3><span lang="en">What to watch</span><span lang="zh">接下来看什么</span></h3><dl><dt><span lang="en">Leading</span><span lang="zh">先行</span></dt><dd><span lang="en">The wording of December’s Central Economic Work Conference on deficits and special bonds.</span><span lang="zh">12 月中央经济工作会议关于赤字和特别国债的表述。</span></dd><dt><span lang="en">Lagging</span><span lang="zh">滞后</span></dt><dd><span lang="en">The deficit ratio, special-bond quota and ultra-long special treasury bonds in the March 2027 budget.</span><span lang="zh">2027 年 3 月预算中的赤字率、专项债额度和超长期特别国债规模。</span></dd></dl></div></div>
 </div></section>
 
-<section id="s5"><div class="w">
+<section id="s5" class="n"><div class="w">
   <h2><span lang="en">Households are saving hard and repaying loans, and consumption has stalled</span><span lang="zh">居民拼命存钱、拼命还贷，消费起不来</span></h2>
   <p><span lang="en">This is where, the speaker says, the bill reaches people. In the first ten months of 2026, household deposits rose by 8.47 trillion yuan while household loans fell by 1.46 trillion. In the first half, household loans shrank for the first half-year since records began. People are rolling over maturing deposits at lower rates rather than spending them: for today’s <span class="t" data-k="rizi">“day-to-day people”</span>, he says, safety matters more than yield.</span><span lang="zh">UP 主说，账单就是在这里落到人身上的。2026 年前 10 个月，住户存款增加 8.47 万亿元，住户贷款减少 1.46 万亿元；上半年住户贷款净减少，是有统计以来的第一次。到期的存款面对更低的利率，大多数人还是接着存，而不是拿出来花：对现在的<span class="t" data-k="rizi">日子人</span>来说，安全感比收益率更重要。</span></p>
   <div class="chart" id="chart5"></div>
   <div class="legend" id="leg5"></div>
   <p class="note"><span lang="en">Data: People’s Bank of China, changes in household deposits and loans, January to October of each year, as reported by Xinhua, Yicai and Hexun (November 2026). The 2025 deposit figure is worked back from the reported 2.92-trillion shortfall.</span><span lang="zh">数据：中国人民银行，住户存款和住户贷款的增量，各年 1—10 月，据新华社、第一财经、和讯 2026 年 11 月报道。2025 年存款数按报道的“同比少增 2.92 万亿元”倒推。</span></p>
   <p><span lang="en">He names it a <span class="t" data-k="bsr">balance-sheet recession</span>: government, households and companies all braking at once. Retail sales grew 1.1% in January to August and fell in May for the first month since 2022; incomes grew faster than spending. Young people face the worst of it. Youth unemployment hit 18.9% in August as a record 12.7 million graduates arrived, just as construction, state-firm and civil-service jobs shrink with the financing vehicles. Small firms at the end of the payment chain wait longest for their money, and utility prices are rising: gas in more than 130 cities and counties in 2024, water in Guangzhou by 25–30%.</span><span lang="zh">他把这叫作<span class="t" data-k="bsr">资产负债表衰退</span>：政府、居民、企业三个部门同时踩刹车。2026 年 1—8 月社会消费品零售总额只增长 1.1%，5 月单月是 2022 年以来第一次负增长；收入比消费涨得快。年轻人首当其冲：8 月青年失业率升到 18.9%，1270 万应届生进入市场，正好赶上城投收缩带来的基建、国企、编制岗位减少。处在债务链末端的中小企业回款最难；公共服务也在涨价：2024 年超过 130 个城市和县调整了居民燃气价格，广州居民水价涨了 25% 到 30%。</span></p>
-  <details class="fold" id="s5-more"><summary><span lang="en">Detail: two small corrections</span><span lang="zh">细节：两处小更正</span></summary>
-    <p><span lang="en">The video gives household leverage as 61.4% in the first quarter of 2024; the National Institution for Finance and Development puts that peak at 62.3%, falling to 56.4% in the third quarter of 2026. It also says youth unemployment was 15.6% in May; the low point this year was 14.9% in June, before July’s 17.9% and August’s 18.9%. Neither changes the argument.</span><span lang="zh">视频说居民杠杆率 2024 年一季度为 61.4%；国家金融与发展实验室的数据是 62.3%，2026 年三季度降至 56.4%。视频还说 5 月青年失业率 15.6%；今年的低点是 6 月的 14.9%，之后 7 月 17.9%、8 月 18.9%。两处都不影响论证。</span></p>
-  </details>
+  <div class="sub"><div><h3><span lang="en">Check</span><span lang="zh">核对</span></h3><ul><li><b class="st ok"><span lang="en">Confirmed</span><span lang="zh">已核实</span></b><span lang="en">Deposits +8.47 and loans −1.46 trillion in January–October; the first half-year fall in household loans; retail sales +1.1% in January–August, May −0.6%; youth unemployment 18.9% in August.</span><span lang="zh">1—10 月存款 +8.47 万亿、贷款 −1.46 万亿；上半年住户贷款首次净减少；1—8 月社零 +1.1%、5 月 −0.6%；8 月青年失业率 18.9%。</span></li><li><b class="st fix"><span lang="en">Corrected</span><span lang="zh">有更正</span></b><span lang="en">Household leverage peaked at 62.3%, not 61.4%; this year’s youth-unemployment low was 14.9% in June, not 15.6% in May. Neither changes the argument.</span><span lang="zh">居民杠杆率高点是 62.3%，不是 61.4%；今年青年失业率低点是 6 月的 14.9%，不是 5 月的 15.6%。都不影响论证。</span></li></ul></div><div><h3><span lang="en">What to watch</span><span lang="zh">接下来看什么</span></h3><dl><dt><span lang="en">Leading</span><span lang="zh">先行</span></dt><dd><span lang="en">The central bank’s monthly household loans (mid-month); whether medium-term loans turn positive.</span><span lang="zh">央行每月中旬公布的住户贷款；中长期贷款能否转正。</span></dd><dt><span lang="en">Lagging</span><span lang="zh">滞后</span></dt><dd><span lang="en">The quarterly household leverage ratio; full-year retail sales and the 2027 graduate season.</span><span lang="zh">季度居民杠杆率；全年社零，以及 2027 年毕业季。</span></dd></dl></div></div>
 </div></section>
 
-<section id="s6"><div class="w">
+<section id="s6" class="n"><div class="w">
   <h2><span lang="en">Underneath the accounting, Beijing is closing the last back door to local borrowing</span><span lang="zh">账面之下，是中央在堵上地方举债的最后一道后门</span></h2>
   <p><span lang="en">The speaker’s deeper point: this is a reallocation of power between centre and provinces. Before 2015 local governments could not borrow directly, but their financing vehicles could, a shadow wallet outside budgets and quotas. Under <span class="t" data-k="doc150">Document No. 150</span>, every vehicle must stop financing for government by June 2027. He calls it the third big restructuring, after the <span class="t" data-k="fenshui">1994 tax-sharing reform</span> and the 2015 budget law.</span><span lang="zh">UP 主更深一层的意思：这是中央和地方之间的一次权力重组。2015 年以前，预算法不允许地方政府直接举债，但城投可以：一个不走预算、不受额度管控的影子钱包。按照 <span class="t" data-k="doc150">150 号文</span>，2027 年 6 月前所有融资平台都要退出政府融资职能。他把这称为第三次大的权力重构，前两次是 <span class="t" data-k="fenshui">1994 年分税制</span>和 2015 年新预算法。</span></p>
   <p><span lang="en">The contradiction is structural. Local governments do about 85% of all public spending, on schools, hospitals, social security and infrastructure, but collect only about 55% of the revenue. The gap was filled by central transfers, and the rest by the vehicles and land. Both of those are now closing. The back door is shut, he asks, but how far has the front door opened? Moving part of the <span class="t" data-k="xfs">consumption tax</span> to local governments has been discussed for years and moves slowly.</span><span lang="zh">矛盾是结构性的：地方承担了全国约 85% 的财政支出，教育、医疗、社保、基建都在里面，一般公共预算收入却只占全国 55% 左右。缺口一部分靠中央转移支付，剩下的过去基本靠城投和卖地。现在这两条路都在收窄。他问：后门堵上了，前门开了多少？<span class="t" data-k="xfs">消费税下划</span>已经讨论了好几年，进展一直不快。</span></p>
   <div class="chart" id="chart6"></div>
   <p class="note"><span lang="en">Data: Ministry of Finance, final accounts for 2025 (spending share as published; revenue share is local own revenue of 12.21 trillion over national revenue of 21.60 trillion).</span><span lang="zh">数据：财政部 2025 年预算执行报告（支出占比为公布数；收入占比为地方本级收入 12.21 万亿元除以全国收入 21.60 万亿元）。</span></p>
   <p><span lang="en">What replaces the old model? Water, buses and heating move from government-set to cost-based prices; state assets are leased out. The speaker calls it a shift from an investment-type government to a rent-collecting one, and doubts it lasts: non-tax income went from boom to stall in two years. He also asks whether the vehicles’ transformation is real. A ratings agency found that firms which left the list still hold over 30% of their assets in city construction and still lean on subsidies; some, he says, just changed the sign on the door.</span><span lang="zh">旧模式之后是什么？供水、公交、供暖从政府定价转向成本定价，国有资产出让经营权。UP 主说，这是从“投资型政府”变成“收租型政府”，但他怀疑撑不久：非税收入从暴涨到失速只用了两年。他也追问城投转型是真是假：评级机构发现，已退平台的发债企业，城建类资产占比仍超过 30%，对政府补助依赖仍高；有的只是把城投的牌子换成了产投。</span></p>
+  <div class="sub"><div><h3><span lang="en">Check</span><span lang="zh">核对</span></h3><ul><li><b class="st ok"><span lang="en">Confirmed</span><span lang="zh">已核实</span></b><span lang="en">Local governments did 85% of spending in 2025; their own revenue was about 56% of the national total. Document No. 150 sets the June 2027 exit deadline.</span><span lang="zh">2025 年地方支出占全国 85%，本级收入约占 56%。150 号文规定 2027 年 6 月为退出期限。</span></li><li><b class="st ok"><span lang="en">Confirmed</span><span lang="zh">已核实</span></b><span lang="en">The finding that exited firms still hold over 30% of assets in city construction is from Lianhe Ratings.</span><span lang="zh">已退平台企业城建类资产占比仍超 30%，出自联合资信的报告。</span></li></ul></div><div><h3><span lang="en">What to watch</span><span lang="zh">接下来看什么</span></h3><dl><dt><span lang="en">Leading</span><span lang="zh">先行</span></dt><dd><span lang="en">Any pilot moving part of the consumption tax to local governments.</span><span lang="zh">消费税下划地方的试点动向。</span></dd><dt><span lang="en">Lagging</span><span lang="zh">滞后</span></dt><dd><span lang="en">Whether exited firms repay the roughly 2.4 trillion of vehicle bonds due in 2027 on their own.</span><span lang="zh">2027 年约 2.4 万亿元城投到期债务，退平台企业能否自己还上。</span></dd></dl></div></div>
 </div></section>
 
-<section id="s7"><div class="w">
+<section id="s7" class="n"><div class="w">
   <h2><span lang="en">His verdict: a success on the numbers, a bill in another form, and three costs that will last</span><span lang="zh">他的结论：数字上是成功，实质上账单换了形式，有三件事会持续</span></h2>
   <p><span lang="en">On the numbers, the speaker counts it a stage-by-stage success, and says the achievement is real. In substance, the bill has changed form: from the vehicles’ books to the government’s, from high interest to low, from sudden defaults to a slow chronic burden that becomes everyone’s problem. The root mismatch between local duties and local money is untouched, and the cost falls unevenly: rich provinces have cleared their debt, poor ones are still gnawing at the bone, and low-income households feel every price rise most. For ordinary people, he expects three things to continue.</span><span lang="zh">看数字，UP 主认为可以算阶段性成功，这个成绩不是假的。看实质，账单只是换了形式：从城投的账本搬到政府的账本，从高息变成低息，从短期暴雷变成长期的慢性负担，慢慢变成所有人的问题。地方事权和财权不匹配的根源没变，成本分配也不均匀：发达地区已经清零，欠发达地区还在啃硬骨头，低收入群体对涨价的感受最强。对普通人，他认为有三件事大概率会持续。</span></p>
   <div class="three" id="three"></div>
   <p><span lang="en">His advice: don’t add leverage, protect your cash flow, and when choosing a city or a public-sector job, glance at the local government’s finances. He calls 2027 to 2030 the last window before the next cycle.</span><span lang="zh">他的建议：不加杠杆，保住现金流；考编或换城市时，顺便看一眼当地的财政状况。他把 2027 到 2030 年称为下一轮周期开始前的最后窗口期。</span></p>
+  <div class="sub"><div><h3><span lang="en">Check</span><span lang="zh">核对</span></h3><ul><li><b class="st ok"><span lang="en">Confirmed</span><span lang="zh">已核实</span></b><span lang="en">The three expectations are the speaker’s forecasts, not data; the bond terms behind the third are as described.</span><span lang="zh">三件事是 UP 主的预判，不是数据；第三条所依据的债券期限属实。</span></li></ul></div><div><h3><span lang="en">What to watch</span><span lang="zh">接下来看什么</span></h3><dl><dt><span lang="en">Leading</span><span lang="zh">先行</span></dt><dd><span lang="en">Banks’ deposit-rate cuts; utility price hearings in your city.</span><span lang="zh">银行下调存款利率；所在城市的水电气价格听证。</span></dd><dt><span lang="en">Lagging</span><span lang="zh">滞后</span></dt><dd><span lang="en">Your city’s fiscal report: land revenue, transfer dependence and debt ratio.</span><span lang="zh">所在城市的财政报告：土地收入、转移支付依赖度、债务率。</span></dd></dl></div></div>
 </div></section>
 
 <section id="s8"><div class="w">
@@ -190,29 +246,31 @@ button:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
 
 <section id="src"><div class="w">
   <h2 style="font-size:24px"><span lang="en">Sources</span><span lang="zh">来源</span></h2>
-  <ol style="font-size:14px;padding-left:20px">
-    <li><a href="https://www.bilibili.com/video/BV1EyCizcE9B/">Database Kira (Bilibili), video BV1EyCizcE9B, 9 December 2026</a></li>
-    <li><a href="https://wap.stockstar.com/detail/IG2026112600029669">Securities Times: hidden debt 14.3, 10.5 and 6.5 trillion; the exit deadline (November 2026)</a></li>
-    <li><a href="https://www.cls.cn/detail/2552458">Cailian Press: platforms down 92%, 2027 maturities, the 3-trillion estimate (December 2026)</a></li>
-    <li><a href="https://www.peopleapp.com/column/30053482345-500007770211">People’s Daily: the State Council’s financial work report to the NPC (November 2026)</a></li>
-    <li><a href="https://www.yicai.com/news/103454353.html">Yicai: seven months to the exit deadline (November 2026)</a></li>
-    <li><a href="https://m.jiemian.com/article/15302864.html">Jiemian: leaving the list is not the same as transforming (2026)</a></li>
-    <li><a href="https://www.cls.cn/detail/2277126">Cailian Press: 2025 land revenue 4.15 trillion, down 14.7%</a></li>
-    <li><a href="https://cj.sina.com.cn/articles/view/1641561812/61d83ed400101e9om">Economic Observer via Sina: land revenue down 28.6% in January–August 2026</a></li>
-    <li><a href="https://www.gov.cn/yaowen/liebiao/202603/content_7061020.htm">Ministry of Finance: 2025 budget execution report (local spending 85%)</a></li>
-    <li><a href="https://www.cls.cn/detail/2500448">Cailian Press: the H1 2026 fiscal policy report</a></li>
-    <li><a href="https://finance.people.com.cn/n1/2026/1113/c1004-40833560.html">Xinhua via People’s Daily: January–October 2026 loans and deposits</a></li>
-    <li><a href="https://news.10jqka.com.cn/20261119/c682011675.shtml">Hexun: household deposits up 8.47 trillion, loans down 1.46 trillion; leverage 56.4%</a></li>
-    <li><a href="https://www.yicai.com/news/103441049.html">Yicai: deposits migration slows (November 2026)</a></li>
-    <li><a href="https://www.36kr.com/p/3899499146823301">Caijing via 36Kr: the first half-year fall in household loans (July 2026)</a></li>
-    <li><a href="https://www.stats.gov.cn/sj/zxfbhjd/202609/t20260915_1965311.html">National Bureau of Statistics: retail sales, January–August 2026</a></li>
-    <li><a href="https://www.stats.gov.cn/sj/zxfb/./202606/t20260616_1963949.html">National Bureau of Statistics: retail sales, May 2026</a></li>
-    <li><a href="https://tradingeconomics.com/china/youth-unemployment-rate/news/584561">Trading Economics: youth unemployment 18.9% in August 2026</a></li>
-    <li><a href="https://money.udn.com/money/story/5603/9701691">United Daily News: 17.9% in July; 12.7 million graduates</a></li>
-    <li><a href="https://www.jiemian.com/article/14080302.html">Jiemian: Pan Gongsheng on platform debt (March 2026)</a></li>
+  <ol class="res">
+    <li><a href="https://www.bilibili.com/video/BV1EyCizcE9B/">Database Kira (Bilibili), video BV1EyCizcE9B, 9 December 2026</a><div class="u">bilibili.com</div></li>
+    <li><a href="https://wap.stockstar.com/detail/IG2026112600029669">Securities Times: hidden debt 14.3, 10.5 and 6.5 trillion; the exit deadline (November 2026)</a><div class="u">stockstar.com</div></li>
+    <li><a href="https://www.cls.cn/detail/2552458">Cailian Press: platforms down 92%, 2027 maturities, the 3-trillion estimate (December 2026)</a><div class="u">cls.cn</div></li>
+    <li><a href="https://www.peopleapp.com/column/30053482345-500007770211">People’s Daily: the State Council’s financial work report to the NPC (November 2026)</a><div class="u">peopleapp.com</div></li>
+    <li><a href="https://www.yicai.com/news/103454353.html">Yicai: seven months to the exit deadline (November 2026)</a><div class="u">yicai.com</div></li>
+    <li><a href="https://m.jiemian.com/article/15302864.html">Jiemian: leaving the list is not the same as transforming (2026)</a><div class="u">jiemian.com</div></li>
+    <li><a href="https://www.cls.cn/detail/2277126">Cailian Press: 2025 land revenue 4.15 trillion, down 14.7%</a><div class="u">cls.cn</div></li>
+    <li><a href="https://cj.sina.com.cn/articles/view/1641561812/61d83ed400101e9om">Economic Observer via Sina: land revenue down 28.6% in January–August 2026</a><div class="u">sina.com.cn</div></li>
+    <li><a href="https://www.gov.cn/yaowen/liebiao/202603/content_7061020.htm">Ministry of Finance: 2025 budget execution report (local spending 85%)</a><div class="u">gov.cn</div></li>
+    <li><a href="https://www.cls.cn/detail/2500448">Cailian Press: the H1 2026 fiscal policy report</a><div class="u">cls.cn</div></li>
+    <li><a href="https://finance.people.com.cn/n1/2026/1113/c1004-40833560.html">Xinhua via People’s Daily: January–October 2026 loans and deposits</a><div class="u">people.com.cn</div></li>
+    <li><a href="https://news.10jqka.com.cn/20261119/c682011675.shtml">Hexun: household deposits up 8.47 trillion, loans down 1.46 trillion; leverage 56.4%</a><div class="u">10jqka.com.cn</div></li>
+    <li><a href="https://www.yicai.com/news/103441049.html">Yicai: deposits migration slows (November 2026)</a><div class="u">yicai.com</div></li>
+    <li><a href="https://www.36kr.com/p/3899499146823301">Caijing via 36Kr: the first half-year fall in household loans (July 2026)</a><div class="u">36kr.com</div></li>
+    <li><a href="https://www.stats.gov.cn/sj/zxfbhjd/202609/t20260915_1965311.html">National Bureau of Statistics: retail sales, January–August 2026</a><div class="u">stats.gov.cn</div></li>
+    <li><a href="https://www.stats.gov.cn/sj/zxfb/./202606/t20260616_1963949.html">National Bureau of Statistics: retail sales, May 2026</a><div class="u">stats.gov.cn</div></li>
+    <li><a href="https://tradingeconomics.com/china/youth-unemployment-rate/news/584561">Trading Economics: youth unemployment 18.9% in August 2026</a><div class="u">tradingeconomics.com</div></li>
+    <li><a href="https://money.udn.com/money/story/5603/9701691">United Daily News: 17.9% in July; 12.7 million graduates</a><div class="u">money.udn.com</div></li>
+    <li><a href="https://www.jiemian.com/article/14080302.html">Jiemian: Pan Gongsheng on platform debt (March 2026)</a><div class="u">jiemian.com</div></li>
   </ol>
   <p class="small"><span lang="en">This page is our commentary, not a translation of the video. We worked from Bilibili’s full AI-generated Chinese subtitles for the video (706 lines, 0:00 to 22:59 of 23:01, no gaps), checked for completeness; obvious speech-recognition errors were corrected when reading. Charts are drawn from the official data named under each one; the animation is a diagram of the argument, not data.</span><span lang="zh">本页为解读，不是视频的翻译。我们依据的是 B 站为该视频生成的完整 AI 中文字幕（706 句，覆盖 0:00 至 22:59，视频总长 23:01，中间无断档），已核对完整性；阅读时纠正了明显的语音识别错误。各图数据出处见图下说明；动画是论点示意图，不是数据。</span></p>
 </div></section>
+
+</main></div>
 
 <script src="../../lib/d3-7.9.0.min.js"></script>
 <script src="../../articles.js"></script>
@@ -285,7 +343,7 @@ const HH=[{y:'2025',dep:11.39,loan:0.74},{y:'2026',dep:8.47,loan:-1.46}];
 function chart5(w){if(!w)return;const el=$('chart5');el.innerHTML='';const nar=w<640,rh=nar?96:78,top=16,h=HH.length*rh+top+34,lw=nar?0:150;
  const svg=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${w} ${h}`).attr('role','img').attr('aria-label',L('January to October: in 2025 household deposits rose 11.39 trillion and loans 0.74 trillion; in 2026 deposits rose 8.47 trillion and loans fell 1.46 trillion.','1—10 月：2025 年住户存款增加 11.39 万亿元、贷款增加 0.74 万亿元；2026 年存款增加 8.47 万亿元、贷款减少 1.46 万亿元。'));
  const x=d3.scaleLinear([-2,12],[lw,w-(nar?40:90)]);
- svg.append('g').attr('class','ax').attr('transform',`translate(0,${h-22})`).call(d3.axisBottom(x).tickValues(nar?[-2,0,4,8,12]:[-2,0,2,4,6,8,10,12]).tickFormat(v=>v).tickSizeOuter(0));
+ svg.append('g').attr('class','ax').attr('transform',`translate(0,${h-22})`).call(d3.axisBottom(x).tickValues(nar?[0,4,8,12]:[-2,0,2,4,6,8,10,12]).tickFormat(v=>v).tickSizeOuter(0));
  svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',top-4).attr('y2',h-22).style('stroke','var(--mute)');
  svg.append('text').attr('x',w-(nar?40:90)).attr('y',h-28).attr('text-anchor','end').attr('font-size',11).style('fill','var(--mute)').text(L('trillion yuan, change Jan–Oct','万亿元，1—10 月增量'));
  HH.forEach((r,i)=>{const y0=top+i*rh,bh=nar?20:22,ly=nar?y0+12:y0+bh+2;
@@ -330,8 +388,14 @@ function drawThree(){const el=$('three');el.innerHTML='';const c=d3.select(el).s
  E2H.bind(c,d=>`<b>${TB(d.n)}</b><br>${TB(d.d)}`,{links:d=>[ATm(d.t),ORIG]});}
 drawThree();
 
+
+/* contents rail: mark the section in view */
+{const links=[...document.querySelectorAll('.toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);if(a)a.classList.add('on');}}),{rootMargin:'-30% 0px -60% 0px'});
+ map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});}
+
 /* mobile table labels from the visible headers */
-document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>th.innerText.replace(/\s+/g,' ').trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=hs[i]||''));});
+document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>{const e=th.querySelector('[lang=en]'),z=th.querySelector('[lang=zh]');return !e?th.textContent.trim():LANG==='en'?e.textContent:LANG==='zh'?z.textContent:e.textContent+' · '+z.textContent;});t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=hs[i]||''));});
 
 /* argument map */
 E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
