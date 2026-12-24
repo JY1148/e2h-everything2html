@@ -28,10 +28,9 @@ html[data-lang=bi] .go [lang=zh],html[data-lang=bi] .lab [lang=zh]{display:inlin
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .w{max-width:1100px;margin:0 auto;padding:0 20px}
-.fx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 380px at 10% -8%,rgba(142,162,255,.16),transparent 70%),radial-gradient(520px 360px at 95% 0%,rgba(255,210,31,.10),transparent 70%)}
 
 .top{display:flex;align-items:center;gap:12px;height:68px;padding-right:110px}
-.logo{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#8ea2ff,#ffd21f 55%,#ff7a59);color:#0d0c11;font:700 14px/1 Inter,sans-serif;flex:none}
+.logo{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--bg);font:700 14px/1 Inter,sans-serif;flex:none}
 .word{font-weight:600}.word small{color:var(--mute);font-weight:400;font-size:14px}
 h1{font-family:"Instrument Serif","Noto Serif SC",serif;font-weight:400;font-size:clamp(28px,4.2vw,44px);line-height:1.1;margin:10px 0 4px;letter-spacing:-.01em}
 html[data-lang=zh] h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(24px,3.6vw,38px)}
@@ -42,6 +41,12 @@ html[data-lang=zh] h1{font-family:"Noto Serif SC",serif;font-weight:900;font-siz
 .tile{--tc:#ffd21f;position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 16px;text-align:left;padding:18px 20px;border-radius:18px;
  background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s}
 .tile:hover,.tile:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--tc) 55%,transparent)}
+/* shine: one 115° highlight sweeps across on hover or focus, then is gone */
+.tile::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(115deg,transparent 38%,color-mix(in srgb,var(--tc) 22%,rgba(255,255,255,.14)) 50%,transparent 62%);transform:translateX(-110%)}
+.tile:hover::after,.tile:focus-visible::after{transform:translateX(110%);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+/* press: squeeze, then spring back past full size */
+.tile{transition:transform .42s cubic-bezier(.34,1.56,.64,1),border-color .2s}
+.tile:active{transform:scale(.97);transition-duration:.08s}
 .tile:focus-visible{outline:2px solid var(--tc);outline-offset:2px}
 .tile .n{grid-row:span 2;font:400 64px/.85 "Instrument Serif",serif;color:var(--tc)}
 .tile .nm{font-size:17px;font-weight:700;line-height:1.25}
@@ -66,14 +71,24 @@ html[data-lang=zh] h1{font-family:"Noto Serif SC",serif;font-weight:900;font-siz
 .go{font-size:14px;font-weight:600;color:var(--tc);white-space:nowrap}
 @media(max-width:600px){.row{grid-template-columns:36px 1fr;padding:14px 2px}.ic{width:36px;height:36px}.go{display:none}.row h3{font-size:16.5px}}
 
+/* hero: words rise out of a mask one by one; the lead and tiles follow */
+.hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em .1em;margin-bottom:-.1em}
+.hi{display:inline-block}
+.pre .hi{transform:translateY(108%)}
+.pre .lead,.pre .ov .tile{opacity:0;transform:translateY(10px)}
+.rev .hi{transform:none;transition:transform .75s cubic-bezier(.2,.85,.25,1) calc(var(--i)*65ms)}
+.rev .lead{opacity:1;transform:none;transition:opacity .5s ease var(--d0),transform .6s cubic-bezier(.2,.85,.25,1) var(--d0)}
+.rev .ov .tile{opacity:1;transform:none;transition:opacity .45s ease calc(var(--d0) + 120ms + var(--j)*60ms),transform .6s cubic-bezier(.34,1.4,.64,1) calc(var(--d0) + 120ms + var(--j)*60ms),border-color .2s}
+/* rows: a spring cascade when a section first scrolls into view */
+.topic.st .row{opacity:0;transform:translateY(14px)}
+.topic.st.in .row{opacity:1;transform:none;transition:opacity .45s ease calc(var(--i)*45ms),transform .62s cubic-bezier(.34,1.4,.64,1) calc(var(--i)*45ms),background .2s}
 footer{margin-top:64px;padding:26px 0 44px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
 footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.tile::after{display:none}}
 </style>
 </head>
 <body>
-<div class="fx"></div>
 <header class="w">
   <div class="top"><span class="logo">e2h</span><span class="word">e2h <small>· everything2html</small></span></div>
   <h1><span lang="en">Read it closely, then play with it.</span><span lang="zh">细读一遍，再动手玩一遍。</span></h1>
@@ -121,6 +136,24 @@ if (!window.__e2hRouted) {
         <span class="go">${tb(LK('Read', '阅读'))}</span></a>`; }).join('')}
     </section>`).join('');
   window.E2H && E2H.fab({});
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    /* hero reveal: split each language's headline into words (Chinese by word segmenter) and mask them */
+    const hd = document.querySelector('header'), h1 = hd.querySelector('h1');
+    const seg = (txt, zh) => zh && window.Intl && Intl.Segmenter ? [...new Intl.Segmenter('zh', {granularity: 'word'}).segment(txt)].map(x => x.segment) : txt.split(/(\s+)/);
+    let i = 0;
+    h1.querySelectorAll('[lang]').forEach(sp => { const zh = sp.getAttribute('lang') === 'zh'; i = 0;
+      sp.innerHTML = seg(sp.textContent, zh).map(w => /^\s+$/.test(w) ? w : `<span class="hw"><span class="hi" style="--i:${i++}">${esc(w)}</span></span>`).join(''); });
+    const n = Math.max(...[...h1.querySelectorAll('[lang]')].map(sp => sp.querySelectorAll('.hi').length));
+    hd.style.setProperty('--d0', (n * 65 + 250) + 'ms');
+    hd.querySelectorAll('.ov .tile').forEach((t, j) => t.style.setProperty('--j', j));
+    hd.classList.add('pre'); requestAnimationFrame(() => requestAnimationFrame(() => { hd.classList.replace('pre', 'rev');
+      setTimeout(() => hd.classList.remove('rev'), n * 65 + 250 + 120 + hd.querySelectorAll('.ov .tile').length * 60 + 700); }));
+    /* row cascade per section, once */
+    const done = sec => setTimeout(() => sec.classList.remove('st', 'in'), sec.querySelectorAll('.row').length * 45 + 700);
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); done(e.target); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+    document.querySelectorAll('.topic').forEach(sec => { sec.querySelectorAll('.row').forEach((r, k) => r.style.setProperty('--i', k));
+      const b = sec.getBoundingClientRect(); if (b.top < innerHeight) { sec.classList.add('st'); requestAnimationFrame(() => requestAnimationFrame(() => { sec.classList.add('in'); done(sec); })); } else { sec.classList.add('st'); io.observe(sec); } });
+  }
 }
 }
 </script>
