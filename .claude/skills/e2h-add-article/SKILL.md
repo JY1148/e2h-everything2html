@@ -375,9 +375,10 @@ Rules for script text:
 1. **Make the page.** Copy `templates/article.html` to `articles/<id>/index.html`.
    - Use an `id` of lowercase letters, digits and hyphens.
    - Replace `ARTICLE-ID` in `E2H.init`.
+1b. **Make the head image** `articles/<id>/head.svg`: an original flat illustration of the article's central image, in the page's own palette, 1200×800, no text (it must work in en, zh and bi). Keep what matters inside the middle 1200×600 band: the article shows it at 2:1 under the floating buttons, the home page crops it to 3:2 as the card image. The shared layer inserts it at the top of the header; you don't add markup. No photos of real people, no copied artwork or logos.
 2. **Register it** at the top of `articles.js`:
    ```js
-   { id: "<id>", title: { en: "…", zh: "…" }, path: "articles/<id>/index.html", date: "YYYY-MM-DD",
+   { id: "<id>", image: "articles/<id>/head.svg", title: { en: "…", zh: "…" }, path: "articles/<id>/index.html", date: "YYYY-MM-DD",
      topic: "<a TOPICS key>", kind: "essay|podcast|video|paper|talk",
      note: { en: "one line", zh: "一句话" } },
    ```

@@ -31,6 +31,10 @@ topic_keys = set(re.findall(r'\bkey:\s*"([^"]+)"', arts_src))
 for aid, t in re.findall(r'\bid:\s*"([^"]+)"[^}]*?\btopic:\s*"([^"]+)"', arts_src, flags=re.S):
     if t not in topic_keys: fail(f'articles.js: {aid} has topic "{t}", which is not in TOPICS')
 if len(re.findall(r'\btopic:\s*"', arts_src)) < len(ids): fail('articles.js: every article needs a topic (see TOPICS)')
+for aid in ids:
+    m = re.search(r'\bid:\s*"' + re.escape(aid) + r'"[^}]*?\bimage:\s*"([^"]+)"', arts_src, flags=re.S)
+    if not m: fail(f'articles.js: {aid} has no image (the head image, also used as its card on the home page)')
+    elif not os.path.exists(os.path.join(ROOT, m.group(1))): fail(f'articles.js: {aid} image {m.group(1)} does not exist')
 
 # ---------- per-article static checks ----------
 class Walk(HTMLParser):

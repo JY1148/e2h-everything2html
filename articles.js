@@ -9,6 +9,7 @@
 window.ARTICLES = [
   {
     id: "debt-swap",
+    image: "articles/debt-swap/head.svg",
     title: { en: "The bill moved", zh: "账单换了地方" },
     path: "articles/debt-swap/index.html",
     topic: "economy",
@@ -21,6 +22,7 @@ window.ARTICLES = [
   },
   {
     id: "secondhand-time",
+    image: "articles/secondhand-time/head.svg",
     title: { en: "Secondhand time", zh: "二手时间" },
     path: "articles/secondhand-time/index.html",
     topic: "economy",
@@ -33,6 +35,7 @@ window.ARTICLES = [
   },
   {
     id: "hallie-claude-code-practices",
+    image: "articles/hallie-claude-code-practices/head.svg",
     title: { en: "Every old habit moved", zh: "老规矩都搬了家" },
     path: "articles/hallie-claude-code-practices/index.html",
     topic: "ai-agents",
@@ -45,6 +48,7 @@ window.ARTICLES = [
   },
   {
     id: "morozov-ai-revision",
+    image: "articles/morozov-ai-revision/head.svg",
     title: { en: "Let AI find the structure", zh: "让 AI 看清结构" },
     path: "articles/morozov-ai-revision/index.html",
     topic: "ai-future",
@@ -57,6 +61,7 @@ window.ARTICLES = [
   },
   {
     id: "rmb-exports",
+    image: "articles/rmb-exports/head.svg",
     title: { en: "A stronger yuan, still-rising exports", zh: "人民币升值，出口还在涨" },
     path: "articles/rmb-exports/index.html",
     topic: "economy",
@@ -69,6 +74,7 @@ window.ARTICLES = [
   },
   {
     id: "dhh-tobi-ai-optimism",
+    image: "articles/dhh-tobi-ai-optimism/head.svg",
     title: { en: "The case for AI optimism", zh: "AI 乐观的理由" },
     path: "articles/dhh-tobi-ai-optimism/index.html",
     topic: "ai-future",
@@ -81,6 +87,7 @@ window.ARTICLES = [
   },
   {
     id: "always-on-agents",
+    image: "articles/always-on-agents/head.svg",
     title: { en: "Building always-on agents", zh: "常驻 agent 怎么搭" },
     path: "articles/always-on-agents/index.html",
     topic: "ai-agents",
@@ -93,6 +100,7 @@ window.ARTICLES = [
   },
   {
     id: "multiagent-engineering",
+    image: "articles/multiagent-engineering/head.svg",
     title: { en: "Multi-agent engineering problems", zh: "多智能体的工程新难题" },
     path: "articles/multiagent-engineering/index.html",
     topic: "ai-agents",
