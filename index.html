@@ -20,15 +20,13 @@ window.__e2hRouted=go();addEventListener('hashchange',go);})();
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d0c11;--bg2:#15141b;--bg3:#1d1c25;--ink:#f4f1ea;--mute:#a29fae;--line:rgba(255,255,255,.09);--hot:#ffd21f;
- --acc-l2:#ffd21f;--fold-bg:#15141b;--hl-l2:rgba(255,210,31,.16);--mode-on-ink:#0d0c11}
+ --acc-l2:#ffd21f;--fold-bg:#15141b;--hl-l2:rgba(255,210,31,.16);--mode-on-ink:#0d0c11;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.64,1)}
 *{box-sizing:border-box;min-width:0}
 html[data-lang=en] [lang=zh],html[data-lang=zh] [lang=en]{display:none!important}
 html[data-lang=bi] [lang=zh]{display:block;opacity:.75;font-size:.9em;margin-top:.15em}
-html[data-lang=bi] .go [lang=zh],html[data-lang=bi] .lab [lang=zh]{display:inline;margin:0 0 0 .4em;font-size:1em}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .w{max-width:1100px;margin:0 auto;padding:0 20px}
-
 .top{display:flex;align-items:center;gap:12px;height:68px;padding-right:110px}
 .logo{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--bg);font:700 14px/1 Inter,sans-serif;flex:none}
 .word{font-weight:600}.word small{color:var(--mute);font-weight:400;font-size:14px}
@@ -36,40 +34,80 @@ h1{font-family:"Instrument Serif","Noto Serif SC",serif;font-weight:400;font-siz
 html[data-lang=zh] h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(24px,3.6vw,38px)}
 .lead{color:var(--mute);margin:0;font-size:15.5px;max-width:64ch}
 
-/* overview: one tile per topic, the count is the first thing you see */
+/* topic tiles: the count first; a tile also filters the gallery */
 .ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:22px 0 8px}
 .tile{--tc:#ffd21f;position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 16px;text-align:left;padding:18px 20px;border-radius:18px;
- background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s}
-.tile:hover,.tile:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--tc) 55%,transparent)}
-/* shine: one 115° highlight sweeps across on hover or focus, then is gone */
-.tile::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(115deg,transparent 38%,color-mix(in srgb,var(--tc) 22%,rgba(255,255,255,.14)) 50%,transparent 62%);transform:translateX(-110%)}
-.tile:hover::after,.tile:focus-visible::after{transform:translateX(110%);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
-/* press: squeeze, then spring back past full size */
-.tile{transition:transform .42s cubic-bezier(.34,1.56,.64,1),border-color .2s}
-.tile:active{transform:scale(.97);transition-duration:.08s}
+ background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:transform .42s cubic-bezier(.34,1.56,.64,1),border-color .2s,background .2s}
+.tile:hover,.tile:focus-visible{border-color:color-mix(in srgb,var(--tc) 55%,transparent)}
 .tile:focus-visible{outline:2px solid var(--tc);outline-offset:2px}
+.tile:active{transform:scale(.97);transition-duration:.08s}
+.tile[aria-pressed=true]{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--bg2))}
 .tile .n{grid-row:span 2;font:400 64px/.85 "Instrument Serif",serif;color:var(--tc)}
 .tile .nm{font-size:17px;font-weight:700;line-height:1.25}
 .tile .u{font-size:13px;color:var(--mute)}
+.tile::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(115deg,transparent 38%,color-mix(in srgb,var(--tc) 22%,rgba(255,255,255,.14)) 50%,transparent 62%);transform:translateX(-110%)}
+.tile:hover::after,.tile:focus-visible::after{transform:translateX(110%);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:600px){.ov{grid-template-columns:1fr;gap:8px;margin-top:16px}.tile{padding:12px 16px;gap:0 14px}.tile .n{font-size:44px}.tile .nm{font-size:15.5px}}
 
-/* sections: a plain list of rows */
-.topic{--tc:#ffd21f;padding-top:40px;scroll-margin-top:12px}
-.th{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.th i{width:10px;height:10px;border-radius:50%;background:var(--tc);flex:none;align-self:center}
-.th h2{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.2}
-.th .ct{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
-.th + p{margin:8px 0 6px;color:var(--mute);font-size:14.5px;max-width:70ch}
-.row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:4px 16px;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .2s}
-.row:hover,.row:focus-visible{background:rgba(255,255,255,.03)}
-.row:focus-visible{outline:2px solid var(--tc);outline-offset:-2px;border-radius:8px}
-.ic{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--tc)}
-.ic svg{width:20px;height:20px}
-.row h3{margin:0;font-size:17.5px;line-height:1.3}
-.row p{margin:3px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
-.lab{display:inline-block;font-size:12px;color:var(--mute);margin-top:4px}
-.go{font-size:14px;font-weight:600;color:var(--tc);white-space:nowrap}
-@media(max-width:600px){.row{grid-template-columns:36px 1fr;padding:14px 2px}.ic{width:36px;height:36px}.go{display:none}.row h3{font-size:16.5px}}
+/* gallery bar: what is showing, and the layout switch */
+.gbar{display:flex;flex-wrap:wrap;row-gap:8px;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px}
+.gbar .shown{font-size:14px;color:var(--mute)}
+.gbar .shown b{color:var(--ink);font-weight:600}
+.gbar .clear{background:none;border:0;color:var(--hot);font:600 14px/1 Inter,"Noto Sans SC",sans-serif;cursor:pointer;padding:10px 6px;min-height:44px}
+.seg{position:relative;isolation:isolate;display:inline-flex;gap:2px;padding:3px;border-radius:22px;background:var(--bg2);border:1px solid var(--line)}
+.seg button{position:relative;border:0;background:none;color:var(--mute);font:600 13.5px/1 Inter,"Noto Sans SC",sans-serif;padding:0 14px;min-height:38px;border-radius:18px;cursor:pointer;transition:color .25s,transform .42s cubic-bezier(.34,1.56,.64,1)}
+.seg button:active{transform:scale(.95);transition-duration:.08s}
+.seg button.on{color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
+.seg .pill{position:absolute;top:3px;bottom:3px;left:3px;width:0;border-radius:18px;background:var(--ink);z-index:-1}
+
+/* the stage: every card is absolutely placed; a layout is a set of transforms */
+.stage{position:relative;transition:height .55s var(--ease);perspective:1400px;touch-action:pan-y}
+.gc{--tc:#ffd21f;position:absolute;left:0;top:0;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);
+ transform-origin:50% 50%;will-change:transform;box-shadow:0 10px 30px rgba(0,0,0,.35);
+ transition:transform .7s var(--ease) var(--dl,0ms),width .55s var(--ease) var(--dl,0ms),height .55s var(--ease) var(--dl,0ms),opacity .4s ease var(--dl,0ms),border-color .2s,filter .4s}
+.gc:hover,.gc:focus-visible{border-color:color-mix(in srgb,var(--tc) 60%,transparent)}
+.gc:focus-visible{outline:2px solid var(--tc);outline-offset:3px}
+.gc.off{opacity:0;pointer-events:none}
+.gc .art{flex:1 1 auto;min-height:0;position:relative;overflow:hidden}
+.gc .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gc .meta{flex:none;padding:12px 14px 14px;display:grid;gap:4px;background:var(--bg2)}
+.gc h3{margin:0;font-size:16px;line-height:1.3;font-weight:700}
+.gc .k{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.gc .k i{width:8px;height:8px;border-radius:50%;background:var(--tc);flex:none}
+.gc .nt{display:none;margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+html[data-lang=bi] .gc h3 [lang=zh]{font-size:.88em}
+/* list: the same cards turn into rows with a thumbnail */
+.stage.l-list .gc{flex-direction:row;border-radius:14px}
+.stage.l-list .gc .art{flex:0 0 var(--thumb,120px)}
+.stage.l-list .gc .meta{flex:1;align-content:center;padding:12px 18px}
+.stage.l-list .gc .nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.stage.l-list .gc h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html[data-lang=bi] .stage.l-list .gc .nt{-webkit-line-clamp:3}
+@media(max-width:620px){.stage.l-list .gc .meta{padding:10px 12px;gap:2px}.stage.l-list .gc h3{font-size:15px}.stage.l-list .gc .nt{font-size:13px;line-height:1.45}}
+/* coverflow and stack: side cards dim, the front one carries the title */
+.stage.l-flow .gc:not(.front),.stage.l-stack .gc:not(.front){filter:brightness(.62) saturate(.85)}
+.flowctl{display:none;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.stage.l-flow~.flowctl,.stage.l-stack~.flowctl{display:flex}
+.flowctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 18px/1 Inter,sans-serif;cursor:pointer;transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
+.flowctl button:active{transform:scale(.92);transition-duration:.08s}
+.flowctl .pos{font-size:13px;color:var(--mute);min-width:64px;text-align:center}
+.hint{font-size:12.5px;color:var(--mute);margin-top:10px;text-align:center}
+
+/* detail: the card flies out into a panel */
+.dim{position:fixed;inset:0;z-index:70;background:rgba(5,5,8,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s ease}
+.dim.on{opacity:1}
+.dt{position:fixed;z-index:71;left:50%;top:50%;width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 40px);overflow:auto;transform:translate(-50%,-50%);border-radius:20px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55);color:var(--ink)}
+.dt .art{position:relative;height:220px;overflow:hidden}.dt .art svg{position:absolute;inset:0;width:100%;height:100%}
+.dt .bd{padding:18px 22px 22px}
+.dt h2{margin:0 0 6px;font-size:24px;line-height:1.25}
+.dt .k{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;margin-bottom:10px}.dt .k i{width:9px;height:9px;border-radius:50%;background:var(--tc)}
+.dt p{margin:0 0 18px;color:#d6d2dd;line-height:1.6}
+.dt .acts{display:flex;gap:10px;flex-wrap:wrap}
+.dt .read{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--tc);color:#0d0c11;font-weight:700;text-decoration:none;transition:transform .42s cubic-bezier(.34,1.56,.64,1)}
+.dt .read:active{transform:scale(.96);transition-duration:.08s}
+.dt .x{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px/1 Inter,"Noto Sans SC",sans-serif;cursor:pointer}
+.dt .read:focus-visible,.dt .x:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* hero: words rise out of a mask one by one; the lead and tiles follow */
 .hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em .1em;margin-bottom:-.1em}
@@ -79,9 +117,7 @@ html[data-lang=zh] h1{font-family:"Noto Serif SC",serif;font-weight:900;font-siz
 .rev .hi{transform:none;transition:transform .75s cubic-bezier(.2,.85,.25,1) calc(var(--i)*65ms)}
 .rev .lead{opacity:1;transform:none;transition:opacity .5s ease var(--d0),transform .6s cubic-bezier(.2,.85,.25,1) var(--d0)}
 .rev .ov .tile{opacity:1;transform:none;transition:opacity .45s ease calc(var(--d0) + 120ms + var(--j)*60ms),transform .6s cubic-bezier(.34,1.4,.64,1) calc(var(--d0) + 120ms + var(--j)*60ms),border-color .2s}
-/* rows: a spring cascade when a section first scrolls into view */
-.topic.st .row{opacity:0;transform:translateY(14px)}
-.topic.st.in .row{opacity:1;transform:none;transition:opacity .45s ease calc(var(--i)*45ms),transform .62s cubic-bezier(.34,1.4,.64,1) calc(var(--i)*45ms),background .2s}
+
 footer{margin-top:64px;padding:26px 0 44px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
 footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
@@ -92,10 +128,14 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
 <header class="w">
   <div class="top"><span class="logo">e2h</span><span class="word">e2h <small>· everything2html</small></span></div>
   <h1><span lang="en">Read it closely, then play with it.</span><span lang="zh">细读一遍，再动手玩一遍。</span></h1>
-  <p class="lead"><span lang="en">Articles, podcasts and videos taken apart into interactive pages. Pick a topic.</span><span lang="zh">把值得细读的文章、播客和视频拆开，做成交互式页面。选一个主题开始。</span></p>
+  <p class="lead"><span lang="en">Articles, podcasts and videos taken apart into interactive pages. Pick a topic, or browse them all.</span><span lang="zh">把值得细读的文章、播客和视频拆开，做成交互式页面。选一个主题，或者全部浏览。</span></p>
   <nav class="ov" id="ov" aria-label="Topics"></nav>
 </header>
-<main id="topics"></main>
+<main class="w" id="gal">
+  <div class="gbar"><div class="shown" id="shown" aria-live="polite"></div><div class="seg" id="seg" role="radiogroup"></div></div>
+  <div class="stage" id="stage"></div>
+  <div class="flowctl"><button id="prev"></button><span class="pos" id="pos"></span><button id="next"></button></div>
+</main>
 <footer><div class="w">
   <span>e2h · everything2html</span>
   <span><a href="https://github.com/JY1148/e2h-everything2html" target="_blank" rel="noopener"><span lang="en">Source on GitHub</span><span lang="zh">GitHub 源码</span></a></span>
@@ -108,51 +148,173 @@ const A = window.ARTICLES || [], TOP = window.TOPICS || [];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tb = o => o == null ? '' : typeof o === 'string' ? esc(o) : LB(esc(o.en), esc(o.zh));
 const LK = (en, zh) => ({en, zh});
+const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KIND = {
-  essay:   {n: LK('Essay', '长文'),   i: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/>'},
-  podcast: {n: LK('Podcast', '播客'), i: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'},
-  video:   {n: LK('Video', '视频'),   i: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>'},
-  paper:   {n: LK('Paper', '论文'),   i: '<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>'},
-  talk:    {n: LK('Talk', '演讲'),    i: '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>'}
+  essay:   LK('Essay', '长文'), podcast: LK('Podcast', '播客'), video: LK('Video', '视频'), paper: LK('Paper', '论文'), talk: LK('Talk', '演讲')
 };
-const OTHER = {key: '_other', name: LK('More', '其他'), blurb: LK('Pages that don’t belong to a section yet.', '还没归入分区的页面。'), color: '#c7c3d1'};
+const OTHER = {key: '_other', name: LK('More', '其他'), color: '#c7c3d1'};
 const topicOf = a => TOP.find(t => t.key === a.topic) || OTHER;
 const unit = n => LK(n === 1 ? 'page to read' : 'pages to read', '篇可读');
+const LAYOUTS = [['grid', LK('Grid', '网格')], ['flow', LK('Coverflow', '封面流')], ['stack', LK('Stack', '叠放')], ['list', LK('List', '列表')]];
+
+/* Cover art: a few flat shapes, drawn from the article id so each page always gets the same cover. */
+const ACC = ['#8ea2ff', '#ffd21f', '#ff7a59', '#3ecf8e', '#c39bff', '#5ac8fa', '#f4f1ea'];
+function rng(seed) { let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
+function cover(a) {
+  const r = rng(a.id), bg = topicOf(a).color, pal = ACC.filter(c => c.toLowerCase() !== bg.toLowerCase());
+  const pick = () => pal.splice(Math.floor(r() * pal.length), 1)[0];
+  const c1 = pick(), c2 = pick(), c3 = pick(), c4 = pick();
+  const cx = 60 + r() * 180, cy = 70 + r() * 160, R = 70 + r() * 60;
+  const px = 20 + r() * 120, py = 220 + r() * 120, pw = 120 + r() * 80;
+  const tx = 40 + r() * 220, ang = Math.round(r() * 360);
+  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="${bg}"/>
+    <circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="${R.toFixed(0)}" fill="${c1}" opacity=".92"/>
+    <rect x="${px.toFixed(0)}" y="${py.toFixed(0)}" width="${pw.toFixed(0)}" height="46" rx="23" fill="${c2}" opacity=".9"/>
+    <polygon points="${tx.toFixed(0)},40 ${(tx + 40).toFixed(0)},380 ${(tx - 50).toFixed(0)},380" fill="${c3}" opacity=".78" transform="rotate(${ang % 40 - 20} 150 200)"/>
+    <circle cx="${(300 - cx * .6).toFixed(0)}" cy="${(330 - r() * 60).toFixed(0)}" r="${(28 + r() * 30).toFixed(0)}" fill="${c4}" opacity=".85"/></svg>`;
+}
 
 if (!window.__e2hRouted) {
   const groups = [...TOP, OTHER].map(t => ({t, items: A.filter(a => topicOf(a) === t)})).filter(g => g.items.length);
-  const ov = document.getElementById('ov');
+  const $ = id => document.getElementById(id);
+  const ov = $('ov'), stage = $('stage'), seg = $('seg');
   ov.setAttribute('aria-label', L('Topics', '主题'));
-  ov.innerHTML = groups.map(g => `<button class="tile" data-k="${esc(g.t.key)}" style="--tc:${g.t.color}"><span class="n">${g.items.length}</span><span class="nm">${tb(g.t.name)}</span><span class="u">${tb(unit(g.items.length))}</span></button>`).join('');
-  ov.addEventListener('click', e => { const b = e.target.closest('button[data-k]');
-    if (b) document.getElementById('t-' + b.dataset.k).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
-  document.getElementById('topics').innerHTML = groups.map(g => `
-    <section class="w topic" id="t-${esc(g.t.key)}" style="--tc:${g.t.color}">
-      <div class="th"><i></i><h2>${tb(g.t.name)}</h2><span class="ct">${g.items.length} ${tb(unit(g.items.length))}</span></div>
-      <p>${tb(g.t.blurb)}</p>
-      ${g.items.map(a => { const k = KIND[a.kind] || KIND.essay; return `<a class="row" data-article="${esc(a.id)}" href="${esc(a.path)}?lang=${LANG}">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${k.i}</svg></span>
-        <span><h3>${tb(a.title)}</h3><p>${tb(a.note)}</p><span class="lab">${tb(k.n)} · ${esc(a.date)}</span></span>
-        <span class="go">${tb(LK('Read', '阅读'))}</span></a>`; }).join('')}
-    </section>`).join('');
+  ov.innerHTML = groups.map(g => `<button class="tile" aria-pressed="false" data-k="${esc(g.t.key)}" style="--tc:${g.t.color}"><span class="n">${g.items.length}</span><span class="nm">${tb(g.t.name)}</span><span class="u">${tb(unit(g.items.length))}</span></button>`).join('');
+
+  /* cards: real links, so cmd/ctrl-click and the old checks still work; a plain click opens the detail view */
+  const items = groups.flatMap(g => g.items);
+  stage.innerHTML = items.map(a => { const t = topicOf(a);
+    return `<a class="gc" data-article="${esc(a.id)}" data-t="${esc(t.key)}" href="${esc(a.path)}?lang=${LANG}" style="--tc:${t.color}">
+      <span class="art">${cover(a)}</span>
+      <span class="meta"><h3>${tb(a.title)}</h3><span class="k"><i></i>${tb(KIND[a.kind] || KIND.essay)} · ${esc(a.date)}</span><span class="nt">${tb(a.note)}</span></span></a>`; }).join('');
+  const cards = [...stage.querySelectorAll('.gc')];
+
+  let layout = 'grid', filter = null, cur = 0;
+  try { const s = localStorage.getItem('e2h-layout'); if (LAYOUTS.some(x => x[0] === s)) layout = s; } catch (e) {}
+
+  seg.setAttribute('aria-label', L('Layout', '布局'));
+  seg.innerHTML = '<span class="pill" aria-hidden="true"></span>' + LAYOUTS.map(([k, n]) => `<button role="radio" data-l="${k}">${esc(T(n))}</button>`).join('');
+  $('prev').setAttribute('aria-label', L('Previous', '上一个')); $('prev').textContent = '‹';
+  $('next').setAttribute('aria-label', L('Next', '下一个')); $('next').textContent = '›';
+
+  const visible = () => cards.filter(c => !filter || c.dataset.t === filter);
+  function pill(animate) { const p = seg.querySelector('.pill'), on = seg.querySelector('button.on'); if (!on) return;
+    const g = seg.getBoundingClientRect(), r = on.getBoundingClientRect(), bw = seg.clientLeft || 0, l = r.left - g.left - bw, rr = g.width - 2 * bw - (l + r.width);
+    const prev = parseFloat(p.style.left) || l, dir = l >= prev ? 1 : -1, fast = '240ms cubic-bezier(.3,1.25,.5,1)', slow = '440ms cubic-bezier(.4,1.2,.5,1)';
+    p.style.transition = animate && !RM() && p.dataset.ready ? (dir > 0 ? `left ${slow},right ${fast}` : `left ${fast},right ${slow}`) : 'none';
+    p.style.width = 'auto'; p.style.left = l + 'px'; p.style.right = rr + 'px'; p.dataset.ready = '1'; }
+
+  /* place every card for the current layout */
+  function place(stagger) {
+    const W = stage.clientWidth, nar = W < 620, vis = visible(), N = vis.length;
+    stage.className = 'stage l-' + layout;
+    cur = Math.max(0, Math.min(cur, N - 1));
+    cards.forEach(c => { c.classList.toggle('off', !vis.includes(c)); c.classList.remove('front'); c.tabIndex = vis.includes(c) ? 0 : -1; });
+    let H = 0;
+    const set = (c, x, y, w, h, extra, z, k) => { c.style.width = w + 'px'; c.style.height = h + 'px'; c.style.zIndex = z;
+      c.style.setProperty('--dl', stagger && !RM() ? (k * 22) + 'ms' : '0ms');
+      c.style.transform = `translate3d(${x}px,${y}px,0) ${extra || ''}`; };
+    if (layout === 'grid') {
+      const gap = nar ? 12 : 18, cols = Math.max(2, Math.min(4, Math.floor((W + gap) / (240 + gap)))), cw = (W - gap * (cols - 1)) / cols, ch = Math.round(cw * (nar ? 1.42 : 1.1)) + (LANG === 'bi' ? 30 : 0);
+      vis.forEach((c, i) => set(c, (i % cols) * (cw + gap), Math.floor(i / cols) * (ch + gap), cw, ch, '', 1, i));
+      H = Math.ceil(N / cols) * (ch + gap) - gap;
+    } else if (layout === 'list') {
+      const gap = 10, h = nar ? 128 : 116; stage.style.setProperty('--thumb', (nar ? 84 : 150) + 'px');
+      vis.forEach((c, i) => set(c, 0, i * (h + (LANG === 'bi' ? (nar ? 56 : 30) : 0) + gap), W, h + (LANG === 'bi' ? (nar ? 56 : 30) : 0), '', 1, i));
+      H = N * (h + (LANG === 'bi' ? (nar ? 56 : 30) : 0) + gap) - gap;
+    } else if (layout === 'flow') {
+      const cw = Math.round(Math.min(280, W * (nar ? .62 : .3))), ch = Math.round(cw * 1.38), y = 10;
+      vis.forEach((c, i) => { const d = i - cur, s = Math.sign(d), ad = Math.abs(d);
+        const x = W / 2 - cw / 2 + (ad ? s * (cw * .62 + (ad - 1) * cw * (nar ? .16 : .24)) : 0);
+        set(c, x, y, cw, ch, ad ? `rotateY(${-s * 52}deg) scale(.84)` : 'scale(1)', 100 - ad, ad);
+        c.style.opacity = ad > (nar ? 2 : 4) ? '0' : ''; if (!ad) c.classList.add('front'); });
+      H = ch + 24;
+    } else { /* stack */
+      const cw = Math.round(Math.min(300, W * (nar ? .74 : .34))), ch = Math.round(cw * 1.36);
+      vis.forEach((c, i) => { const d = (i - cur + N) % N, rot = d ? (d % 2 ? 1 : -1) * (2 + d * 1.2) : 0;
+        set(c, W / 2 - cw / 2 + d * 6, 14 + d * 8, cw, ch, `rotate(${rot}deg) scale(${(1 - d * .035).toFixed(3)})`, 100 - d, 0);
+        c.style.opacity = d > 5 ? '0' : ''; if (!d) c.classList.add('front'); });
+      H = ch + 14 + Math.min(5, N - 1) * 8 + 20;
+    }
+    if (layout === 'grid' || layout === 'list') cards.forEach(c => { if (!c.classList.contains('off')) c.style.opacity = ''; });
+    stage.style.height = H + 'px';
+    $('pos').textContent = N ? `${cur + 1} / ${N}` : '';
+    const t = filter && groups.find(g => g.t.key === filter);
+    $('shown').innerHTML = (t ? LB(`Showing <b>${esc(T(t.t.name))}</b>: ${N} page${N > 1 ? 's' : ''}`, `正在看 <b>${esc(T(t.t.name))}</b>：${N} 篇`) : LB(`All <b>${N}</b> pages`, `全部 <b>${N}</b> 篇`)) +
+      (t ? ` <button class="clear" id="clear">${esc(L('Show all', '显示全部'))}</button>` : '');
+    const cl = $('clear'); if (cl) cl.onclick = () => setFilter(null);
+  }
+  function setLayout(k, focus) { layout = k; try { localStorage.setItem('e2h-layout', k); } catch (e) {}
+    seg.querySelectorAll('button').forEach(b => { const on = b.dataset.l === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    pill(true); place(true); }
+  function setFilter(k) { filter = filter === k ? null : k; cur = 0;
+    ov.querySelectorAll('.tile').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === filter))); place(true); }
+  const step = d => { const N = visible().length; if (!N) return; cur = layout === 'stack' ? (cur + d + N) % N : Math.max(0, Math.min(N - 1, cur + d)); place(false); };
+
+  ov.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; setFilter(b.dataset.k);
+    $('gal').scrollIntoView({behavior: RM() ? 'auto' : 'smooth', block: 'start'}); });
+  seg.addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (b) setLayout(b.dataset.l); });
+  seg.addEventListener('keydown', e => { const bs = [...seg.querySelectorAll('button')], i = bs.indexOf(document.activeElement); if (i < 0) return;
+    const j = {ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: bs.length - 1}[e.key]; if (j == null) return;
+    e.preventDefault(); setLayout(bs[(j + bs.length) % bs.length].dataset.l, true); });
+  $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+  stage.addEventListener('keydown', e => { if (layout !== 'flow' && layout !== 'stack') return; if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+  /* drag or swipe sideways in coverflow and stack */
+  let sx = null, moved = false;
+  stage.addEventListener('pointerdown', e => { if (layout === 'flow' || layout === 'stack') { sx = e.clientX; moved = false; } });
+  stage.addEventListener('pointermove', e => { if (sx == null) return; const dx = e.clientX - sx; if (Math.abs(dx) > 50) { step(dx < 0 ? 1 : -1); sx = e.clientX; moved = true; } });
+  addEventListener('pointerup', () => { sx = null; });
+  let wl = 0; stage.addEventListener('wheel', e => { if (layout !== 'flow' || Math.abs(e.deltaX) < Math.abs(e.deltaY)) return; e.preventDefault(); const t = Date.now(); if (t - wl > 260) { wl = t; step(e.deltaX > 0 ? 1 : -1); } }, {passive: false});
+
+  /* click: side cards come to the front; the front card (or any grid/list card) flies into the detail view */
+  stage.addEventListener('click', e => { const c = e.target.closest('.gc'); if (!c) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault(); if (moved) { moved = false; return; }
+    const vis = visible(), i = vis.indexOf(c);
+    if ((layout === 'flow' || layout === 'stack') && i !== cur) { cur = i; place(false); return; }
+    openDetail(c); });
+
+  let dt = null, dim = null, from = null;
+  function openDetail(c) {
+    const a = A.find(x => x.id === c.dataset.article), t = topicOf(a); from = c;
+    dim = document.createElement('div'); dim.className = 'dim';
+    dt = document.createElement('div'); dt.className = 'dt'; dt.setAttribute('role', 'dialog'); dt.setAttribute('aria-modal', 'true'); dt.setAttribute('aria-labelledby', 'dt-h'); dt.style.setProperty('--tc', t.color);
+    dt.innerHTML = `<div class="art">${cover(a)}</div><div class="bd"><h2 id="dt-h">${tb(a.title)}</h2><div class="k"><i></i>${tb(t.name)} · ${tb(KIND[a.kind] || KIND.essay)} · ${esc(a.date)}</div><p>${tb(a.note)}</p>
+      <div class="acts"><a class="read" href="${esc(a.path)}?lang=${LANG}">${esc(L('Read the page', '阅读这一篇'))}</a><button class="x">${esc(L('Close', '关闭'))}</button></div></div>`;
+    document.body.append(dim, dt);
+    dim.onclick = closeDetail; dt.querySelector('.x').onclick = closeDetail;
+    if (!RM()) { const r0 = c.getBoundingClientRect(), r1 = dt.getBoundingClientRect();
+      dt.animate([{transform: `translate(${r0.left - r1.left - r1.width / 2}px,${r0.top - r1.top - r1.height / 2}px) scale(${r0.width / r1.width},${r0.height / r1.height})`, transformOrigin: '0 0', borderRadius: '16px', opacity: .6},
+        {transform: 'translate(-50%,-50%)', transformOrigin: '0 0', opacity: 1}], {duration: 520, easing: 'cubic-bezier(.2,.85,.25,1)', composite: 'replace'});
+      c.style.visibility = 'hidden'; setTimeout(() => { if (from) from.style.visibility = ''; }, 520); }
+    requestAnimationFrame(() => dim.classList.add('on'));
+    dt.querySelector('.read').focus({preventScroll: true});
+  }
+  function closeDetail() { if (!dt) return; const d = dt, m = dim, c = from; dt = dim = from = null;
+    if (c) c.style.visibility = '';
+    if (!RM() && c && c.offsetParent) { const r0 = c.getBoundingClientRect(), r1 = d.getBoundingClientRect();
+      d.animate([{transform: 'translate(-50%,-50%)', opacity: 1}, {transform: `translate(${r0.left - r1.left - r1.width / 2}px,${r0.top - r1.top - r1.height / 2}px) scale(${r0.width / r1.width},${r0.height / r1.height})`, transformOrigin: '0 0', opacity: 0}], {duration: 360, easing: 'cubic-bezier(.4,0,.2,1)'}).onfinish = () => d.remove();
+      m.classList.remove('on'); setTimeout(() => m.remove(), 320); }
+    else { d.remove(); m.remove(); }
+    if (c) c.focus({preventScroll: true}); }
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+  setLayout(layout); place(false);
+  new ResizeObserver(() => { place(false); pill(false); }).observe(stage);
+  if (document.fonts) document.fonts.ready.then(() => { pill(false); place(false); });
   window.E2H && E2H.fab({});
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+  if (!RM()) {
     /* hero reveal: split each language's headline into words (Chinese by word segmenter) and mask them */
     const hd = document.querySelector('header'), h1 = hd.querySelector('h1');
-    const seg = (txt, zh) => zh && window.Intl && Intl.Segmenter ? [...new Intl.Segmenter('zh', {granularity: 'word'}).segment(txt)].map(x => x.segment) : txt.split(/(\s+)/);
-    let i = 0;
-    h1.querySelectorAll('[lang]').forEach(sp => { const zh = sp.getAttribute('lang') === 'zh'; i = 0;
-      sp.innerHTML = seg(sp.textContent, zh).map(w => /^\s+$/.test(w) ? w : `<span class="hw"><span class="hi" style="--i:${i++}">${esc(w)}</span></span>`).join(''); });
+    const sg = (txt, zh) => zh && window.Intl && Intl.Segmenter ? [...new Intl.Segmenter('zh', {granularity: 'word'}).segment(txt)].map(x => x.segment) : txt.split(/(\s+)/);
+    h1.querySelectorAll('[lang]').forEach(sp => { const zh = sp.getAttribute('lang') === 'zh'; let i = 0;
+      sp.innerHTML = sg(sp.textContent, zh).map(w => /^\s+$/.test(w) ? w : `<span class="hw"><span class="hi" style="--i:${i++}">${esc(w)}</span></span>`).join(''); });
     const n = Math.max(...[...h1.querySelectorAll('[lang]')].map(sp => sp.querySelectorAll('.hi').length));
     hd.style.setProperty('--d0', (n * 65 + 250) + 'ms');
     hd.querySelectorAll('.ov .tile').forEach((t, j) => t.style.setProperty('--j', j));
     hd.classList.add('pre'); requestAnimationFrame(() => requestAnimationFrame(() => { hd.classList.replace('pre', 'rev');
       setTimeout(() => hd.classList.remove('rev'), n * 65 + 250 + 120 + hd.querySelectorAll('.ov .tile').length * 60 + 700); }));
-    /* row cascade per section, once */
-    const done = sec => setTimeout(() => sec.classList.remove('st', 'in'), sec.querySelectorAll('.row').length * 45 + 700);
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); done(e.target); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
-    document.querySelectorAll('.topic').forEach(sec => { sec.querySelectorAll('.row').forEach((r, k) => r.style.setProperty('--i', k));
-      const b = sec.getBoundingClientRect(); if (b.top < innerHeight) { sec.classList.add('st'); requestAnimationFrame(() => requestAnimationFrame(() => { sec.classList.add('in'); done(sec); })); } else { sec.classList.add('st'); io.observe(sec); } });
   }
 }
 }
