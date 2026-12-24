@@ -82,7 +82,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   <div id="modebar"></div>
 </div></header>
 
-<div class="w e2h-argwrap"><div id="argmap"></div></div>
 
 <section id="s1"><div class="w">
   <h2><span lang="en">The yuan rose about 6% while exports grew more than 20%</span><span lang="zh">人民币涨了约 6%，出口却涨了 20% 以上</span></h2>
@@ -411,15 +410,6 @@ watch($('chart7'),chart7);
 const COLS={studies:[L('Study','研究'),L('Data','数据'),L('Finding','发现')],orgtbl:[L('Who','谁'),L('Organized (before)','有组织（以前）'),L('Disorganized (after)','无组织（后来）')],views:[L('Question','问题'),L('The video','视频的看法'),L('Other views','其他看法')]};
 Object.entries(COLS).forEach(([id,c])=>document.querySelectorAll(`#${id} tbody tr`).forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=c[i])));
 
-E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
- {t:LK('Puzzle','反常'),link:'#s1',cap:LK('The yuan rose about 6% this year, yet exports grew more than 20%.','人民币今年涨了约 6%，出口却涨了 20% 以上。')},
- {t:LK('Inputs','原料'),link:'#s2',cap:LK('China buys raw materials in dollars and mostly sells parts, not finished goods.','中国用美元买原料，卖出去的多是零部件而不是成品。')},
- {t:LK('Cost mix','成本构成'),link:'#s3',cap:LK('The more of a product’s cost is imported, the less a stronger yuan raises its price.','成本里进口的部分越多，人民币升值对售价的推高就越小。')},
- {t:LK('Dependence','依赖'),link:'#s4',cap:LK('Western factories depend on Chinese parts far more than the other way round.','西方工厂对中国零部件的依赖，远大于反过来。')},
- {t:LK('Studies','研究'),link:'#s5',cap:LK('Studies find exchange-rate gaps move trade balances only mildly and briefly.','研究发现：汇率偏离对贸易差额的影响温和而短暂。')},
- {t:LK('Owners','谁搬的'),link:'#s6',cap:LK('Factories didn’t walk off on their own; their owners moved them.','工厂不会自己长腿，是所有者把它们搬走的。')},
- {t:LK('Japan','日本'),link:'#s7',cap:LK('A much weaker yen didn’t bring Japan an export boom.','日元大幅贬值，也没给日本带来出口繁荣。')},
- {t:LK('Other view','另一面'),link:'#s8',cap:LK('Critics say the yuan is still cheap once inflation and other currencies are counted.','批评者认为，算上通胀和其他货币，人民币仍然偏便宜。')}]});
 E2H.anim(document.getElementById('animfx'),{kick:LK('Animated: how a stronger yuan reaches export prices','动画：人民币升值怎么传到出口价格'),h:350,nh:540,dur:3800,
  note:LK('Simplified from the video’s argument; the model with numbers is just below.','根据视频的论证简化；带数字的模型就在下面。'),
  nodes:[

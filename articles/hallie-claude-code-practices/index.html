@@ -100,7 +100,6 @@ pre.code{background:var(--ink);color:#E9EEF1;border-radius:6px;padding:14px 16px
   <div id="modebar"></div>
 </div></header>
 
-<div class="w e2h-argwrap"><div id="argmap"></div></div>
 
 <section id="s1"><div class="w">
   <h2><span lang="en">You used to be in every step of one session; now you manage dozens</span><span lang="zh">以前你参与一个会话的每一步，现在你管理几十个会话</span></h2>
@@ -283,14 +282,6 @@ const RUNS=[{t:LK('Run A','运行 A'),r:LK('Moves auth to the new API, leaves th
 (function(){const box=$('runs');box.innerHTML=RUNS.map(r=>`<div class="run bad"><b>${TB(r.t)}</b><div class="r">${TB(r.r)}</div><div class="v">${TB(r.v)}</div></div>`).join('');
  $('m5').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;box.classList.toggle('chk',b.dataset.m==='chk');$('m5').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});})();
 
-/* Argument map */
-E2H.chain($('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays once while on screen; tap a box to jump to that section.','在屏幕上时播放一遍；点方框可跳到对应章节。'),items:[
- {t:LK('Jobs moved','工作搬了家'),link:'#s1',cap:LK('Steer, approve, restrict, check, start: each moved to the model, the harness or the environment.','引导、批准、限制、检查、开启：每一项都搬到了模型、harness 或运行环境。')},
- {t:LK('Use the defaults','用好默认'),link:'#s2',cap:LK('Opus 5.5 and auto mode remove most of the loop; trim CLAUDE.md to what code can’t show.','Opus 5.5 和 auto mode 已去掉大半回路；CLAUDE.md 只留代码里看不出的。')},
- {t:LK('Rules for the irreversible','给撤不回的事立规矩'),link:'#s3',cap:LK('Auto mode catches 89%, not 100%. Anything you can’t take back gets a deny rule.','auto mode 拦下 89%，不是 100%。撤不回的事，写 deny 规则。')},
- {t:LK('Limit the environment','限制运行环境'),link:'#s4',cap:LK('A sandbox or cloud session limits what a running command can reach.','沙箱或云端会话，限制正在运行的命令能碰到什么。')},
- {t:LK('Verify with exit 2','用退出码 2 验证'),link:'#s5',cap:LK('Pass/fail checkpoints and hooks that exit 2 replace reading every change.','通过/失败的检查点和以 2 退出的 hook，取代逐行读改动。')},
- {t:LK('CI and an orchestrator','CI 与调度会话'),link:'#s6',cap:LK('CI checks every PR; review scales with risk; one orchestrator starts the rest.','CI 检查每个 PR；审查按风险分级；一个调度会话开启其余会话。')}]});
 
 /* s3: can I take it back? */
 E2H.anim($('anim3'),{kick:LK('Animated: what a tool call passes through','动画：一次工具调用要经过哪些关卡'),h:300,nh:540,focus:['dn'],

@@ -25,7 +25,7 @@ window.ARTICLES = [
     image: "articles/secondhand-time/head.svg",
     title: { en: "Secondhand time", zh: "二手时间" },
     path: "articles/secondhand-time/index.html",
-    topic: "economy",
+    topic: "society",
     kind: "video",
     date: "2026-12-23",
     note: {
@@ -133,5 +133,11 @@ window.TOPICS = [
     name: { en: "Economy and trade", zh: "经济与贸易" },
     blurb: { en: "Exchange rates, exports, and the numbers behind the headlines.", zh: "汇率、出口，以及新闻标题背后的数字。" },
     color: "#ff7a59"
+  },
+  {
+    key: "society",
+    name: { en: "Society and culture", zh: "社会与文化" },
+    blurb: { en: "How people live, work and spend their time, and the ideas they use to explain it.", zh: "人们怎么生活、工作、打发时间，以及他们用来解释这一切的说法。" },
+    color: "#c39bff"
   }
 ];

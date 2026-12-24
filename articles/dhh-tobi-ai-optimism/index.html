@@ -86,7 +86,6 @@ ul.tight{margin:8px 0;padding-left:20px}ul.tight li{margin:4px 0;max-width:68ch}
   <div id="modebar"></div>
 </div></header>
 
-<div class="w e2h-argwrap"><div id="argmap"></div></div>
 
 <section id="s1"><div class="w">
   <h2><span lang="en">Web 2.0 was the bootloader; AI resets the board, and this time there's no rubble</span><span lang="zh">Web 2.0 是 AI 的引导程序；如今牌局重洗，而且这次没有废墟</span></h2>
@@ -368,14 +367,6 @@ function chart7(w){if(!w)return;const el=$('chart7');el.innerHTML='';const nar=w
   g.append('text').attr('x',x1+12).attr('y',y(d.b)+(i?18:-8)).attr('font-size',12.5).attr('font-weight',600).text(`${d.n} $${d.bl}B`);});}
 watch($('chart7'),chart7);
 
-E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
- {t:LK('Reset','洗牌'),link:'#s1',cap:LK('Web 2.0 paid for and trained the people behind AI; now the board is reset, without the rubble of 2001.','Web 2.0 为 AI 攒下了钱和人；如今牌局重洗，而且没有 2001 年那样的废墟。')},
- {t:LK('Hunch','直觉'),link:'#s2',cap:LK('The best prompt hands over a hunch, not a spec, and gets back more than you asked for.','最好的 prompt 交出去的是直觉而不是需求，带回来的比你要的更多。')},
- {t:LK('Veto','否决权'),link:'#s3',cap:LK('Engineers no longer hold a pocket veto: whoever has the idea can now build the prototype.','工程师不再握着否决权：出主意的人现在自己就能做出原型。')},
- {t:LK('Pie','蛋糕'),link:'#s4',cap:LK('Teams could get smaller, but the pie is getting bigger, not staying fixed.','团队可以变小，但蛋糕在变大，不是固定不变的。')},
- {t:LK('Fear','恐惧'),link:'#s5',cap:LK('In Tobi’s reading, AI doom has true believers in front and beneficiaries pushing from behind.','在 Tobi 看来，AI 末日论前面站着真信徒，后面有获益者在推。')},
- {t:LK('Open','开放'),link:'#s6',cap:LK('Left alone, two companies win again; open-weight models are the counter-move.','放任不管又会是两家公司赢；开放权重模型是反制的一步。')},
- {t:LK('Bet','押注'),link:'#s7',cap:LK('Even the smartest money couldn’t see five years out, so bet on 10,000 years of history.','连最聪明的钱都看不清五年后，所以押注一万年的历史。')}]});
 E2H.anim(document.getElementById('anim2'),{kick:LK('Animated: a spec vs a hunch','动画：需求 vs 直觉'),h:300,nh:470,dur:3800,
  note:LK('Illustrative. The three directions the agent explores are made-up examples; the 6× is Tobi’s anecdote.','示意动画。agent 探索的三个方向是虚构的例子；6 倍是 Tobi 讲的经历。'),
  nodes:[

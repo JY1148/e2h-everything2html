@@ -83,7 +83,6 @@ header.top h1{font-size:clamp(36px,6.4vw,64px);font-weight:600;max-width:19ch;le
 .cnt div{background:var(--bg2);border-radius:12px;padding:12px}
 .cnt b{display:block;font-family:"Inter Tight";font-size:34px;font-weight:300;line-height:1}
 </style>
-<div class="w e2h-argwrap"><div id="argmap"></div></div>
 
 <section id="mat"><div class="w">
   <div class="mxtop">
@@ -486,13 +485,6 @@ $('unkill').onclick=()=>{$('killMsg').innerHTML=LB('Restored. (In a real system,
 
 /* ---------- glossary (level 2 cards, level 3 links) ---------- */
 const HERE=L('this page','本页');
-E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
- {t:LK('Scale','规模'),link:'#lens',cap:LK('Agents grew from one-question chats into thousands working together, which opens four areas of engineering problems.','agent 从一问一答长成了上千个一起干活，由此打开了四个领域的工程问题。')},
- {t:LK('Infrastructure','基础设施'),link:'#infra',cap:LK('Agents mostly wait, and their shape doesn’t match what Kubernetes is good at.','agent 大部分时间在等，形态也和 K8s 擅长的不一样。')},
- {t:LK('Identity','身份权限'),link:'#iam',cap:LK('“Who did it” has building blocks; “what may it do” is wide open.','“是谁干的”有积木可用，“该让它干什么”还是空白。')},
- {t:LK('Security','安全'),link:'#sec',cap:LK('Vulnerabilities are surfacing far faster than they get patched.','漏洞冒出来的速度，远远超过修补的速度。')},
- {t:LK('Monitoring','监控熔断'),link:'#mon',cap:LK('Seeing and stopping are doable; knowing when to stop is the hard part.','看得见、停得下都做得到，最难的是知道什么时候该停。')},
- {t:LK('Your turn','你的机会'),link:'#eng',cap:LK('This open ground is where engineers’ skills count.','这片空白，正是工程师的技能派上用场的地方。')}]});
 E2H.anim(document.getElementById('animsys'),{kick:LK('Animated: where a multi-agent system gets hard','动画：多智能体系统难在哪里'),h:370,nh:600,dur:4000,
  note:LK('A simplified picture of the problems the author lists; the layout is ours.','作者列出的问题的简化图；布局是我们画的。'),
  nodes:[

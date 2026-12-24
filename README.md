@@ -13,7 +13,7 @@ index.html                  home page: articles grouped by topic (TOPICS in arti
 articles.js                 article list (order, bilingual title and note, path)
 concepts.js                 concepts shared across articles, with how each article treats them
 articles/<id>/index.html    one folder per article
-lib/e2h-layers.js           shared layer: term cards, chart cards, folds, Skim / Expand all, floating Home + Language buttons, animated diagrams (E2H.chain, E2H.anim)
+lib/e2h-layers.js           shared layer: term cards, chart cards, folds, Skim / Expand all, floating Home + Language buttons, animated diagrams (E2H.anim)
 lib/d3-*.min.js             D3 and d3-sankey, vendored
 templates/article.html      starting point for a new article
 tools/check.py              checks to run before every push

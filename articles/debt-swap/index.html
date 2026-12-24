@@ -146,7 +146,6 @@ section.n h2::before{content:counter(sec,decimal-leading-zero);display:block;fon
   <p class="note"><span lang="en">The speaker’s framing; the figures are checked section by section below.</span><span lang="zh">UP 主的概括；具体数字在下面各节逐一核对。</span></p>
 </div></section>
 
-<div class="w e2h-argwrap"><div id="argmap"></div></div>
 
 <section id="s1" class="n"><div class="w">
   <h2><span lang="en">Hidden debt has more than halved since 2023, because it was swapped into official bonds</span><span lang="zh">隐性债务比 2023 年少了一半多，因为它被换成了政府债券</span></h2>
@@ -397,16 +396,6 @@ drawThree();
 /* mobile table labels from the visible headers */
 document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>{const e=th.querySelector('[lang=en]'),z=th.querySelector('[lang=zh]');return !e?th.textContent.trim():LANG==='en'?e.textContent:LANG==='zh'?z.textContent:e.textContent+' · '+z.textContent;});t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=hs[i]||''));});
 
-/* argument map */
-E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
- {t:LK('Halved','减半'),link:'#s1',cap:LK('Hidden debt has more than halved since 2023, because it was swapped into official bonds.','隐性债务比 2023 年少了一半多，因为它被换成了政府债券。')},
- {t:LK('Broken loop','循环断了'),link:'#s2',cap:LK('The land-for-infrastructure loop ran for twenty years, until land stopped selling.','卖地—城投—基建的循环转了二十年，直到地卖不动了。')},
- {t:LK('Squeezed','两头挤'),link:'#s3',cap:LK('Local governments are squeezed between debts to clear and shrinking revenue.','地方两头受挤：一头要化债，一头收入在缩水。')},
- {t:LK('The toolbox','工具箱'),link:'#s4',cap:LK('Every tool left buys time or borrows the centre’s credit; both pass the cost on.','剩下的工具要么拿时间换空间，要么借中央信用，代价都往下传。')},
- {t:LK('Households','居民'),link:'#s5',cap:LK('Households save hard and repay loans; consumption stalls.','居民拼命存钱、拼命还贷，消费起不来。')},
- {t:LK('Back door shut','后门堵上'),link:'#s6',cap:LK('Underneath, Beijing is closing the last back door to local borrowing.','账面之下，中央在堵上地方举债的最后一道后门。')},
- {t:LK('Verdict','结论'),link:'#s7',cap:LK('A success on the numbers; the bill changed form; three costs will last.','数字上成功，账单换了形式，有三件事会持续。')},
- {t:LK('Other views','另一面'),link:'#s8',cap:LK('Officials call it a turning point; others explain households differently.','官方说重要阶段性成效；别人对居民收缩有别的解释。')}]});
 
 /* mechanism: the loop and the swap */
 E2H.anim(document.getElementById('anim1'),{kick:LK('Animated: how the loop ran, broke and was patched','动画：循环怎么转、怎么断、怎么补'),h:330,nh:600,dur:3800,focus:['swap'],

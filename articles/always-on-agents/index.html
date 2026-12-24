@@ -74,7 +74,6 @@ html.e2h-has-fab .strip{margin-top:-44px;padding-top:74px}
   <div id="modebar" style="color:#fff;--acc-l2:#fff;--mode-on-ink:#14213D;--line:rgba(255,255,255,.5)"></div>
 </div></header>
 
-<div class="w e2h-argwrap"><div id="argmap"></div></div>
 
 <section id="day"><div class="w">
   <p class="head" id="dayHead"></p>
@@ -541,14 +540,6 @@ const PIT=[[LK('Pitfall','坑'),LK('Component','对应组件')],
 $('pitTable').innerHTML=`<thead><tr>${PIT[0].map(h=>`<th>${T(h)}</th>`).join('')}</tr></thead><tbody>`+PIT.slice(1).map(r=>`<tr>${r.map((x,i)=>`<td data-l="${T(PIT[0][i])}">${TB(x)}</td>`).join('')}</tr>`).join('')+'</tbody>';
 
 /* ---------- glossary ---------- */
-E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
- {t:LK('Asleep','在睡觉'),link:'#day',cap:LK('An always-on agent runs the same loop as any agent; it just sleeps between events.','常驻 agent 跑的循环和普通 agent 一样，只是在事件之间睡觉。')},
- {t:LK('Cheaper','更省'),link:'#why',cap:LK('Better judgment and cheaper intelligence brought it back: the longer the task, the more the newer model saves.','判断力更好、智能更便宜，让它重新流行：任务越长，新模型省得越多。')},
- {t:LK('Inbox','收件箱'),link:'#inboxsec',cap:LK('Every event is written to a durable inbox first, and only then worked on.','每个事件先写进持久的收件箱，然后才去处理。')},
- {t:LK('Memory','记忆'),link:'#memsec',cap:LK('Store only what can’t be looked up again.','只存查不到的东西。')},
- {t:LK('Permissions','权限'),link:'#permsec',cap:LK('Every tool call has three exits: allowed, blocked, or deferred to you, which loops back to the inbox.','每个工具调用有三个出口：放行、拦截，或延后问你，后者会回到收件箱。')},
- {t:LK('Outbox','发件箱'),link:'#outsec',cap:LK('Start quiet, then earn attention.','先安静，再赢得关注。')},
- {t:LK('Build','搭建'),link:'#build',cap:LK('Even on a managed service, two and a half of the five components are still yours.','就算用托管服务，五个组件里还有两个半得你自己管。')}]});
 E2H.anim(document.getElementById('animloop'),{kick:LK('Animated: one wake-up, start to finish','动画：一次唤醒的全过程'),h:340,nh:620,dur:3800,
  note:LK('Simplified from the article’s architecture; the order of steps inside a run is illustrative.','根据原文架构简化；一次运行内部的步骤顺序是示意。'),
  nodes:[

@@ -98,7 +98,6 @@ ol.steps,ul.tight{margin:10px 0;padding-left:22px}ol.steps li,ul.tight li{margin
   <div id="modebar"></div>
 </div></header>
 
-<div class="w e2h-argwrap"><div id="argmap"></div></div>
 
 <section id="s1"><div class="w">
   <h2><span lang="en">Before AI helped him write, it helped him read everything his opponents wrote</span><span lang="zh">AI 先帮他读完论敌写过的一切，然后才轮到写</span></h2>
@@ -370,14 +369,6 @@ watch($('chart5'),chart5);
  }),{rootMargin:'400px 0px'});
  document.querySelectorAll('figure.xp').forEach(f=>io.observe(f));})();
 
-/* Argument map */
-E2H.chain($('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays once while on screen; tap a box to jump to that section.','在屏幕上时播放一遍；点方框可跳到对应章节。'),items:[
- {t:LK('Read at scale','大规模阅读'),link:'#s1',cap:LK('Software maps 173 texts by his two opponents, so hunches get checked in seconds.','软件梳理两位论敌的 173 篇文字，直觉几秒钟就能验证。')},
- {t:LK('Check the cast','核对人物'),link:'#s2',cap:LK('500+ people: a machine flags anyone introduced twice or never; the author fixes it.','500 多人：机器标出被介绍两次或从没介绍的人，作者来改。')},
- {t:LK('Four steps','四个步骤'),link:'#s3',cap:LK('AI makes grasping the structure cheap, so the hours go to imagining a better one.','AI 让看清结构变得便宜，时间就能留给想象更好的结构。')},
- {t:LK('Pick a motif','选定母题'),link:'#s4',cap:LK('Choosing Brazil focused the essay and ruled out Argentina; the map found its carrier.','选了巴西，文章聚焦了，阿根廷就出局了；地图找出了贯穿者。')},
- {t:LK('Watch it grow','看它生长'),link:'#s5',cap:LK('Across six drafts the motif jumped from 16 to 87 mentions in one week.','六版草稿里，这个母题一周内从 16 次跳到 87 次。')},
- {t:LK('Keep the imagining','想象留给自己'),link:'#s6',cap:LK('No tool supplies the draft, the imagination or the abstraction; he calls it contradictions throughout.','草稿、想象力、抽象思维，没有工具能替你；他说处处都是矛盾。')}]});
 
 /* s1 mechanism: checking a hunch against everything */
 E2H.anim($('anim1'),{kick:LK('Animated: how a hunch gets checked against 173 texts','动画：一个直觉怎样对着 173 篇文字被检验'),h:300,nh:520,focus:['ok'],

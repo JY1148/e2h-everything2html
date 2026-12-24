@@ -93,7 +93,6 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
  </aside>
 </div></div></header>
 
-<div class="w e2h-argwrap"><div id="argmap"></div></div>
 
 <section id="s1"><div class="w">
   <h2><span lang="en">A free short-drama app now draws more daily users than China’s four big video platforms combined</span><span lang="zh">一个免费短剧 App 的日活，已经超过四大长视频平台之和</span></h2>
@@ -321,15 +320,6 @@ watch($('chart6'),chart6);
 /* mobile table labels from the visible headers */
 document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>{const e=th.querySelector('[lang=en]'),z=th.querySelector('[lang=zh]');return !e?th.textContent.trim():LANG==='en'?e.textContent:LANG==='zh'?z.textContent:e.textContent+' · '+z.textContent;});t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.l=hs[i]||''));});
 
-/* argument map */
-E2H.chain(document.getElementById('argmap'),{kick:LK('The argument in 30 seconds','30 秒看懂论证'),note:LK('Plays on its own while on screen; tap a box to jump to that section.','在屏幕上时自动播放；点方框可跳到对应章节。'),items:[
- {t:LK('Cheap hours','廉价时长'),link:'#s1',cap:LK('A free short-drama app now draws more daily users than China’s four big video platforms combined.','一个免费短剧 App 的日活，已超过四大长视频平台之和。')},
- {t:LK('Secondhand','二手'),link:'#s2',cap:LK('Secondhand time is time that has lost its value, first at work and then in leisure.','二手时间是贬了值的时间：先在工作里贬值，再到消遣里贬值。')},
- {t:LK('Tipping point','质变'),link:'#s3',cap:LK('Once enough people step back, stepping back stops being shameful.','退出的人一多，退出就不再丢人。')},
- {t:LK('One exit','同一种退出'),link:'#s4',cap:LK('Lying flat, short-drama hours and fatigue with grand narratives are three faces of one exit.','躺平、红果时间和反宏大叙事，是同一种退出的三个面。')},
- {t:LK('Day-to-day','日子人'),link:'#s5',cap:LK('Day-to-day people are defending a private space from petty power, not giving up.','日子人不是放弃，是在守住不被小权力侵扰的私人空间。')},
- {t:LK('The clown','小丑'),link:'#s6',cap:LK('For decent people, he proposes the absurd clown, between complying and becoming “the danger”.','对体面人，他提出服从与“成为危险”之间的角色：荒诞的小丑。')},
- {t:LK('Other views','另一面'),link:'#s7',cap:LK('Others see the shift too, but explain it with other causes.','别人也看到了变化，但给出了别的解释。')}]});
 
 /* mechanism: how time loses its value */
 E2H.anim(document.getElementById('anim1'),{kick:LK('Animated: how time becomes secondhand','动画：时间怎么变成二手的'),h:330,nh:600,dur:3800,focus:['cheap'],

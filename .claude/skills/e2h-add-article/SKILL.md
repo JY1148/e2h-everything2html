@@ -159,11 +159,10 @@ Rules:
 
 ## Stage 3 · Present: form follows the information
 
-### 3.0 Two animated diagrams every page gets
-Readers grasp an argument faster when they can see it move. Every page has:
+### 3.0 The animated diagram every page gets
+Readers grasp a mechanism faster when they can see it move. Every page has **at least one mechanism animation** (`E2H.anim`) in the section that explains how something works: cause → effect, a request's path through a system, money or goods flowing, a before/after process.
 
-1. **An argument map at the top** (`E2H.chain`). It has one box per section: a two-to-four-word label, a one-sentence takeaway (the section's finding), and a link to the section. It plays itself while on screen, and tapping a box jumps to that section. Write the takeaways last, from the finished `<h2>`s, and keep them consistent with them. Put it in `<div class="w e2h-argwrap"><div id="argmap"></div></div>`, just before the first `<section>`.
-2. **At least one mechanism animation** (`E2H.anim`) in the section that explains how something works: cause → effect, a request's path through a system, money or goods flowing, a before/after process.
+Don't add an argument map or "the argument in 30 seconds" box at the top (removed site-wide in December 2026). The `<h1>` and the `<h2>`s already carry the argument; a second summary of them is noise. `E2H.chain` stays in the library for old pages only.
 
 #### Diagram rules
 These are adopted from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (SKILL.md, `references/animation.md`, `primitives-core.md`, `primitive-annotation.md`). The engine enforces most of them, and its geometry check fails the build for the rest.
